@@ -205,7 +205,7 @@ export PATH="$JAVA_HOME/bin:$PATH"
 
 ### Q1. Find the maximum sum subarray (and return the subarray itself, not just the sum).
 
-<table><tr><td>Diagram</td><td>Topic / Scene</td></tr><tr><td>&lt;p&gt;&lt;img src=&quot;docs/diagrams/Q1_maxSumSubarray.png&quot; alt=&quot;diagram&quot; width=&quot;280&quot;&gt;&lt;/p&gt;</td><td><strong>Arrays_Subarrays</strong><br><code>q1_max_sum_subarray</code></td></tr></table>
+<table><tr><td>Diagram</td><td>Topic / Scene</td></tr><tr><td><p><img src="docs/diagrams/Q1_maxSumSubarray.png" alt="Q1_maxSumSubarray" width="280"></p></td><td><strong>Arrays_Subarrays</strong><br><code>q1_max_sum_subarray</code></td></tr></table>
 
 **Function (Algorithms.java):**
 
@@ -221,7 +221,6 @@ public static SubarrayResult maxSumSubarray(int[] nums) {
         return new SubarrayResult(bestSum, Arrays.copyOfRange(nums, bestStart, bestEnd + 1));
     }
 ```
-```
 
 **Unit test (JUnit 5):**
 
@@ -236,7 +235,7 @@ var r = Algorithms.maxSumSubarray(new int[]{-2,1,-3,4,-1,2,1,-5,4});
 
 ### Q2. Find all substrings that are palindromes.
 
-<table><tr><td>Diagram</td><td>Topic / Scene</td></tr><tr><td>&lt;p&gt;&lt;img src=&quot;docs/diagrams/Q2_allPalindromicSubstrings.png&quot; alt=&quot;diagram&quot; width=&quot;280&quot;&gt;&lt;/p&gt;</td><td><strong>Strings</strong><br><code>q2_all_palindromic_substrings</code></td></tr></table>
+<table><tr><td>Diagram</td><td>Topic / Scene</td></tr><tr><td><p><img src="docs/diagrams/Q2_allPalindromicSubstrings.png" alt="Q2_allPalindromicSubstrings" width="280"></p></td><td><strong>Strings</strong><br><code>q2_all_palindromic_substrings</code></td></tr></table>
 
 **Function (Algorithms.java):**
 
@@ -253,7 +252,6 @@ public static List<String> allPalindromicSubstrings(String s) {
         return result;
     }
 ```
-```
 
 **Unit test (JUnit 5):**
 
@@ -268,7 +266,7 @@ var pals = Algorithms.allPalindromicSubstrings("abcba");
 
 ### Q3. Implement the &quot;two sum&quot; problem.
 
-<table><tr><td>Diagram</td><td>Topic / Scene</td></tr><tr><td>&lt;p&gt;&lt;img src=&quot;docs/diagrams/Q3_twoSum.png&quot; alt=&quot;diagram&quot; width=&quot;280&quot;&gt;&lt;/p&gt;</td><td><strong>TwoPointers</strong><br><code>q03_two_sum</code></td></tr></table>
+<table><tr><td>Diagram</td><td>Topic / Scene</td></tr><tr><td><p><img src="docs/diagrams/Q3_twoSum.png" alt="Q3_twoSum" width="280"></p></td><td><strong>TwoPointers</strong><br><code>q03_two_sum</code></td></tr></table>
 
 **Function (Algorithms.java):**
 
@@ -283,7 +281,6 @@ public static int[] twoSum(int[] nums, int target) {
         throw new NoSuchElementException("no two sum solution");
     }
 ```
-```
 
 **Unit test (JUnit 5):**
 
@@ -296,7 +293,7 @@ assertArrayEquals(new int[]{0,1}, Algorithms.twoSum(new int[]{2,7,11,15}, 9));
 
 ### Q4. Implement Kadane&#x27;s algorithm for maximum subarray sum (prefix-sum framing).
 
-<table><tr><td>Diagram</td><td>Topic / Scene</td></tr><tr><td>&lt;p&gt;&lt;img src=&quot;docs/diagrams/Q4_kadaneViaPrefixSums.png&quot; alt=&quot;diagram&quot; width=&quot;280&quot;&gt;&lt;/p&gt;</td><td><strong>Arrays_Subarrays</strong><br><code>q4_kadane_via_prefix_sums</code></td></tr></table>
+<table><tr><td>Diagram</td><td>Topic / Scene</td></tr><tr><td><p><img src="docs/diagrams/Q4_kadaneViaPrefixSums.png" alt="Q4_kadaneViaPrefixSums" width="280"></p></td><td><strong>Arrays_Subarrays</strong><br><code>q4_kadane_via_prefix_sums</code></td></tr></table>
 
 **Function (Algorithms.java):**
 
@@ -313,7 +310,6 @@ public static int kadaneViaPrefixSums(int[] nums) {
         return best[0];
     }
 ```
-```
 
 **Unit test (JUnit 5):**
 
@@ -326,7 +322,7 @@ assertEquals(6, Algorithms.kadaneViaPrefixSums(new int[]{-2,1,-3,4,-1,2,1,-5,4})
 
 ### Q5. Missing number
 
-<table><tr><td>Diagram</td><td>Topic / Scene</td></tr><tr><td>&lt;p&gt;&lt;img src=&quot;docs/diagrams/Q5_missingNumber.png&quot; alt=&quot;diagram&quot; width=&quot;280&quot;&gt;&lt;/p&gt;</td><td><strong>Arrays_Subarrays</strong><br><code>q05_missing_number</code></td></tr></table>
+<table><tr><td>Diagram</td><td>Topic / Scene</td></tr><tr><td><p><img src="docs/diagrams/Q5_missingNumber.png" alt="Q5_missingNumber" width="280"></p></td><td><strong>Arrays_Subarrays</strong><br><code>q05_missing_number</code></td></tr></table>
 
 **Function (Algorithms.java):**
 
@@ -336,7 +332,6 @@ public static int missingNumber(int[] nums) {
         for (int i = 0; i < nums.length; i++) x ^= i ^ nums[i];
         return x;
     }
-```
 ```
 
 **Unit test (JUnit 5):**
@@ -350,7 +345,7 @@ assertEquals(2, Algorithms.missingNumber(new int[]{3,0,1}));
 
 ### Q6. Group anagrams
 
-<table><tr><td>Diagram</td><td>Topic / Scene</td></tr><tr><td>&lt;p&gt;&lt;img src=&quot;docs/diagrams/Q6_groupAnagrams.png&quot; alt=&quot;diagram&quot; width=&quot;280&quot;&gt;&lt;/p&gt;</td><td><strong>Strings</strong><br><code>q6_group_anagrams</code></td></tr></table>
+<table><tr><td>Diagram</td><td>Topic / Scene</td></tr><tr><td><p><img src="docs/diagrams/Q6_groupAnagrams.png" alt="Q6_groupAnagrams" width="280"></p></td><td><strong>Strings</strong><br><code>q6_group_anagrams</code></td></tr></table>
 
 **Function (Algorithms.java):**
 
@@ -361,7 +356,6 @@ public static List<List<String>> groupAnagrams(String[] words) {
                         .collect(StringBuilder::new, (sb, c) -> sb.append((char) c), StringBuilder::append).toString()))
                 .values());
     }
-```
 ```
 
 **Unit test (JUnit 5):**
@@ -376,7 +370,7 @@ var groups = Algorithms.groupAnagrams(new String[]{"eat","tea","tan","ate","nat"
 
 ### Q6. Merge two sorted
 
-<table><tr><td>Diagram</td><td>Topic / Scene</td></tr><tr><td>&lt;p&gt;&lt;img src=&quot;docs/diagrams/Q6_mergeTwoSorted.png&quot; alt=&quot;diagram&quot; width=&quot;280&quot;&gt;&lt;/p&gt;</td><td><strong>Strings</strong><br><code>q6_merge_two_sorted</code></td></tr></table>
+<table><tr><td>Diagram</td><td>Topic / Scene</td></tr><tr><td><p><img src="docs/diagrams/Q6_mergeTwoSorted.png" alt="Q6_mergeTwoSorted" width="280"></p></td><td><strong>Strings</strong><br><code>q6_merge_two_sorted</code></td></tr></table>
 
 **Function (Algorithms.java):**
 
@@ -388,7 +382,6 @@ public static int[] mergeTwoSorted(int[] a, int[] b) {
         while (j < b.length) out[k++] = b[j++];
         return out;
     }
-```
 ```
 
 **Unit test (JUnit 5):**
@@ -402,7 +395,7 @@ assertArrayEquals(new int[]{1,2,3,4,5,6}, Algorithms.mergeTwoSorted(new int[]{1,
 
 ### Q7. Max area
 
-<table><tr><td>Diagram</td><td>Topic / Scene</td></tr><tr><td>&lt;p&gt;&lt;img src=&quot;docs/diagrams/Q7_maxArea.png&quot; alt=&quot;diagram&quot; width=&quot;280&quot;&gt;&lt;/p&gt;</td><td><strong>Other</strong><br><code>q07_max_area</code></td></tr></table>
+<table><tr><td>Diagram</td><td>Topic / Scene</td></tr><tr><td><p><img src="docs/diagrams/Q7_maxArea.png" alt="Q7_maxArea" width="280"></p></td><td><strong>Other</strong><br><code>q07_max_area</code></td></tr></table>
 
 **Function (Algorithms.java):**
 
@@ -417,7 +410,6 @@ public static int maxArea(int[] heights) {
         return best;
     }
 ```
-```
 
 **Unit test (JUnit 5):**
 
@@ -430,7 +422,7 @@ assertEquals(49, Algorithms.maxArea(new int[]{1,8,6,2,5,4,8,3,7}));
 
 ### Q8. First unique char
 
-<table><tr><td>Diagram</td><td>Topic / Scene</td></tr><tr><td>&lt;p&gt;&lt;img src=&quot;docs/diagrams/Q8_firstUniqueChar.png&quot; alt=&quot;diagram&quot; width=&quot;280&quot;&gt;&lt;/p&gt;</td><td><strong>Strings</strong><br><code>q8_first_unique_char</code></td></tr></table>
+<table><tr><td>Diagram</td><td>Topic / Scene</td></tr><tr><td><p><img src="docs/diagrams/Q8_firstUniqueChar.png" alt="Q8_firstUniqueChar" width="280"></p></td><td><strong>Strings</strong><br><code>q8_first_unique_char</code></td></tr></table>
 
 **Function (Algorithms.java):**
 
@@ -443,7 +435,6 @@ public static OptionalInt firstUniqueChar(String s) {
         }
         return OptionalInt.empty();
     }
-```
 ```
 
 **Unit test (JUnit 5):**
@@ -458,7 +449,7 @@ assertEquals(0, Algorithms.firstUniqueChar("leetcode").getAsInt());
 
 ### Q9. Three sum
 
-<table><tr><td>Diagram</td><td>Topic / Scene</td></tr><tr><td>&lt;p&gt;&lt;img src=&quot;docs/diagrams/Q9_threeSum.png&quot; alt=&quot;diagram&quot; width=&quot;280&quot;&gt;&lt;/p&gt;</td><td><strong>TwoPointers</strong><br><code>q09_three_sum</code></td></tr></table>
+<table><tr><td>Diagram</td><td>Topic / Scene</td></tr><tr><td><p><img src="docs/diagrams/Q9_threeSum.png" alt="Q9_threeSum" width="280"></p></td><td><strong>TwoPointers</strong><br><code>q09_three_sum</code></td></tr></table>
 
 **Function (Algorithms.java):**
 
@@ -482,7 +473,6 @@ public static List<List<Integer>> threeSum(int[] nums) {
         return result;
     }
 ```
-```
 
 **Unit test (JUnit 5):**
 
@@ -496,7 +486,7 @@ assertEquals(List.of(List.of(-1,-1,2), List.of(-1,0,1)),
 
 ### Q9. Remove duplicates from a sorted array (in place, return new length).
 
-<table><tr><td>Diagram</td><td>Topic / Scene</td></tr><tr><td>&lt;p&gt;&lt;img src=&quot;docs/diagrams/Q9_removeDuplicates.png&quot; alt=&quot;diagram&quot; width=&quot;280&quot;&gt;&lt;/p&gt;</td><td><strong>Strings</strong><br><code>q9_remove_duplicates</code></td></tr></table>
+<table><tr><td>Diagram</td><td>Topic / Scene</td></tr><tr><td><p><img src="docs/diagrams/Q9_removeDuplicates.png" alt="Q9_removeDuplicates" width="280"></p></td><td><strong>Strings</strong><br><code>q9_remove_duplicates</code></td></tr></table>
 
 **Function (Algorithms.java):**
 
@@ -507,7 +497,6 @@ public static int removeDuplicates(int[] nums) {
         for (int i = 1; i < nums.length; i++) if (nums[i] != nums[k - 1]) nums[k++] = nums[i];
         return k;
     }
-```
 ```
 
 **Unit test (JUnit 5):**
@@ -522,7 +511,7 @@ int[] a = {1,1,2,2,3}; assertEquals(3, Algorithms.removeDuplicates(a));
 
 ### Q10. Length of longest substring
 
-<table><tr><td>Diagram</td><td>Topic / Scene</td></tr><tr><td>&lt;p&gt;&lt;em&gt;no diagram&lt;/em&gt;&lt;/p&gt;</td><td><strong>Strings</strong><br><code>q10_longest_substring</code></td></tr></table>
+<table><tr><td>Diagram</td><td>Topic / Scene</td></tr><tr><td><p><em>no diagram</em></p></td><td><strong>Strings</strong><br><code>q10_longest_substring</code></td></tr></table>
 
 **Function (Algorithms.java):**
 
@@ -538,7 +527,6 @@ public static int lengthOfLongestSubstring(String s) {
         return best;
     }
 ```
-```
 
 **Unit test (JUnit 5):**
 
@@ -551,7 +539,7 @@ assertEquals(3, Algorithms.lengthOfLongestSubstring("abcabcbb"));
 
 ### Q11. Check if a string is a palindrome.
 
-<table><tr><td>Diagram</td><td>Topic / Scene</td></tr><tr><td>&lt;p&gt;&lt;img src=&quot;docs/diagrams/Q11_isPalindrome.png&quot; alt=&quot;diagram&quot; width=&quot;280&quot;&gt;&lt;/p&gt;</td><td><strong>Strings</strong><br><code>q11_is_palindrome</code></td></tr></table>
+<table><tr><td>Diagram</td><td>Topic / Scene</td></tr><tr><td><p><img src="docs/diagrams/Q11_isPalindrome.png" alt="Q11_isPalindrome" width="280"></p></td><td><strong>Strings</strong><br><code>q11_is_palindrome</code></td></tr></table>
 
 **Function (Algorithms.java):**
 
@@ -561,7 +549,6 @@ public static boolean isPalindrome(String s) {
         return IntStream.range(0, cleaned.length() / 2)
                 .allMatch(i -> cleaned.charAt(i) == cleaned.charAt(cleaned.length() - 1 - i));
     }
-```
 ```
 
 **Unit test (JUnit 5):**
@@ -576,7 +563,7 @@ assertTrue(Algorithms.isPalindrome("A man, a plan, a canal: Panama"));
 
 ### Q12. Longest common prefix
 
-<table><tr><td>Diagram</td><td>Topic / Scene</td></tr><tr><td>&lt;p&gt;&lt;img src=&quot;docs/diagrams/Q12_longestCommonPrefix.png&quot; alt=&quot;diagram&quot; width=&quot;280&quot;&gt;&lt;/p&gt;</td><td><strong>Strings</strong><br><code>q12_longest_common_prefix</code></td></tr></table>
+<table><tr><td>Diagram</td><td>Topic / Scene</td></tr><tr><td><p><img src="docs/diagrams/Q12_longestCommonPrefix.png" alt="Q12_longestCommonPrefix" width="280"></p></td><td><strong>Strings</strong><br><code>q12_longest_common_prefix</code></td></tr></table>
 
 **Function (Algorithms.java):**
 
@@ -590,7 +577,6 @@ public static String longestCommonPrefix(String[] strs) {
         return prefix;
     }
 ```
-```
 
 **Unit test (JUnit 5):**
 
@@ -603,7 +589,7 @@ assertEquals("fl", Algorithms.longestCommonPrefix(new String[]{"flower","flow","
 
 ### Q13. Is valid parentheses
 
-<table><tr><td>Diagram</td><td>Topic / Scene</td></tr><tr><td>&lt;p&gt;&lt;em&gt;no diagram&lt;/em&gt;&lt;/p&gt;</td><td><strong>Stacks_Queues</strong><br><code>s06_valid_parentheses</code></td></tr></table>
+<table><tr><td>Diagram</td><td>Topic / Scene</td></tr><tr><td><p><em>no diagram</em></p></td><td><strong>Stacks_Queues</strong><br><code>s06_valid_parentheses</code></td></tr></table>
 
 **Function (Algorithms.java):**
 
@@ -616,7 +602,6 @@ public static boolean isValidParentheses(String s) {
         }
         return stack.isEmpty();
     }
-```
 ```
 
 **Unit test (JUnit 5):**
@@ -631,7 +616,7 @@ assertTrue(Algorithms.isValidParentheses("()[]{}"));
 
 ### Q14. Run length encode
 
-<table><tr><td>Diagram</td><td>Topic / Scene</td></tr><tr><td>&lt;p&gt;&lt;img src=&quot;docs/diagrams/Q14_runLengthEncode.png&quot; alt=&quot;diagram&quot; width=&quot;280&quot;&gt;&lt;/p&gt;</td><td><strong>Strings</strong><br><code>q14_run_length_encode</code></td></tr></table>
+<table><tr><td>Diagram</td><td>Topic / Scene</td></tr><tr><td><p><img src="docs/diagrams/Q14_runLengthEncode.png" alt="Q14_runLengthEncode" width="280"></p></td><td><strong>Strings</strong><br><code>q14_run_length_encode</code></td></tr></table>
 
 **Function (Algorithms.java):**
 
@@ -647,7 +632,6 @@ public static RLE runLengthEncode(String s) {
         return new RLE(sb.toString());
     }
 ```
-```
 
 **Unit test (JUnit 5):**
 
@@ -660,7 +644,7 @@ assertEquals("a3b2c1", Algorithms.runLengthEncode("aaabbc").encoded());
 
 ### Q15. Implement binary search.
 
-<table><tr><td>Diagram</td><td>Topic / Scene</td></tr><tr><td>&lt;p&gt;&lt;em&gt;no diagram&lt;/em&gt;&lt;/p&gt;</td><td><strong>Searching</strong><br><code>s01_binary_search</code></td></tr></table>
+<table><tr><td>Diagram</td><td>Topic / Scene</td></tr><tr><td><p><em>no diagram</em></p></td><td><strong>Searching</strong><br><code>s01_binary_search</code></td></tr></table>
 
 **Function (Algorithms.java):**
 
@@ -675,7 +659,6 @@ public static int binarySearch(int[] nums, int target) {
         return -1;
     }
 ```
-```
 
 **Unit test (JUnit 5):**
 
@@ -689,11 +672,11 @@ assertEquals(4, Algorithms.binarySearch(new int[]{-1,0,3,5,9,12}, 9));
 
 ### Q16. Implement a stack using an array.
 
-<table><tr><td>Diagram</td><td>Topic / Scene</td></tr><tr><td>&lt;p&gt;&lt;img src=&quot;docs/diagrams/Q16_arrayStack.png&quot; alt=&quot;diagram&quot; width=&quot;280&quot;&gt;&lt;/p&gt;</td><td><strong>Stacks_Queues</strong><br><code>q16_array_stack</code></td></tr></table>
+<table><tr><td>Diagram</td><td>Topic / Scene</td></tr><tr><td><p><img src="docs/diagrams/Q16_arrayStack.png" alt="Q16_arrayStack" width="280"></p></td><td><strong>Stacks_Queues</strong><br><code>q16_array_stack</code></td></tr></table>
 
 **Function (Algorithms.java):**
 
-*source: Algorithms.java*```
+*source: Algorithms.java*
 
 **Unit test (JUnit 5):**
 
@@ -707,7 +690,7 @@ var s = new Algorithms.ArrayStack(3); s.push(1); s.push(2);
 
 ### Q16. Search rotated
 
-<table><tr><td>Diagram</td><td>Topic / Scene</td></tr><tr><td>&lt;p&gt;&lt;img src=&quot;docs/diagrams/Q16_searchRotated.png&quot; alt=&quot;diagram&quot; width=&quot;280&quot;&gt;&lt;/p&gt;</td><td><strong>Searching</strong><br><code>q16_search_rotated</code></td></tr></table>
+<table><tr><td>Diagram</td><td>Topic / Scene</td></tr><tr><td><p><img src="docs/diagrams/Q16_searchRotated.png" alt="Q16_searchRotated" width="280"></p></td><td><strong>Searching</strong><br><code>q16_search_rotated</code></td></tr></table>
 
 **Function (Algorithms.java):**
 
@@ -726,7 +709,6 @@ public static int searchRotated(int[] nums, int target) {
         return -1;
     }
 ```
-```
 
 **Unit test (JUnit 5):**
 
@@ -739,7 +721,7 @@ assertEquals(4, Algorithms.searchRotated(new int[]{4,5,6,7,0,1,2}, 0));
 
 ### Q17. First bad version
 
-<table><tr><td>Diagram</td><td>Topic / Scene</td></tr><tr><td>&lt;p&gt;&lt;img src=&quot;docs/diagrams/Q17_firstBadVersion.png&quot; alt=&quot;diagram&quot; width=&quot;280&quot;&gt;&lt;/p&gt;</td><td><strong>Searching</strong><br><code>q17_first_bad_version</code></td></tr></table>
+<table><tr><td>Diagram</td><td>Topic / Scene</td></tr><tr><td><p><img src="docs/diagrams/Q17_firstBadVersion.png" alt="Q17_firstBadVersion" width="280"></p></td><td><strong>Searching</strong><br><code>q17_first_bad_version</code></td></tr></table>
 
 **Function (Algorithms.java):**
 
@@ -753,7 +735,6 @@ public static int firstBadVersion(int n, IntPredicate isBad) {
         return l;
     }
 ```
-```
 
 **Unit test (JUnit 5):**
 
@@ -766,11 +747,11 @@ assertEquals(4, Algorithms.firstBadVersion(5, v -> v >= 4));
 
 ### Q17. Implement a stack supporting push/pop/top/get-min, all O(1).
 
-<table><tr><td>Diagram</td><td>Topic / Scene</td></tr><tr><td>&lt;p&gt;&lt;img src=&quot;docs/diagrams/Q17_minStack.png&quot; alt=&quot;diagram&quot; width=&quot;280&quot;&gt;&lt;/p&gt;</td><td><strong>Stacks_Queues</strong><br><code>q17_min_stack</code></td></tr></table>
+<table><tr><td>Diagram</td><td>Topic / Scene</td></tr><tr><td><p><img src="docs/diagrams/Q17_minStack.png" alt="Q17_minStack" width="280"></p></td><td><strong>Stacks_Queues</strong><br><code>q17_min_stack</code></td></tr></table>
 
 **Function (Algorithms.java):**
 
-*source: Algorithms.java*```
+*source: Algorithms.java*
 
 **Unit test (JUnit 5):**
 
@@ -784,11 +765,11 @@ var s = new Algorithms.MinStack(); s.push(3); s.push(1); s.push(2);
 
 ### Q18. Implement a circular queue.
 
-<table><tr><td>Diagram</td><td>Topic / Scene</td></tr><tr><td>&lt;p&gt;&lt;img src=&quot;docs/diagrams/Q18_circularQueue.png&quot; alt=&quot;diagram&quot; width=&quot;280&quot;&gt;&lt;/p&gt;</td><td><strong>Stacks_Queues</strong><br><code>q18_circular_queue</code></td></tr></table>
+<table><tr><td>Diagram</td><td>Topic / Scene</td></tr><tr><td><p><img src="docs/diagrams/Q18_circularQueue.png" alt="Q18_circularQueue" width="280"></p></td><td><strong>Stacks_Queues</strong><br><code>q18_circular_queue</code></td></tr></table>
 
 **Function (Algorithms.java):**
 
-*source: Algorithms.java*```
+*source: Algorithms.java*
 
 **Unit test (JUnit 5):**
 
@@ -803,7 +784,7 @@ var q = new Algorithms.CircularQueue(3);
 
 ### Q18. Median of sorted
 
-<table><tr><td>Diagram</td><td>Topic / Scene</td></tr><tr><td>&lt;p&gt;&lt;img src=&quot;docs/diagrams/Q18_medianOfSorted.png&quot; alt=&quot;diagram&quot; width=&quot;280&quot;&gt;&lt;/p&gt;</td><td><strong>Heap_PQ</strong><br><code>q18_median_of_sorted</code></td></tr></table>
+<table><tr><td>Diagram</td><td>Topic / Scene</td></tr><tr><td><p><img src="docs/diagrams/Q18_medianOfSorted.png" alt="Q18_medianOfSorted" width="280"></p></td><td><strong>Heap_PQ</strong><br><code>q18_median_of_sorted</code></td></tr></table>
 
 **Function (Algorithms.java):**
 
@@ -815,7 +796,6 @@ public static OptionalDouble medianOfSorted(int[] a, int[] b) {
         return OptionalDouble.of(n % 2 == 1 ? merged[n / 2]
                 : (merged[n / 2 - 1] + merged[n / 2]) / 2.0);
     }
-```
 ```
 
 **Unit test (JUnit 5):**
@@ -829,11 +809,11 @@ assertEquals(2.0, Algorithms.medianOfSorted(new int[]{1,3}, new int[]{2}).getAsD
 
 ### Q19. Design a max stack supporting push/pop/top/retrieve-max.
 
-<table><tr><td>Diagram</td><td>Topic / Scene</td></tr><tr><td>&lt;p&gt;&lt;img src=&quot;docs/diagrams/Q19_maxStack.png&quot; alt=&quot;diagram&quot; width=&quot;280&quot;&gt;&lt;/p&gt;</td><td><strong>Stacks_Queues</strong><br><code>q19_max_stack</code></td></tr></table>
+<table><tr><td>Diagram</td><td>Topic / Scene</td></tr><tr><td><p><img src="docs/diagrams/Q19_maxStack.png" alt="Q19_maxStack" width="280"></p></td><td><strong>Stacks_Queues</strong><br><code>q19_max_stack</code></td></tr></table>
 
 **Function (Algorithms.java):**
 
-*source: Algorithms.java*```
+*source: Algorithms.java*
 
 **Unit test (JUnit 5):**
 
@@ -847,11 +827,11 @@ var s = new Algorithms.MaxStack(); s.push(1); s.push(3); s.push(2);
 
 ### Q19. Reverse list
 
-<table><tr><td>Diagram</td><td>Topic / Scene</td></tr><tr><td>&lt;p&gt;&lt;em&gt;no diagram&lt;/em&gt;&lt;/p&gt;</td><td><strong>LinkedLists</strong><br><code>s07_reverse_list</code></td></tr></table>
+<table><tr><td>Diagram</td><td>Topic / Scene</td></tr><tr><td><p><em>no diagram</em></p></td><td><strong>LinkedLists</strong><br><code>s07_reverse_list</code></td></tr></table>
 
 **Function (Algorithms.java):**
 
-*source: Algorithms.java*```
+*source: Algorithms.java*
 
 **Unit test (JUnit 5):**
 
@@ -866,11 +846,11 @@ var h = new Algorithms.ListNode(1); h.next = new Algorithms.ListNode(2); h.next.
 
 ### Q20. Detect a cycle in a linked list.
 
-<table><tr><td>Diagram</td><td>Topic / Scene</td></tr><tr><td>&lt;p&gt;&lt;img src=&quot;docs/diagrams/Q20_hasCycle.png&quot; alt=&quot;diagram&quot; width=&quot;280&quot;&gt;&lt;/p&gt;</td><td><strong>LinkedLists</strong><br><code>q20_has_cycle</code></td></tr></table>
+<table><tr><td>Diagram</td><td>Topic / Scene</td></tr><tr><td><p><img src="docs/diagrams/Q20_hasCycle.png" alt="Q20_hasCycle" width="280"></p></td><td><strong>LinkedLists</strong><br><code>q20_has_cycle</code></td></tr></table>
 
 **Function (Algorithms.java):**
 
-*source: Algorithms.java*```
+*source: Algorithms.java*
 
 **Unit test (JUnit 5):**
 
@@ -886,11 +866,11 @@ var a = new Algorithms.ListNode(1); a.next = new Algorithms.ListNode(2); a.next.
 
 ### Q20. Queue with stacks
 
-<table><tr><td>Diagram</td><td>Topic / Scene</td></tr><tr><td>&lt;p&gt;&lt;img src=&quot;docs/diagrams/Q20_queueWithStacks.png&quot; alt=&quot;diagram&quot; width=&quot;280&quot;&gt;&lt;/p&gt;</td><td><strong>LinkedLists</strong><br><code>q20_queue_with_stacks</code></td></tr></table>
+<table><tr><td>Diagram</td><td>Topic / Scene</td></tr><tr><td><p><img src="docs/diagrams/Q20_queueWithStacks.png" alt="Q20_queueWithStacks" width="280"></p></td><td><strong>LinkedLists</strong><br><code>q20_queue_with_stacks</code></td></tr></table>
 
 **Function (Algorithms.java):**
 
-*source: Algorithms.java*```
+*source: Algorithms.java*
 
 **Unit test (JUnit 5):**
 
@@ -904,11 +884,11 @@ var q = new Algorithms.QueueWithStacks(); q.enqueue(1); q.enqueue(2);
 
 ### Q21. Merge two lists
 
-<table><tr><td>Diagram</td><td>Topic / Scene</td></tr><tr><td>&lt;p&gt;&lt;img src=&quot;docs/diagrams/Q21_mergeTwoLists.png&quot; alt=&quot;diagram&quot; width=&quot;280&quot;&gt;&lt;/p&gt;</td><td><strong>LinkedLists</strong><br><code>q21_merge_two_lists</code></td></tr></table>
+<table><tr><td>Diagram</td><td>Topic / Scene</td></tr><tr><td><p><img src="docs/diagrams/Q21_mergeTwoLists.png" alt="Q21_mergeTwoLists" width="280"></p></td><td><strong>LinkedLists</strong><br><code>q21_merge_two_lists</code></td></tr></table>
 
 **Function (Algorithms.java):**
 
-*source: Algorithms.java*```
+*source: Algorithms.java*
 
 **Unit test (JUnit 5):**
 
@@ -924,11 +904,11 @@ var x = new Algorithms.ListNode(1); x.next = new Algorithms.ListNode(3);
 
 ### Q22. Lca
 
-<table><tr><td>Diagram</td><td>Topic / Scene</td></tr><tr><td>&lt;p&gt;&lt;img src=&quot;docs/diagrams/Q22_lca.png&quot; alt=&quot;diagram&quot; width=&quot;280&quot;&gt;&lt;/p&gt;</td><td><strong>Trees</strong><br><code>q22_lca</code></td></tr></table>
+<table><tr><td>Diagram</td><td>Topic / Scene</td></tr><tr><td><p><img src="docs/diagrams/Q22_lca.png" alt="Q22_lca" width="280"></p></td><td><strong>Trees</strong><br><code>q22_lca</code></td></tr></table>
 
 **Function (Algorithms.java):**
 
-*source: Algorithms.java*```
+*source: Algorithms.java*
 
 **Unit test (JUnit 5):**
 
@@ -944,11 +924,11 @@ Algorithms.TreeNode r = new Algorithms.TreeNode(1);
 
 ### Q22. Remove nth from end
 
-<table><tr><td>Diagram</td><td>Topic / Scene</td></tr><tr><td>&lt;p&gt;&lt;img src=&quot;docs/diagrams/Q22_removeNthFromEnd.png&quot; alt=&quot;diagram&quot; width=&quot;280&quot;&gt;&lt;/p&gt;</td><td><strong>LinkedLists</strong><br><code>q22_remove_nth_from_end</code></td></tr></table>
+<table><tr><td>Diagram</td><td>Topic / Scene</td></tr><tr><td><p><img src="docs/diagrams/Q22_removeNthFromEnd.png" alt="Q22_removeNthFromEnd" width="280"></p></td><td><strong>LinkedLists</strong><br><code>q22_remove_nth_from_end</code></td></tr></table>
 
 **Function (Algorithms.java):**
 
-*source: Algorithms.java*```
+*source: Algorithms.java*
 
 **Unit test (JUnit 5):**
 
@@ -963,11 +943,11 @@ var h = new Algorithms.ListNode(1); h.next = new Algorithms.ListNode(2); h.next.
 
 ### Q23. Is valid bst
 
-<table><tr><td>Diagram</td><td>Topic / Scene</td></tr><tr><td>&lt;p&gt;&lt;img src=&quot;docs/diagrams/Q23_isValidBST.png&quot; alt=&quot;diagram&quot; width=&quot;280&quot;&gt;&lt;/p&gt;</td><td><strong>Trees</strong><br><code>q23_is_valid_b_s_t</code></td></tr></table>
+<table><tr><td>Diagram</td><td>Topic / Scene</td></tr><tr><td><p><img src="docs/diagrams/Q23_isValidBST.png" alt="Q23_isValidBST" width="280"></p></td><td><strong>Trees</strong><br><code>q23_is_valid_b_s_t</code></td></tr></table>
 
 **Function (Algorithms.java):**
 
-*source: Algorithms.java*```
+*source: Algorithms.java*
 
 **Unit test (JUnit 5):**
 
@@ -985,11 +965,11 @@ Algorithms.TreeNode r = new Algorithms.TreeNode(2);
 
 ### Q23. Max depth
 
-<table><tr><td>Diagram</td><td>Topic / Scene</td></tr><tr><td>&lt;p&gt;&lt;em&gt;no diagram&lt;/em&gt;&lt;/p&gt;</td><td><strong>Trees</strong><br><code>s04_max_depth</code></td></tr></table>
+<table><tr><td>Diagram</td><td>Topic / Scene</td></tr><tr><td><p><em>no diagram</em></p></td><td><strong>Trees</strong><br><code>s04_max_depth</code></td></tr></table>
 
 **Function (Algorithms.java):**
 
-*source: Algorithms.java*```
+*source: Algorithms.java*
 
 **Unit test (JUnit 5):**
 
@@ -1005,11 +985,11 @@ Algorithms.TreeNode root = new Algorithms.TreeNode(1);
 
 ### Q24. Implement an inorder traversal of a binary tree (as a lazy generator).
 
-<table><tr><td>Diagram</td><td>Topic / Scene</td></tr><tr><td>&lt;p&gt;&lt;img src=&quot;docs/diagrams/Q24_inorder.png&quot; alt=&quot;diagram&quot; width=&quot;280&quot;&gt;&lt;/p&gt;</td><td><strong>Trees</strong><br><code>q24_inorder</code></td></tr></table>
+<table><tr><td>Diagram</td><td>Topic / Scene</td></tr><tr><td><p><img src="docs/diagrams/Q24_inorder.png" alt="Q24_inorder" width="280"></p></td><td><strong>Trees</strong><br><code>q24_inorder</code></td></tr></table>
 
 **Function (Algorithms.java):**
 
-*source: Algorithms.java*```
+*source: Algorithms.java*
 
 **Unit test (JUnit 5):**
 
@@ -1024,11 +1004,11 @@ Algorithms.TreeNode root = new Algorithms.TreeNode(2);
 
 ### Q24. Serialize tree
 
-<table><tr><td>Diagram</td><td>Topic / Scene</td></tr><tr><td>&lt;p&gt;&lt;img src=&quot;docs/diagrams/Q24_serializeTree.png&quot; alt=&quot;diagram&quot; width=&quot;280&quot;&gt;&lt;/p&gt;</td><td><strong>Trees</strong><br><code>q24_serialize_tree</code></td></tr></table>
+<table><tr><td>Diagram</td><td>Topic / Scene</td></tr><tr><td><p><img src="docs/diagrams/Q24_serializeTree.png" alt="Q24_serializeTree" width="280"></p></td><td><strong>Trees</strong><br><code>q24_serialize_tree</code></td></tr></table>
 
 **Function (Algorithms.java):**
 
-*source: Algorithms.java*```
+*source: Algorithms.java*
 
 **Unit test (JUnit 5):**
 
@@ -1043,11 +1023,11 @@ Algorithms.TreeNode r = new Algorithms.TreeNode(1);
 
 ### Q25. Is same tree
 
-<table><tr><td>Diagram</td><td>Topic / Scene</td></tr><tr><td>&lt;p&gt;&lt;img src=&quot;docs/diagrams/Q25_isSameTree.png&quot; alt=&quot;diagram&quot; width=&quot;280&quot;&gt;&lt;/p&gt;</td><td><strong>Trees</strong><br><code>q25_is_same_tree</code></td></tr></table>
+<table><tr><td>Diagram</td><td>Topic / Scene</td></tr><tr><td><p><img src="docs/diagrams/Q25_isSameTree.png" alt="Q25_isSameTree" width="280"></p></td><td><strong>Trees</strong><br><code>q25_is_same_tree</code></td></tr></table>
 
 **Function (Algorithms.java):**
 
-*source: Algorithms.java*```
+*source: Algorithms.java*
 
 **Unit test (JUnit 5):**
 
@@ -1062,11 +1042,11 @@ Algorithms.TreeNode a = new Algorithms.TreeNode(1); a.left = new Algorithms.Tree
 
 ### Q26. Diameter
 
-<table><tr><td>Diagram</td><td>Topic / Scene</td></tr><tr><td>&lt;p&gt;&lt;img src=&quot;docs/diagrams/Q26_diameter.png&quot; alt=&quot;diagram&quot; width=&quot;280&quot;&gt;&lt;/p&gt;</td><td><strong>Trees</strong><br><code>q26_diameter</code></td></tr></table>
+<table><tr><td>Diagram</td><td>Topic / Scene</td></tr><tr><td><p><img src="docs/diagrams/Q26_diameter.png" alt="Q26_diameter" width="280"></p></td><td><strong>Trees</strong><br><code>q26_diameter</code></td></tr></table>
 
 **Function (Algorithms.java):**
 
-*source: Algorithms.java*```
+*source: Algorithms.java*
 
 **Unit test (JUnit 5):**
 
@@ -1082,7 +1062,7 @@ Algorithms.TreeNode r = new Algorithms.TreeNode(1);
 
 ### Q26. Num islands
 
-<table><tr><td>Diagram</td><td>Topic / Scene</td></tr><tr><td>&lt;p&gt;&lt;em&gt;no diagram&lt;/em&gt;&lt;/p&gt;</td><td><strong>Graphs</strong><br><code>s13_num_islands</code></td></tr></table>
+<table><tr><td>Diagram</td><td>Topic / Scene</td></tr><tr><td><p><em>no diagram</em></p></td><td><strong>Graphs</strong><br><code>s13_num_islands</code></td></tr></table>
 
 **Function (Algorithms.java):**
 
@@ -1094,7 +1074,6 @@ public static int numIslands(char[][] grid) {
                 if (grid[r][c] == '1') { count++; dfs(grid, r, c); }
         return count;
     }
-```
 ```
 
 **Unit test (JUnit 5):**
@@ -1109,11 +1088,11 @@ char[][] g = {{'1','1','0'},{'0','1','0'},{'0','0','0'}};
 
 ### Q27. Clone graph
 
-<table><tr><td>Diagram</td><td>Topic / Scene</td></tr><tr><td>&lt;p&gt;&lt;img src=&quot;docs/diagrams/Q27_cloneGraph.png&quot; alt=&quot;diagram&quot; width=&quot;280&quot;&gt;&lt;/p&gt;</td><td><strong>Graphs</strong><br><code>q27_clone_graph</code></td></tr></table>
+<table><tr><td>Diagram</td><td>Topic / Scene</td></tr><tr><td><p><img src="docs/diagrams/Q27_cloneGraph.png" alt="Q27_cloneGraph" width="280"></p></td><td><strong>Graphs</strong><br><code>q27_clone_graph</code></td></tr></table>
 
 **Function (Algorithms.java):**
 
-*source: Algorithms.java*```
+*source: Algorithms.java*
 
 **Unit test (JUnit 5):**
 
@@ -1132,11 +1111,11 @@ var n0 = new Algorithms.GraphNode(0);
 
 ### Q27. Mirror
 
-<table><tr><td>Diagram</td><td>Topic / Scene</td></tr><tr><td>&lt;p&gt;&lt;img src=&quot;docs/diagrams/Q27_mirror.png&quot; alt=&quot;diagram&quot; width=&quot;280&quot;&gt;&lt;/p&gt;</td><td><strong>Trees</strong><br><code>q27_mirror</code></td></tr></table>
+<table><tr><td>Diagram</td><td>Topic / Scene</td></tr><tr><td><p><img src="docs/diagrams/Q27_mirror.png" alt="Q27_mirror" width="280"></p></td><td><strong>Trees</strong><br><code>q27_mirror</code></td></tr></table>
 
 **Function (Algorithms.java):**
 
-*source: Algorithms.java*```
+*source: Algorithms.java*
 
 **Unit test (JUnit 5):**
 
@@ -1152,7 +1131,7 @@ Algorithms.TreeNode r = new Algorithms.TreeNode(1);
 
 ### Q28. Can finish
 
-<table><tr><td>Diagram</td><td>Topic / Scene</td></tr><tr><td>&lt;p&gt;&lt;img src=&quot;docs/diagrams/Q28_canFinish.png&quot; alt=&quot;diagram&quot; width=&quot;280&quot;&gt;&lt;/p&gt;</td><td><strong>Graphs</strong><br><code>q28_can_finish</code></td></tr></table>
+<table><tr><td>Diagram</td><td>Topic / Scene</td></tr><tr><td><p><img src="docs/diagrams/Q28_canFinish.png" alt="Q28_canFinish" width="280"></p></td><td><strong>Graphs</strong><br><code>q28_can_finish</code></td></tr></table>
 
 **Function (Algorithms.java):**
 
@@ -1171,7 +1150,6 @@ public static boolean canFinish(int numCourses, int[][] prerequisites) {
         return visited == numCourses;
     }
 ```
-```
 
 **Unit test (JUnit 5):**
 
@@ -1185,7 +1163,7 @@ assertTrue(Algorithms.canFinish(2, new int[][]{{1,0}}));
 
 ### Q29. Dijkstra
 
-<table><tr><td>Diagram</td><td>Topic / Scene</td></tr><tr><td>&lt;p&gt;&lt;em&gt;no diagram&lt;/em&gt;&lt;/p&gt;</td><td><strong>Graphs</strong><br><code>s14_dijkstra</code></td></tr></table>
+<table><tr><td>Diagram</td><td>Topic / Scene</td></tr><tr><td><p><em>no diagram</em></p></td><td><strong>Graphs</strong><br><code>s14_dijkstra</code></td></tr></table>
 
 **Function (Algorithms.java):**
 
@@ -1207,7 +1185,6 @@ public static int dijkstra(int n, int[][] edges, int src, int dst) {
         return -1;
     }
 ```
-```
 
 **Unit test (JUnit 5):**
 
@@ -1221,7 +1198,7 @@ int[][] e = {{0,1,4},{0,2,1},{2,1,2},{1,3,1},{2,3,5}};
 
 ### Q30. Find the shortest path between two nodes in an unweighted graph.
 
-<table><tr><td>Diagram</td><td>Topic / Scene</td></tr><tr><td>&lt;p&gt;&lt;img src=&quot;docs/diagrams/Q30_shortestPath.png&quot; alt=&quot;diagram&quot; width=&quot;280&quot;&gt;&lt;/p&gt;</td><td><strong>Graphs</strong><br><code>q30_shortest_path</code></td></tr></table>
+<table><tr><td>Diagram</td><td>Topic / Scene</td></tr><tr><td><p><img src="docs/diagrams/Q30_shortestPath.png" alt="Q30_shortestPath" width="280"></p></td><td><strong>Graphs</strong><br><code>q30_shortest_path</code></td></tr></table>
 
 **Function (Algorithms.java):**
 
@@ -1244,7 +1221,6 @@ public static OptionalInt shortestPath(char[][] grid, int[] start, int[] end) {
         return OptionalInt.empty();
     }
 ```
-```
 
 **Unit test (JUnit 5):**
 
@@ -1258,7 +1234,7 @@ char[][] g = {{'.','.','.'},{'.','#','.'},{'.','.','.'}};
 
 ### Q31. Fib
 
-<table><tr><td>Diagram</td><td>Topic / Scene</td></tr><tr><td>&lt;p&gt;&lt;em&gt;no diagram&lt;/em&gt;&lt;/p&gt;</td><td><strong>Backtracking</strong><br><code>s05_fibonacci</code></td></tr></table>
+<table><tr><td>Diagram</td><td>Topic / Scene</td></tr><tr><td><p><em>no diagram</em></p></td><td><strong>Backtracking</strong><br><code>s05_fibonacci</code></td></tr></table>
 
 **Function (Algorithms.java):**
 
@@ -1270,7 +1246,6 @@ public static long fib(int n) {
         for (int i = 2; i <= n; i++) memo[i] = memo[i - 1] + memo[i - 2];
         return memo[n];
     }
-```
 ```
 
 **Unit test (JUnit 5):**
@@ -1284,7 +1259,7 @@ assertEquals(55, Algorithms.fib(10));
 
 ### Q31. Cycle undirected
 
-<table><tr><td>Diagram</td><td>Topic / Scene</td></tr><tr><td>&lt;p&gt;&lt;em&gt;no diagram&lt;/em&gt;&lt;/p&gt;</td><td><strong>Graphs</strong><br><code>s15_cycle_undirected</code></td></tr></table>
+<table><tr><td>Diagram</td><td>Topic / Scene</td></tr><tr><td><p><em>no diagram</em></p></td><td><strong>Graphs</strong><br><code>s15_cycle_undirected</code></td></tr></table>
 
 **Function (Algorithms.java):**
 
@@ -1299,7 +1274,6 @@ public static boolean hasCycleUndirected(int n, int[][] edges) {
         return false;
     }
 ```
-```
 
 **Unit test (JUnit 5):**
 
@@ -1313,7 +1287,7 @@ assertTrue(Algorithms.hasCycleUndirected(3, new int[][]{{0,1},{1,2},{2,0}}));
 
 ### Q32. Climb stairs
 
-<table><tr><td>Diagram</td><td>Topic / Scene</td></tr><tr><td>&lt;p&gt;&lt;img src=&quot;docs/diagrams/Q32_climbStairs.png&quot; alt=&quot;diagram&quot; width=&quot;280&quot;&gt;&lt;/p&gt;</td><td><strong>DynamicProgramming</strong><br><code>q32_climb_stairs</code></td></tr></table>
+<table><tr><td>Diagram</td><td>Topic / Scene</td></tr><tr><td><p><img src="docs/diagrams/Q32_climbStairs.png" alt="Q32_climbStairs" width="280"></p></td><td><strong>DynamicProgramming</strong><br><code>q32_climb_stairs</code></td></tr></table>
 
 **Function (Algorithms.java):**
 
@@ -1324,7 +1298,6 @@ public static int climbStairs(int n) {
         for (int i = 3; i <= n; i++) { int t = a + b; a = b; b = t; }
         return b;
     }
-```
 ```
 
 **Unit test (JUnit 5):**
@@ -1338,7 +1311,7 @@ assertEquals(3, Algorithms.climbStairs(3));
 
 ### Q32. Bipartite
 
-<table><tr><td>Diagram</td><td>Topic / Scene</td></tr><tr><td>&lt;p&gt;&lt;em&gt;no diagram&lt;/em&gt;&lt;/p&gt;</td><td><strong>Graphs</strong><br><code>s16_bipartite</code></td></tr></table>
+<table><tr><td>Diagram</td><td>Topic / Scene</td></tr><tr><td><p><em>no diagram</em></p></td><td><strong>Graphs</strong><br><code>s16_bipartite</code></td></tr></table>
 
 **Function (Algorithms.java):**
 
@@ -1362,7 +1335,6 @@ public static boolean isBipartite(int n, int[][] edges) {
         return true;
     }
 ```
-```
 
 **Unit test (JUnit 5):**
 
@@ -1376,7 +1348,7 @@ assertTrue(Algorithms.isBipartite(4, new int[][]{{0,1},{1,2},{2,3},{3,0}}));
 
 ### Q33. Coin change
 
-<table><tr><td>Diagram</td><td>Topic / Scene</td></tr><tr><td>&lt;p&gt;&lt;img src=&quot;docs/diagrams/Q33_coinChange.png&quot; alt=&quot;diagram&quot; width=&quot;280&quot;&gt;&lt;/p&gt;</td><td><strong>DynamicProgramming</strong><br><code>q33_coin_change</code></td></tr></table>
+<table><tr><td>Diagram</td><td>Topic / Scene</td></tr><tr><td><p><img src="docs/diagrams/Q33_coinChange.png" alt="Q33_coinChange" width="280"></p></td><td><strong>DynamicProgramming</strong><br><code>q33_coin_change</code></td></tr></table>
 
 **Function (Algorithms.java):**
 
@@ -1387,7 +1359,6 @@ public static int coinChange(int[] coins, int amount) {
             for (int c : coins) if (c <= a) dp[a] = Math.min(dp[a], dp[a - c] + 1);
         return dp[amount] > amount ? -1 : dp[amount];
     }
-```
 ```
 
 **Unit test (JUnit 5):**
@@ -1401,7 +1372,7 @@ assertEquals(3, Algorithms.coinChange(new int[]{1,2,5}, 11));
 
 ### Q33. Connected components
 
-<table><tr><td>Diagram</td><td>Topic / Scene</td></tr><tr><td>&lt;p&gt;&lt;em&gt;no diagram&lt;/em&gt;&lt;/p&gt;</td><td><strong>Graphs</strong><br><code>s17_connected_components</code></td></tr></table>
+<table><tr><td>Diagram</td><td>Topic / Scene</td></tr><tr><td><p><em>no diagram</em></p></td><td><strong>Graphs</strong><br><code>s17_connected_components</code></td></tr></table>
 
 **Function (Algorithms.java):**
 
@@ -1413,7 +1384,6 @@ public static int connectedComponents(int n, int[][] edges) {
         for (int i = 0; i < n; i++) if (uf.find(i) == i) count++;
         return count;
     }
-```
 ```
 
 **Unit test (JUnit 5):**
@@ -1427,7 +1397,7 @@ assertEquals(2, Algorithms.connectedComponents(5, new int[][]{{0,1},{1,2},{3,4}}
 
 ### Q34. Length of lis
 
-<table><tr><td>Diagram</td><td>Topic / Scene</td></tr><tr><td>&lt;p&gt;&lt;img src=&quot;docs/diagrams/Q21_mergeTwoLists.png&quot; alt=&quot;diagram&quot; width=&quot;280&quot;&gt;&lt;/p&gt;</td><td><strong>LinkedLists</strong><br><code>q34_lis</code></td></tr></table>
+<table><tr><td>Diagram</td><td>Topic / Scene</td></tr><tr><td><p><img src="docs/diagrams/Q21_mergeTwoLists.png" alt="Q21_mergeTwoLists" width="280"></p></td><td><strong>LinkedLists</strong><br><code>q34_lis</code></td></tr></table>
 
 **Function (Algorithms.java):**
 
@@ -1444,7 +1414,6 @@ public static int lengthOfLIS(int[] nums) {
         return len;
     }
 ```
-```
 
 **Unit test (JUnit 5):**
 
@@ -1457,7 +1426,7 @@ assertEquals(4, Algorithms.lengthOfLIS(new int[]{10,9,2,5,3,7,101,18}));
 
 ### Q34. Bridges
 
-<table><tr><td>Diagram</td><td>Topic / Scene</td></tr><tr><td>&lt;p&gt;&lt;em&gt;no diagram&lt;/em&gt;&lt;/p&gt;</td><td><strong>Graphs</strong><br><code>s18_bridges</code></td></tr></table>
+<table><tr><td>Diagram</td><td>Topic / Scene</td></tr><tr><td><p><em>no diagram</em></p></td><td><strong>Graphs</strong><br><code>s18_bridges</code></td></tr></table>
 
 **Function (Algorithms.java):**
 
@@ -1474,7 +1443,6 @@ public static List<List<Integer>> findBridges(int n, int[][] edges) {
         return bridges;
     }
 ```
-```
 
 **Unit test (JUnit 5):**
 
@@ -1489,7 +1457,7 @@ public static List<List<Integer>> findBridges(int n, int[][] edges) {
 
 ### Q35. Edit distance
 
-<table><tr><td>Diagram</td><td>Topic / Scene</td></tr><tr><td>&lt;p&gt;&lt;img src=&quot;docs/diagrams/Q35_editDistance.png&quot; alt=&quot;diagram&quot; width=&quot;280&quot;&gt;&lt;/p&gt;</td><td><strong>DynamicProgramming</strong><br><code>q35_edit_distance</code></td></tr></table>
+<table><tr><td>Diagram</td><td>Topic / Scene</td></tr><tr><td><p><img src="docs/diagrams/Q35_editDistance.png" alt="Q35_editDistance" width="280"></p></td><td><strong>DynamicProgramming</strong><br><code>q35_edit_distance</code></td></tr></table>
 
 **Function (Algorithms.java):**
 
@@ -1505,7 +1473,6 @@ public static int editDistance(String a, String b) {
         return dp[a.length()][b.length()];
     }
 ```
-```
 
 **Unit test (JUnit 5):**
 
@@ -1518,7 +1485,7 @@ assertEquals(3, Algorithms.editDistance("horse", "ros"));
 
 ### Q36. Knapsack
 
-<table><tr><td>Diagram</td><td>Topic / Scene</td></tr><tr><td>&lt;p&gt;&lt;img src=&quot;docs/diagrams/Q36_knapsack.png&quot; alt=&quot;diagram&quot; width=&quot;280&quot;&gt;&lt;/p&gt;</td><td><strong>DynamicProgramming</strong><br><code>q36_knapsack</code></td></tr></table>
+<table><tr><td>Diagram</td><td>Topic / Scene</td></tr><tr><td><p><img src="docs/diagrams/Q36_knapsack.png" alt="Q36_knapsack" width="280"></p></td><td><strong>DynamicProgramming</strong><br><code>q36_knapsack</code></td></tr></table>
 
 **Function (Algorithms.java):**
 
@@ -1537,7 +1504,6 @@ public static KnapsackResult knapsack(int[] weights, int[] values, int capacity)
         return new KnapsackResult(dp[n][capacity], items);
     }
 ```
-```
 
 **Unit test (JUnit 5):**
 
@@ -1551,7 +1517,7 @@ var r = Algorithms.knapsack(new int[]{1,3,4,5}, new int[]{1,4,5,7}, 7);
 
 ### Q38. Implement interpolation search.
 
-<table><tr><td>Diagram</td><td>Topic / Scene</td></tr><tr><td>&lt;p&gt;&lt;img src=&quot;docs/diagrams/Q38_interpolationSearch.png&quot; alt=&quot;diagram&quot; width=&quot;280&quot;&gt;&lt;/p&gt;</td><td><strong>Searching</strong><br><code>q38_interpolation_search</code></td></tr></table>
+<table><tr><td>Diagram</td><td>Topic / Scene</td></tr><tr><td><p><img src="docs/diagrams/Q38_interpolationSearch.png" alt="Q38_interpolationSearch" width="280"></p></td><td><strong>Searching</strong><br><code>q38_interpolation_search</code></td></tr></table>
 
 **Function (Algorithms.java):**
 
@@ -1567,7 +1533,6 @@ public static int interpolationSearch(int[] a, int key) {
         return -1;
     }
 ```
-```
 
 **Unit test (JUnit 5):**
 
@@ -1582,7 +1547,7 @@ int[] a = {10,20,30,40,50};
 
 ### Q39. Kth small est
 
-<table><tr><td>Diagram</td><td>Topic / Scene</td></tr><tr><td>&lt;p&gt;&lt;em&gt;no diagram&lt;/em&gt;&lt;/p&gt;</td><td><strong>Heap_PQ</strong><br><code>q39_kth_smallest</code></td></tr></table>
+<table><tr><td>Diagram</td><td>Topic / Scene</td></tr><tr><td><p><em>no diagram</em></p></td><td><strong>Heap_PQ</strong><br><code>q39_kth_smallest</code></td></tr></table>
 
 **Function (Algorithms.java):**
 
@@ -1591,7 +1556,6 @@ public static int kthSmallest(int[] a, int k) {
         var list = Arrays.stream(a).boxed().collect(Collectors.toList());
         return quickselect(list, k - 1);
     }
-```
 ```
 
 **Unit test (JUnit 5):**
@@ -1605,7 +1569,7 @@ assertEquals(7, Algorithms.kthSmallest(new int[]{7,10,4,3,20,15}, 3));
 
 ### Q40. Count inversions
 
-<table><tr><td>Diagram</td><td>Topic / Scene</td></tr><tr><td>&lt;p&gt;&lt;img src=&quot;docs/diagrams/Q40_countInversions.png&quot; alt=&quot;diagram&quot; width=&quot;280&quot;&gt;&lt;/p&gt;</td><td><strong>DynamicProgramming</strong><br><code>q40_count_inversions</code></td></tr></table>
+<table><tr><td>Diagram</td><td>Topic / Scene</td></tr><tr><td><p><img src="docs/diagrams/Q40_countInversions.png" alt="Q40_countInversions" width="280"></p></td><td><strong>DynamicProgramming</strong><br><code>q40_count_inversions</code></td></tr></table>
 
 **Function (Algorithms.java):**
 
@@ -1613,7 +1577,6 @@ assertEquals(7, Algorithms.kthSmallest(new int[]{7,10,4,3,20,15}, 3));
 public static int countInversions(int[] a) {
         return mergeSortCount(a, 0, a.length - 1, new int[a.length]);
     }
-```
 ```
 
 **Unit test (JUnit 5):**
@@ -1630,7 +1593,7 @@ assertEquals(3, Algorithms.countInversions(new int[]{2,4,1,3,5}));
 
 ### A1. Bubble sort
 
-<table><tr><td>Diagram</td><td>Topic / Scene</td></tr><tr><td>&lt;p&gt;&lt;img src=&quot;docs/diagrams/A1_bubbleSort.png&quot; alt=&quot;diagram&quot; width=&quot;280&quot;&gt;&lt;/p&gt;</td><td><strong>Sorting</strong><br><code>a1_bubble_sort</code></td></tr></table>
+<table><tr><td>Diagram</td><td>Topic / Scene</td></tr><tr><td><p><img src="docs/diagrams/A1_bubbleSort.png" alt="A1_bubbleSort" width="280"></p></td><td><strong>Sorting</strong><br><code>a1_bubble_sort</code></td></tr></table>
 
 **Function (Algorithms.java):**
 
@@ -1640,7 +1603,6 @@ public static void bubbleSort(int[] a) {
             for (int j = 0; j < a.length - 1 - i; j++)
                 if (a[j] > a[j + 1]) { int t = a[j]; a[j] = a[j+1]; a[j+1] = t; }
     }
-```
 ```
 
 **Unit test (JUnit 5):**
@@ -1655,7 +1617,7 @@ int[] a = {5,2,8,1,9}; Algorithms.bubbleSort(a);
 
 ### A2. Merge sort
 
-<table><tr><td>Diagram</td><td>Topic / Scene</td></tr><tr><td>&lt;p&gt;&lt;em&gt;no diagram&lt;/em&gt;&lt;/p&gt;</td><td><strong>Sorting</strong><br><code>s02_merge_sort</code></td></tr></table>
+<table><tr><td>Diagram</td><td>Topic / Scene</td></tr><tr><td><p><em>no diagram</em></p></td><td><strong>Sorting</strong><br><code>s02_merge_sort</code></td></tr></table>
 
 **Function (Algorithms.java):**
 
@@ -1667,7 +1629,6 @@ public static int[] mergeSort(int[] a) {
         int[] right = mergeSort(Arrays.copyOfRange(a, mid, a.length));
         return mergeSorted(left, right);
     }
-```
 ```
 
 **Unit test (JUnit 5):**
@@ -1681,13 +1642,12 @@ assertArrayEquals(new int[]{1,2,5,8,9}, Algorithms.mergeSort(new int[]{5,2,8,1,9
 
 ### A3. Quick sort
 
-<table><tr><td>Diagram</td><td>Topic / Scene</td></tr><tr><td>&lt;p&gt;&lt;img src=&quot;docs/diagrams/A3_quickSort.png&quot; alt=&quot;diagram&quot; width=&quot;280&quot;&gt;&lt;/p&gt;</td><td><strong>Sorting</strong><br><code>a3_quick_sort</code></td></tr></table>
+<table><tr><td>Diagram</td><td>Topic / Scene</td></tr><tr><td><p><img src="docs/diagrams/A3_quickSort.png" alt="A3_quickSort" width="280"></p></td><td><strong>Sorting</strong><br><code>a3_quick_sort</code></td></tr></table>
 
 **Function (Algorithms.java):**
 
 ```java
 public static void quickSort(int[] a) { quickSort(a, 0, a.length - 1); }
-```
 ```
 
 **Unit test (JUnit 5):**
@@ -1702,11 +1662,11 @@ int[] a = {5,2,8,1,9}; Algorithms.quickSort(a);
 
 ### A4. Heap sort
 
-<table><tr><td>Diagram</td><td>Topic / Scene</td></tr><tr><td>&lt;p&gt;&lt;img src=&quot;docs/diagrams/A4_heapSort.png&quot; alt=&quot;diagram&quot; width=&quot;280&quot;&gt;&lt;/p&gt;</td><td><strong>Sorting</strong><br><code>a4_heap_sort</code></td></tr></table>
+<table><tr><td>Diagram</td><td>Topic / Scene</td></tr><tr><td><p><img src="docs/diagrams/A4_heapSort.png" alt="A4_heapSort" width="280"></p></td><td><strong>Sorting</strong><br><code>a4_heap_sort</code></td></tr></table>
 
 **Function (Algorithms.java):**
 
-*source: Algorithms.java*```
+*source: Algorithms.java*
 
 **Unit test (JUnit 5):**
 
@@ -1719,7 +1679,7 @@ assertEquals(List.of(1,2,5,8,9), Algorithms.heapSort(List.of(5,2,8,1,9)));
 
 ### A5. Implement breadth-first search.
 
-<table><tr><td>Diagram</td><td>Topic / Scene</td></tr><tr><td>&lt;p&gt;&lt;em&gt;no diagram&lt;/em&gt;&lt;/p&gt;</td><td><strong>Graphs</strong><br><code>s03_bfs</code></td></tr></table>
+<table><tr><td>Diagram</td><td>Topic / Scene</td></tr><tr><td><p><em>no diagram</em></p></td><td><strong>Graphs</strong><br><code>s03_bfs</code></td></tr></table>
 
 **Function (Algorithms.java):**
 
@@ -1735,7 +1695,6 @@ public static <N> List<N> bfs(Map<N, List<N>> graph, N start) {
         return new ArrayList<>(visited);
     }
 ```
-```
 
 **Unit test (JUnit 5):**
 
@@ -1749,7 +1708,7 @@ Map<Integer, List<Integer>> g = Map.of(1, List.of(2,3), 2, List.of(4), 3, List.o
 
 ### A6. Implement depth-first search (as a lazy generator over a Graph).
 
-<table><tr><td>Diagram</td><td>Topic / Scene</td></tr><tr><td>&lt;p&gt;&lt;em&gt;no diagram&lt;/em&gt;&lt;/p&gt;</td><td><strong>Graphs</strong><br><code>s09_dfs</code></td></tr></table>
+<table><tr><td>Diagram</td><td>Topic / Scene</td></tr><tr><td><p><em>no diagram</em></p></td><td><strong>Graphs</strong><br><code>s09_dfs</code></td></tr></table>
 
 **Function (Algorithms.java):**
 
@@ -1765,7 +1724,6 @@ public static <N> List<N> dfs(Map<N, List<N>> graph, N start) {
         return new ArrayList<>(visited);
     }
 ```
-```
 
 **Unit test (JUnit 5):**
 
@@ -1779,11 +1737,11 @@ Map<String, List<String>> g = Map.of("A", List.of("B","C"), "B", List.of("D"), "
 
 ### A7. Union find
 
-<table><tr><td>Diagram</td><td>Topic / Scene</td></tr><tr><td>&lt;p&gt;&lt;em&gt;no diagram&lt;/em&gt;&lt;/p&gt;</td><td><strong>UnionFind</strong><br><code>s10_union_find</code></td></tr></table>
+<table><tr><td>Diagram</td><td>Topic / Scene</td></tr><tr><td><p><em>no diagram</em></p></td><td><strong>UnionFind</strong><br><code>s10_union_find</code></td></tr></table>
 
 **Function (Algorithms.java):**
 
-*source: Algorithms.java*```
+*source: Algorithms.java*
 
 **Unit test (JUnit 5):**
 
@@ -1799,7 +1757,7 @@ var uf = new Algorithms.UnionFind(4);
 
 ### A8. Sieve
 
-<table><tr><td>Diagram</td><td>Topic / Scene</td></tr><tr><td>&lt;p&gt;&lt;em&gt;no diagram&lt;/em&gt;&lt;/p&gt;</td><td><strong>NumberTheory</strong><br><code>s08_sieve</code></td></tr></table>
+<table><tr><td>Diagram</td><td>Topic / Scene</td></tr><tr><td><p><em>no diagram</em></p></td><td><strong>NumberTheory</strong><br><code>s08_sieve</code></td></tr></table>
 
 **Function (Algorithms.java):**
 
@@ -1814,7 +1772,6 @@ public static List<Integer> sieve(int n) {
         return out;
     }
 ```
-```
 
 **Unit test (JUnit 5):**
 
@@ -1827,7 +1784,7 @@ assertEquals(List.of(2,3,5,7,11,13,17,19), Algorithms.sieve(20));
 
 ### A11. Sliding window max
 
-<table><tr><td>Diagram</td><td>Topic / Scene</td></tr><tr><td>&lt;p&gt;&lt;img src=&quot;docs/diagrams/A11_slidingWindowMax.png&quot; alt=&quot;diagram&quot; width=&quot;280&quot;&gt;&lt;/p&gt;</td><td><strong>Arrays_Subarrays</strong><br><code>a11_sliding_window_max</code></td></tr></table>
+<table><tr><td>Diagram</td><td>Topic / Scene</td></tr><tr><td><p><img src="docs/diagrams/A11_slidingWindowMax.png" alt="A11_slidingWindowMax" width="280"></p></td><td><strong>Arrays_Subarrays</strong><br><code>a11_sliding_window_max</code></td></tr></table>
 
 **Function (Algorithms.java):**
 
@@ -1845,7 +1802,6 @@ public static int[] slidingWindowMax(int[] a, int k) {
         return out;
     }
 ```
-```
 
 **Unit test (JUnit 5):**
 
@@ -1858,7 +1814,7 @@ assertArrayEquals(new int[]{3,3,5,5,6,7}, Algorithms.slidingWindowMax(new int[]{
 
 ### A12. Topo sort
 
-<table><tr><td>Diagram</td><td>Topic / Scene</td></tr><tr><td>&lt;p&gt;&lt;em&gt;no diagram&lt;/em&gt;&lt;/p&gt;</td><td><strong>Spanning_Topo</strong><br><code>s12_topo_sort</code></td></tr></table>
+<table><tr><td>Diagram</td><td>Topic / Scene</td></tr><tr><td><p><em>no diagram</em></p></td><td><strong>Spanning_Topo</strong><br><code>s12_topo_sort</code></td></tr></table>
 
 **Function (Algorithms.java):**
 
@@ -1877,7 +1833,6 @@ public static List<Integer> topoSort(int n, int[][] edges) {
         return out.size() == n ? out : List.of();
     }
 ```
-```
 
 **Unit test (JUnit 5):**
 
@@ -1891,7 +1846,7 @@ public static List<Integer> topoSort(int n, int[][] edges) {
 
 ### A13. Kruskal
 
-<table><tr><td>Diagram</td><td>Topic / Scene</td></tr><tr><td>&lt;p&gt;&lt;em&gt;no diagram&lt;/em&gt;&lt;/p&gt;</td><td><strong>Spanning_Topo</strong><br><code>s11_kruskal</code></td></tr></table>
+<table><tr><td>Diagram</td><td>Topic / Scene</td></tr><tr><td><p><em>no diagram</em></p></td><td><strong>Spanning_Topo</strong><br><code>s11_kruskal</code></td></tr></table>
 
 **Function (Algorithms.java):**
 
@@ -1902,7 +1857,6 @@ public static int kruskal(int n, int[][] edges) {
         for (var e : edges) if (uf.union(e[0], e[1])) { total += e[2]; count++; }
         return count == n - 1 ? total : -1;
     }
-```
 ```
 
 **Unit test (JUnit 5):**
@@ -1917,7 +1871,7 @@ public static int kruskal(int n, int[][] edges) {
 
 ### A15. Lcs
 
-<table><tr><td>Diagram</td><td>Topic / Scene</td></tr><tr><td>&lt;p&gt;&lt;img src=&quot;docs/diagrams/A15_lcs.png&quot; alt=&quot;diagram&quot; width=&quot;280&quot;&gt;&lt;/p&gt;</td><td><strong>DynamicProgramming</strong><br><code>a15_lcs</code></td></tr></table>
+<table><tr><td>Diagram</td><td>Topic / Scene</td></tr><tr><td><p><img src="docs/diagrams/A15_lcs.png" alt="A15_lcs" width="280"></p></td><td><strong>DynamicProgramming</strong><br><code>a15_lcs</code></td></tr></table>
 
 **Function (Algorithms.java):**
 
@@ -1929,7 +1883,6 @@ public static int lcs(String a, String b) {
                 dp[i][j] = a.charAt(i-1) == b.charAt(j-1) ? dp[i-1][j-1] + 1 : Math.max(dp[i-1][j], dp[i][j-1]);
         return dp[a.length()][b.length()];
     }
-```
 ```
 
 **Unit test (JUnit 5):**
@@ -1943,11 +1896,11 @@ assertEquals(3, Algorithms.lcs("abcde", "ace"));
 
 ### A16. Level order
 
-<table><tr><td>Diagram</td><td>Topic / Scene</td></tr><tr><td>&lt;p&gt;&lt;img src=&quot;docs/diagrams/A16_levelOrder.png&quot; alt=&quot;diagram&quot; width=&quot;280&quot;&gt;&lt;/p&gt;</td><td><strong>Trees</strong><br><code>a16_level_order</code></td></tr></table>
+<table><tr><td>Diagram</td><td>Topic / Scene</td></tr><tr><td><p><img src="docs/diagrams/A16_levelOrder.png" alt="A16_levelOrder" width="280"></p></td><td><strong>Trees</strong><br><code>a16_level_order</code></td></tr></table>
 
 **Function (Algorithms.java):**
 
-*source: Algorithms.java*```
+*source: Algorithms.java*
 
 **Unit test (JUnit 5):**
 
@@ -1962,7 +1915,7 @@ Algorithms.TreeNode root = new Algorithms.TreeNode(1);
 
 ### A17. Prim
 
-<table><tr><td>Diagram</td><td>Topic / Scene</td></tr><tr><td>&lt;p&gt;&lt;img src=&quot;docs/diagrams/A17_prim.png&quot; alt=&quot;diagram&quot; width=&quot;280&quot;&gt;&lt;/p&gt;</td><td><strong>Spanning_Topo</strong><br><code>a17_prim</code></td></tr></table>
+<table><tr><td>Diagram</td><td>Topic / Scene</td></tr><tr><td><p><img src="docs/diagrams/A17_prim.png" alt="A17_prim" width="280"></p></td><td><strong>Spanning_Topo</strong><br><code>a17_prim</code></td></tr></table>
 
 **Function (Algorithms.java):**
 
@@ -1982,7 +1935,6 @@ public static int prim(int n, int[][] edges) {
         return count == n ? total : -1;
     }
 ```
-```
 
 **Unit test (JUnit 5):**
 
@@ -1995,7 +1947,7 @@ assertEquals(3, Algorithms.prim(3, new int[][]{{0,1,1},{1,2,2},{0,2,3}}));
 
 ### A18. Matrix chain
 
-<table><tr><td>Diagram</td><td>Topic / Scene</td></tr><tr><td>&lt;p&gt;&lt;img src=&quot;docs/diagrams/A18_matrixChain.png&quot; alt=&quot;diagram&quot; width=&quot;280&quot;&gt;&lt;/p&gt;</td><td><strong>DynamicProgramming</strong><br><code>a18_matrix_chain</code></td></tr></table>
+<table><tr><td>Diagram</td><td>Topic / Scene</td></tr><tr><td><p><img src="docs/diagrams/A18_matrixChain.png" alt="A18_matrixChain" width="280"></p></td><td><strong>DynamicProgramming</strong><br><code>a18_matrix_chain</code></td></tr></table>
 
 **Function (Algorithms.java):**
 
@@ -2012,7 +1964,6 @@ public static int matrixChain(int[] dims) {
         return dp[0][n-1];
     }
 ```
-```
 
 **Unit test (JUnit 5):**
 
@@ -2026,7 +1977,7 @@ public static int matrixChain(int[] dims) {
 
 ### A21. Selection sort
 
-<table><tr><td>Diagram</td><td>Topic / Scene</td></tr><tr><td>&lt;p&gt;&lt;img src=&quot;docs/diagrams/A21_selectionSort.png&quot; alt=&quot;diagram&quot; width=&quot;280&quot;&gt;&lt;/p&gt;</td><td><strong>Sorting</strong><br><code>a21_selection_sort</code></td></tr></table>
+<table><tr><td>Diagram</td><td>Topic / Scene</td></tr><tr><td><p><img src="docs/diagrams/A21_selectionSort.png" alt="A21_selectionSort" width="280"></p></td><td><strong>Sorting</strong><br><code>a21_selection_sort</code></td></tr></table>
 
 **Function (Algorithms.java):**
 
@@ -2038,7 +1989,6 @@ public static void selectionSort(int[] a) {
             int t = a[i]; a[i] = a[min]; a[min] = t;
         }
     }
-```
 ```
 
 **Unit test (JUnit 5):**
@@ -2053,7 +2003,7 @@ int[] a = {5,2,8,1,9}; Algorithms.selectionSort(a);
 
 ### A22. Insertion sort
 
-<table><tr><td>Diagram</td><td>Topic / Scene</td></tr><tr><td>&lt;p&gt;&lt;img src=&quot;docs/diagrams/A22_insertionSort.png&quot; alt=&quot;diagram&quot; width=&quot;280&quot;&gt;&lt;/p&gt;</td><td><strong>Sorting</strong><br><code>a22_insertion_sort</code></td></tr></table>
+<table><tr><td>Diagram</td><td>Topic / Scene</td></tr><tr><td><p><img src="docs/diagrams/A22_insertionSort.png" alt="A22_insertionSort" width="280"></p></td><td><strong>Sorting</strong><br><code>a22_insertion_sort</code></td></tr></table>
 
 **Function (Algorithms.java):**
 
@@ -2065,7 +2015,6 @@ public static void insertionSort(int[] a) {
             a[j + 1] = key;
         }
     }
-```
 ```
 
 **Unit test (JUnit 5):**
@@ -2080,7 +2029,7 @@ int[] a = {5,2,8,1,9}; Algorithms.insertionSort(a);
 
 ### A25. Kmp
 
-<table><tr><td>Diagram</td><td>Topic / Scene</td></tr><tr><td>&lt;p&gt;&lt;img src=&quot;docs/diagrams/A25_kmp.png&quot; alt=&quot;diagram&quot; width=&quot;280&quot;&gt;&lt;/p&gt;</td><td><strong>Strings</strong><br><code>a25_kmp</code></td></tr></table>
+<table><tr><td>Diagram</td><td>Topic / Scene</td></tr><tr><td><p><img src="docs/diagrams/A25_kmp.png" alt="A25_kmp" width="280"></p></td><td><strong>Strings</strong><br><code>a25_kmp</code></td></tr></table>
 
 **Function (Algorithms.java):**
 
@@ -2099,7 +2048,6 @@ public static int kmpSearch(String text, String pat) {
         return -1;
     }
 ```
-```
 
 **Unit test (JUnit 5):**
 
@@ -2113,7 +2061,7 @@ assertEquals(2, Algorithms.kmpSearch("hello world", "llo"));
 
 ### A26. Rabin karp
 
-<table><tr><td>Diagram</td><td>Topic / Scene</td></tr><tr><td>&lt;p&gt;&lt;img src=&quot;docs/diagrams/A26_rabinKarp.png&quot; alt=&quot;diagram&quot; width=&quot;280&quot;&gt;&lt;/p&gt;</td><td><strong>Strings</strong><br><code>a26_rabin_karp</code></td></tr></table>
+<table><tr><td>Diagram</td><td>Topic / Scene</td></tr><tr><td><p><img src="docs/diagrams/A26_rabinKarp.png" alt="A26_rabinKarp" width="280"></p></td><td><strong>Strings</strong><br><code>a26_rabin_karp</code></td></tr></table>
 
 **Function (Algorithms.java):**
 
@@ -2132,7 +2080,6 @@ public static int rabinKarp(String text, String pat) {
         return -1;
     }
 ```
-```
 
 **Unit test (JUnit 5):**
 
@@ -2146,11 +2093,11 @@ assertEquals(2, Algorithms.rabinKarp("hello world", "llo"));
 
 ### A27. Trie
 
-<table><tr><td>Diagram</td><td>Topic / Scene</td></tr><tr><td>&lt;p&gt;&lt;img src=&quot;docs/diagrams/A27_trie.png&quot; alt=&quot;diagram&quot; width=&quot;280&quot;&gt;&lt;/p&gt;</td><td><strong>Tries</strong><br><code>a27_trie</code></td></tr></table>
+<table><tr><td>Diagram</td><td>Topic / Scene</td></tr><tr><td><p><img src="docs/diagrams/A27_trie.png" alt="A27_trie" width="280"></p></td><td><strong>Tries</strong><br><code>a27_trie</code></td></tr></table>
 
 **Function (Algorithms.java):**
 
-*source: Algorithms.java*```
+*source: Algorithms.java*
 
 **Unit test (JUnit 5):**
 
@@ -2166,7 +2113,7 @@ var t = new Algorithms.Trie();
 
 ### A28. Subsets
 
-<table><tr><td>Diagram</td><td>Topic / Scene</td></tr><tr><td>&lt;p&gt;&lt;img src=&quot;docs/diagrams/A28_subsets.png&quot; alt=&quot;diagram&quot; width=&quot;280&quot;&gt;&lt;/p&gt;</td><td><strong>Backtracking</strong><br><code>a28_subsets</code></td></tr></table>
+<table><tr><td>Diagram</td><td>Topic / Scene</td></tr><tr><td><p><img src="docs/diagrams/A28_subsets.png" alt="A28_subsets" width="280"></p></td><td><strong>Backtracking</strong><br><code>a28_subsets</code></td></tr></table>
 
 **Function (Algorithms.java):**
 
@@ -2176,7 +2123,6 @@ public static List<List<Integer>> subsets(int[] nums) {
         backtrackSubsets(nums, 0, cur, res);
         return res;
     }
-```
 ```
 
 **Unit test (JUnit 5):**
@@ -2192,7 +2138,7 @@ var s = Algorithms.subsets(new int[]{1,2});
 
 ### A29. Permutations
 
-<table><tr><td>Diagram</td><td>Topic / Scene</td></tr><tr><td>&lt;p&gt;&lt;img src=&quot;docs/diagrams/A29_permutations.png&quot; alt=&quot;diagram&quot; width=&quot;280&quot;&gt;&lt;/p&gt;</td><td><strong>Backtracking</strong><br><code>a29_permutations</code></td></tr></table>
+<table><tr><td>Diagram</td><td>Topic / Scene</td></tr><tr><td><p><img src="docs/diagrams/A29_permutations.png" alt="A29_permutations" width="280"></p></td><td><strong>Backtracking</strong><br><code>a29_permutations</code></td></tr></table>
 
 **Function (Algorithms.java):**
 
@@ -2203,7 +2149,6 @@ public static List<List<Integer>> permutations(int[] nums) {
         backtrackPerm(nums, new ArrayList<>(), used, res);
         return res;
     }
-```
 ```
 
 **Unit test (JUnit 5):**
@@ -2217,7 +2162,7 @@ assertEquals(6, Algorithms.permutations(new int[]{1,2,3}).size());
 
 ### A30. N queens
 
-<table><tr><td>Diagram</td><td>Topic / Scene</td></tr><tr><td>&lt;p&gt;&lt;img src=&quot;docs/diagrams/A30_nQueens.png&quot; alt=&quot;diagram&quot; width=&quot;280&quot;&gt;&lt;/p&gt;</td><td><strong>Backtracking</strong><br><code>a30_n_queens</code></td></tr></table>
+<table><tr><td>Diagram</td><td>Topic / Scene</td></tr><tr><td><p><img src="docs/diagrams/A30_nQueens.png" alt="A30_nQueens" width="280"></p></td><td><strong>Backtracking</strong><br><code>a30_n_queens</code></td></tr></table>
 
 **Function (Algorithms.java):**
 
@@ -2227,7 +2172,6 @@ public static int nQueens(int n) {
         placeQueens(n, 0, cols, new boolean[n], new boolean[2 * n], new boolean[2 * n], count);
         return count[0];
     }
-```
 ```
 
 **Unit test (JUnit 5):**
@@ -2241,11 +2185,11 @@ assertEquals(2, Algorithms.nQueens(4));
 
 ### A31. Segment tree
 
-<table><tr><td>Diagram</td><td>Topic / Scene</td></tr><tr><td>&lt;p&gt;&lt;img src=&quot;docs/diagrams/A31_segmentTree.png&quot; alt=&quot;diagram&quot; width=&quot;280&quot;&gt;&lt;/p&gt;</td><td><strong>SegmentTree</strong><br><code>a31_segment_tree</code></td></tr></table>
+<table><tr><td>Diagram</td><td>Topic / Scene</td></tr><tr><td><p><img src="docs/diagrams/A31_segmentTree.png" alt="A31_segmentTree" width="280"></p></td><td><strong>SegmentTree</strong><br><code>a31_segment_tree</code></td></tr></table>
 
 **Function (Algorithms.java):**
 
-*source: Algorithms.java*```
+*source: Algorithms.java*
 
 **Unit test (JUnit 5):**
 
@@ -2263,7 +2207,7 @@ var st = new Algorithms.SegmentTree(new int[]{1,3,5,7,9});
 
 ### G0. Astar
 
-<table><tr><td>Diagram</td><td>Topic / Scene</td></tr><tr><td>&lt;p&gt;&lt;em&gt;no diagram&lt;/em&gt;&lt;/p&gt;</td><td><strong>Graphs</strong><br><code>astar</code></td></tr></table>
+<table><tr><td>Diagram</td><td>Topic / Scene</td></tr><tr><td><p><em>no diagram</em></p></td><td><strong>Graphs</strong><br><code>astar</code></td></tr></table>
 
 **Function (Algorithms.java):**
 
@@ -2292,7 +2236,6 @@ public static OptionalInt astar(char[][] grid, int[] start, int[] end) {
         return OptionalInt.empty();
     }
 ```
-```
 
 **Unit test (JUnit 5):**
 
@@ -2306,7 +2249,7 @@ char[][] g = {{'.','.','.'},{'.','#','.'},{'.','.','.'}};
 
 ### G0. Bellmanford
 
-<table><tr><td>Diagram</td><td>Topic / Scene</td></tr><tr><td>&lt;p&gt;&lt;em&gt;no diagram&lt;/em&gt;&lt;/p&gt;</td><td><strong>Graphs</strong><br><code>bellman_ford</code></td></tr></table>
+<table><tr><td>Diagram</td><td>Topic / Scene</td></tr><tr><td><p><em>no diagram</em></p></td><td><strong>Graphs</strong><br><code>bellman_ford</code></td></tr></table>
 
 **Function (Algorithms.java):**
 
@@ -2319,7 +2262,6 @@ public static int[] bellmanFord(int n, int[][] edges, int src) {
         for (var e : edges) if (dist[e[0]] + e[2] < dist[e[1]]) return null;
         return dist;
     }
-```
 ```
 
 **Unit test (JUnit 5):**
@@ -2335,7 +2277,7 @@ int[][] e = {{0,1,4},{0,2,1},{2,1,2},{1,3,1},{2,3,5}};
 
 ### G0. Floodfill
 
-<table><tr><td>Diagram</td><td>Topic / Scene</td></tr><tr><td>&lt;p&gt;&lt;em&gt;no diagram&lt;/em&gt;&lt;/p&gt;</td><td><strong>Graphs</strong><br><code>flood_fill</code></td></tr></table>
+<table><tr><td>Diagram</td><td>Topic / Scene</td></tr><tr><td><p><em>no diagram</em></p></td><td><strong>Graphs</strong><br><code>flood_fill</code></td></tr></table>
 
 **Function (Algorithms.java):**
 
@@ -2357,7 +2299,6 @@ public static int[][] floodFill(int[][] image, int sr, int sc, int color) {
         return image;
     }
 ```
-```
 
 **Unit test (JUnit 5):**
 
@@ -2372,7 +2313,7 @@ int[][] img = {{1,1,1},{1,1,0},{1,0,1}};
 
 ### G0. Floydwarshall
 
-<table><tr><td>Diagram</td><td>Topic / Scene</td></tr><tr><td>&lt;p&gt;&lt;em&gt;no diagram&lt;/em&gt;&lt;/p&gt;</td><td><strong>Graphs</strong><br><code>floyd_warshall</code></td></tr></table>
+<table><tr><td>Diagram</td><td>Topic / Scene</td></tr><tr><td><p><em>no diagram</em></p></td><td><strong>Graphs</strong><br><code>floyd_warshall</code></td></tr></table>
 
 **Function (Algorithms.java):**
 
@@ -2388,7 +2329,6 @@ public static int[][] floydWarshall(int n, int[][] edges) {
                     if (d[i][k] + d[k][j] < d[i][j]) d[i][j] = d[i][k] + d[k][j];
         return d;
     }
-```
 ```
 
 **Unit test (JUnit 5):**
@@ -2411,8 +2351,6 @@ int[][] e = {{0,1,4},{0,2,1},{2,1,2},{1,3,1},{2,3,5}};
 
 - **96 tests**, all passing. Every `@Test` is named `<Q|A><n>_<topic>` so a failure maps straight to
   a question or algorithm.
-- Tests assert real invariants (e.g. `twoSum` returns the right indices, `heapSort` yields ascending
-  order, `kthSmallest` of `[7,10,4,3,20,15]` k=3 is `7`, `countInversions` of `[2,4,1,3,5]` is `3`).
 
 ---
 ## 🗂️ Layout
@@ -2422,8 +2360,8 @@ dsa-java-gradleqa/
 ├── build.gradle
 ├── settings.gradle
 ├── gradle/wrapper/        # Gradle 8.2.1 (Java 17)
-├── scripts/gen_qa_diagrams.py # emits one mermaid .mmd per test method
-├── docs/diagrams/         # 90 per-method PNGs + 8 overview PNGs + .mmd sources
+├── scripts/gen_qa_diagrams.py
+├── docs/diagrams/         # per-method PNGs + .mmd sources
 └── src/
     ├── main/java/dsa/Algorithms.java      # all Q + A methods
     └── test/java/dsa/AlgorithmsTest.java  # 96 JUnit tests (named per method)
@@ -2433,7 +2371,5 @@ dsa-java-gradleqa/
 ## 🔧 Tech & conventions
 
 - **Java 17** (sdkman `17.0.12-graal`) · **Gradle 8.2.1** · **JUnit 5.9.1**
-- Modern Java: `record` (e.g. `Result`, `Subarray`), `sealed` where useful, `var`, Stream API
-  (`groupAnagrams`, `sumNumbers`), generics + wildcards, `Optional`, pattern-matching `switch`.
+- Modern Java: `record`, `sealed`, `var`, Stream API, generics + wildcards, `Optional`, pattern-matching `switch`.
 - Diagrams: generated with Mermaid CLI (`mmdc`) → **PNG only** (no SVG), one per question/algorithm.
-- Regenerate diagrams anytime: `python3 scripts/gen_qa_diagrams.py && mmdc -i docs/diagrams/<m>.mmd -o docs/diagrams/<m>.png -t neutral`
