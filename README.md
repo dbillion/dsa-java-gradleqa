@@ -13,8 +13,8 @@ source + the real passing unit test, in the style of the
 ## Visual explainers (Manim GIFs)
 
 Generated from the actual `Algorithms.java` source and the real JUnit output. Grouped by
-category. (41 of the 83 planned explainers are rendered so far; the rest land as the
-pipeline finishes.)
+category. (70 of the 83 planned explainers are rendered so far; the rest land
+as the pipeline finishes.)
 
 ### Q — Interview Questions (brute-force vs optimized)
 
@@ -225,6 +225,7 @@ is named after its question/algorithm (e.g. `Q3_twoSum`, `A4_heapSort`).
 | Q2 | All palindromic substrings | ![Q2](docs/diagrams/Q2_allPalindromicSubstrings.png) |
   - Manim: ![Manim Q02_AllPalindromicSubstrings](explainer_videos/gifs/Q02_AllPalindromicSubstrings.gif)
 | Q3 | Two Sum | ![Q3](docs/diagrams/Q3_twoSum.png) |
+  - Manim: ![Manim Q03_TwoSum](explainer_videos/gifs/Q03_TwoSum.gif)
 | Q4 | Kadane via prefix sums | ![Q4](docs/diagrams/Q4_kadaneViaPrefixSums.png) |
   - Manim: ![Manim Q04_KadaneViaPrefixSums](explainer_videos/gifs/Q04_KadaneViaPrefixSums.gif)
 | Q5 | Missing number (xor) | ![Q5](docs/diagrams/Q5_missingNumber.png) |
@@ -363,6 +364,13 @@ is named after its question/algorithm (e.g. `Q3_twoSum`, `A4_heapSort`).
   - Manim: ![Manim A30_NQueens](explainer_videos/gifs/A30_NQueens.gif)
 | A31 | Segment tree | ![A31](docs/diagrams/A31_segmentTree.png) |
   - Manim: ![Manim A31_SegmentTree](explainer_videos/gifs/A31_SegmentTree.gif)
+
+### Graph algorithm extras (Manim explainers)
+
+| Algorithm | Visual |
+|-----------|--------|
+| Flood Fill | ![FloodFill](explainer_videos/gifs/FloodFill.gif) |
+| Floyd-Warshall | ![FloydWarshall](explainer_videos/gifs/FloydWarshall.gif) |
 
 ---
 
