@@ -30,6 +30,9 @@ CODE = """public static int prim(int n, int[][] edges) {
 
 class A17PrimWalkthrough(ThreeDScene):
     def construct(self):
+        """
+        Visualize Prim's minimum spanning tree algorithm on a weighted three-node graph, including its execution trace, result, complexity, and test output.
+        """
         self.camera.background_color = DARK_BG
         title = fixed_title(self, "Prim's MST")
         self.play(Write(title))

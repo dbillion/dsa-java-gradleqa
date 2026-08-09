@@ -29,6 +29,9 @@ CODE = """public static int interpolationSearch(int[] a, int key) {
 
 class Q38InterpolationsearchWalkthrough(ThreeDScene):
     def construct(self):
+        """
+        Visualize interpolation search on a sorted array, including its probe estimation, search-space reduction, result, and complexity comparison.
+        """
         self.camera.background_color = DARK_BG
         title = fixed_title(self, "Interpolation Search")
         self.play(Write(title))

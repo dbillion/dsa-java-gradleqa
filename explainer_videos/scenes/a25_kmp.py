@@ -41,15 +41,39 @@ OPT_CODE = """public static int kmpSearch(String text, String pat) {
 
 
 def bf(x):
+    """Calculate the quadratic growth value for a given input.
+    
+    Parameters:
+        x: The input value.
+    
+    Returns:
+        The square of x.
+    """
     return x ** 2
 
 
 def opt(x):
+    """
+    Calculate the optimized growth value as eight times the input.
+    
+    Parameters:
+    	x (int | float): Input value
+    
+    Returns:
+    	int | float: Eight times the input
+    """
     return x * 8
 
 
 class A25KmpBruteVsOptimized(ThreeDScene):
     def construct(self):
+        """
+        Animate a visual comparison of brute-force substring search and KMP.
+        
+        The scene demonstrates brute-force alignment retries, KMP prefix information
+        through an LPS table, the resulting match index, verified test output, and the
+        complexity difference between the two approaches.
+        """
         self.camera.background_color = DARK_BG
         title = fixed_title(self, f'KMP Search  ("{text}", "{pat}")')
         self.play(Write(title))

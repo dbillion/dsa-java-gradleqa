@@ -34,6 +34,9 @@ CODE = """public static int[][] floodFill(int[][] image, int sr, int sc, int col
 
 class FloodfillWalkthrough(ThreeDScene):
     def construct(self):
+        """
+        Visualizes the breadth-first flood-fill algorithm on a 3D grid and presents its result, test output, and complexity.
+        """
         self.camera.background_color = DARK_BG
         title = fixed_title(self, "Flood Fill")
         self.play(Write(title))

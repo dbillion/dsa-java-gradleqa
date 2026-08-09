@@ -22,6 +22,13 @@ CODE = """public static boolean isPalindrome(String s) {
 
 class Q11IspalindromeWalkthrough(ThreeDScene):
     def construct(self):
+        """
+        Builds an animated walkthrough of palindrome validation.
+        
+        The scene visualizes input normalization, mirrored character comparisons, the
+        result, time and space complexity, and verification through the corresponding
+        JUnit test.
+        """
         self.camera.background_color = DARK_BG
         title = fixed_title(self, "Valid Palindrome")
         self.play(Write(title))

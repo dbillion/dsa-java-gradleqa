@@ -51,11 +51,25 @@ LEVELS = [
 
 
 def interval_sum(values, lo, hi):
+    """
+    Calculate the inclusive sum of a sequence range.
+    
+    Parameters:
+    	values: The sequence of numeric values.
+    	lo: The starting index of the range.
+    	hi: The ending index of the range.
+    
+    Returns:
+    	The sum of values from index `lo` through index `hi`, inclusive.
+    """
     return sum(values[lo:hi + 1])
 
 
 class A31SegmenttreeWalkthrough(ThreeDScene):
     def construct(self):
+        """
+        Animate a 3D walkthrough of segment-tree construction, range queries, point updates, and complexity.
+        """
         self.camera.background_color = DARK_BG
         title = fixed_title(self, f"Segment Tree  (a = {arr})")
         self.play(Write(title))

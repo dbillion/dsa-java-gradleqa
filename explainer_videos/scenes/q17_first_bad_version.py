@@ -18,6 +18,14 @@ versions = [1, 2, 3, 4, 5]
 
 
 def is_bad(v):
+    """Determine whether a version is bad.
+    
+    Parameters:
+    	v (int): The version number to check.
+    
+    Returns:
+    	bool: `True` if the version is at least the first bad version, `False` otherwise.
+    """
     return v >= FIRST_BAD
 
 
@@ -39,10 +47,27 @@ OPT_CODE = """public static int firstBadVersion(int n, IntPredicate isBad) {
 
 
 def bf(x):
+    """Calculate the linear probing cost for an input size.
+    
+    Parameters:
+    	x (int or float): Input size.
+    
+    Returns:
+    	int or float: Ten times the input size.
+    """
     return x * 10
 
 
 def opt(x):
+    """
+    Estimate the number of probes performed by the optimized binary-search approach.
+    
+    Parameters:
+    	x (float): Input size used to calculate the estimate.
+    
+    Returns:
+    	float: Estimated probe count, growing logarithmically with the input size.
+    """
     return 25 * np.log2(x + 1)
 
 

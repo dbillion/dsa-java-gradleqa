@@ -29,6 +29,12 @@ CODE = """public static <N> List<N> dfs(Map<N, List<N>> graph, N start) {
 
 class DFSWalkthrough(ThreeDScene):
     def construct(self):
+        """
+        Builds an animated walkthrough of iterative depth-first search on a fixed graph.
+        
+        The scene visualizes stack-based traversal, visited nodes, traversal order, and
+        time and space complexity.
+        """
         self.camera.background_color = DARK_BG
         title = fixed_title(self, "Depth-First Search")
         self.play(Write(title))

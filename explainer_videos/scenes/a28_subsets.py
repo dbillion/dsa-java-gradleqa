@@ -37,6 +37,11 @@ TREE_EDGES = [("root", "skip1"), ("root", "take1"),
 
 class A28SubsetsWalkthrough(ThreeDScene):
     def construct(self):
+        """
+        Constructs and animates a 3D walkthrough of the power-set backtracking algorithm for the configured input.
+        
+        The scene visualizes the input array, take/skip recursion tree, depth-first traversal, collected subsets, verified test output, and algorithm complexity.
+        """
         self.camera.background_color = DARK_BG
         title = fixed_title(self, f"Subsets  (nums = {nums})")
         self.play(Write(title))

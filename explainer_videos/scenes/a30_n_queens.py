@@ -24,6 +24,9 @@ SOLUTIONS = [[1, 3, 0, 2], [2, 0, 3, 1]]
 
 class A30NqueensWalkthrough(ThreeDScene):
     def construct(self):
+        """
+        Constructs a 3D walkthrough of the 4×4 N-Queens backtracking algorithm, including a pruned diagonal placement, both valid solutions, complexity information, and the corresponding test result.
+        """
         self.camera.background_color = DARK_BG
         title = fixed_title(self, f"N-Queens  (n = {N})")
         self.play(Write(title))
@@ -41,6 +44,16 @@ class A30NqueensWalkthrough(ThreeDScene):
         self.wait(0.3)
 
         def cell(r, c):
+            """
+            Retrieve the board prism at the specified row and column.
+            
+            Parameters:
+                r (int): Zero-based row index.
+                c (int): Zero-based column index.
+            
+            Returns:
+                Prism: The board prism at the specified position.
+            """
             return prisms[r * N + c]
 
         # ACT 2 -- walkthrough: place queens row by row, wedge marks a pruning cut

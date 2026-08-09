@@ -46,6 +46,10 @@ OPT_CODE = """public static List<List<Integer>> threeSum(int[] nums) {
 
 class ThreeSumBruteVsOptimized(ThreeDScene):
     def construct(self):
+        """Create a Manim animation comparing brute-force and optimized 3Sum algorithms.
+        
+        The scene visualizes triplet enumeration, sorting with two-pointer traversal, verified output, and the corresponding complexity comparison.
+        """
         self.camera.background_color = DARK_BG
         title = fixed_title(self, "3Sum  (triplets summing to 0)")
         self.play(Write(title))

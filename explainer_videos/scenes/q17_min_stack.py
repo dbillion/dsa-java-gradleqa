@@ -26,6 +26,9 @@ CODE = """static class MinStack {
 
 class Q17MinstackWalkthrough(ThreeDScene):
     def construct(self):
+        """
+        Builds and animates a 3D walkthrough of the MinStack data structure, including its running minimums, constant-time operations, and test verification.
+        """
         self.camera.background_color = DARK_BG
         title = fixed_title(self, "Min Stack")
         self.play(Write(title))

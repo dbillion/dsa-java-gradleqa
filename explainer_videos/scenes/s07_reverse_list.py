@@ -25,6 +25,9 @@ CODE = """public static ListNode reverseList(ListNode head) {
 
 class ReverseListWalkthrough(ThreeDScene):
     def construct(self):
+        """
+        Visualize reversing a singly linked list in one pass, including pointer updates, test verification, and complexity analysis.
+        """
         self.camera.background_color = DARK_BG
         title = fixed_title(self, f"Reverse a Linked List  {' -> '.join(map(str, values))}")
         self.play(Write(title))

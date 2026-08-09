@@ -24,6 +24,7 @@ CODE = """public static List<Integer> sieve(int n) {
 
 class SieveWalkthrough(ThreeDScene):
     def construct(self):
+        """Visualize the Sieve of Eratosthenes for values from 2 through N, including its prime-marking process, result, test verification, and complexity."""
         self.camera.background_color = DARK_BG
         title = fixed_title(self, f"Sieve of Eratosthenes  (n = {N})")
         self.play(Write(title))

@@ -29,6 +29,11 @@ CODE = """public static boolean canFinish(int numCourses, int[][] prerequisites)
 
 class TopoSortWalkthrough(ThreeDScene):
     def construct(self):
+        """
+        Builds a 3D walkthrough of Kahn’s topological-sort algorithm for the Course Schedule problem.
+        
+        The scene visualizes the prerequisite graph, simulates queue-based course processing, and displays the resulting order, completion status, and complexity.
+        """
         self.camera.background_color = DARK_BG
         title = fixed_title(self, "Topological Sort  (Course Schedule)")
         self.play(Write(title))

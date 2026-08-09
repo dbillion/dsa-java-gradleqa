@@ -23,6 +23,11 @@ CODE = """public static boolean isValidParentheses(String s) {
 
 class ValidParenthesesWalkthrough(ThreeDScene):
     def construct(self):
+        """
+        Visualize the valid-parentheses algorithm for the sample input and present its result and complexity.
+        
+        The scene animates bracket processing with a stack, highlights the corresponding algorithm steps, replays the verification test, and displays time and space complexity.
+        """
         self.camera.background_color = DARK_BG
         title = fixed_title(self, f'Valid Parentheses  "{s}"')
         self.play(Write(title))

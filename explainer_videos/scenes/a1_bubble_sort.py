@@ -20,6 +20,9 @@ CODE = """public static void bubbleSort(int[] a) {
 
 class A1BubblesortWalkthrough(ThreeDScene):
     def construct(self):
+        """
+        Create a 3D Bubble Sort walkthrough for the sample array, including comparisons, swaps, test replay, and complexity analysis.
+        """
         self.camera.background_color = DARK_BG
         title = fixed_title(self, "Bubble Sort")
         self.play(Write(title))
@@ -46,6 +49,16 @@ class A1BubblesortWalkthrough(ThreeDScene):
         order = list(range(len(arr)))   # order[pos] = index of the cube sitting at pos
 
         def slot(pos, idx):
+            """
+            Calculate the position for an array element's visual slot.
+            
+            Parameters:
+            	pos (float): Horizontal position of the slot.
+            	idx (int): Index of the array element used to determine its height.
+            
+            Returns:
+            	Manim point positioned at the slot's horizontal center and vertically centered according to the element's magnitude.
+            """
             h = max(abs(arr[idx]) * 0.4, 0.25)
             return axes.c2p(pos + 0.5, 0, 0) + UP * h / 2
 

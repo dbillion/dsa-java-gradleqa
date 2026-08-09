@@ -45,6 +45,12 @@ private static int mergeSortCount(int[] a, int l, int r, int[] tmp) {
 
 class CountInversionsBruteVsOptimized(ThreeDScene):
     def construct(self):
+        """Animate a visual comparison of brute-force and merge-sort inversion counting.
+        
+        The scene demonstrates inversion counting for the array ``[2, 4, 1, 3, 5]``,
+        replays the corresponding verification test, and compares the time complexity
+        of both approaches.
+        """
         self.camera.background_color = DARK_BG
         title = fixed_title(self, "Count Inversions")
         self.play(Write(title))
@@ -110,6 +116,16 @@ class CountInversionsBruteVsOptimized(ThreeDScene):
         self.add(trail2, particle2)
 
         def merge_count(l, r):
+            """
+            Count inversions across the specified array range during merge-sort processing.
+            
+            Parameters:
+            	l (int): Inclusive start index of the range.
+            	r (int): Inclusive end index of the range.
+            
+            Returns:
+            	int: The number of inversions found in the range.
+            """
             nonlocal_cnt = 0
             if l >= r:
                 return 0

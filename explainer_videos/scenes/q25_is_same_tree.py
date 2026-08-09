@@ -25,6 +25,7 @@ CODE = """public static boolean isSameTree(TreeNode p, TreeNode q) {
 
 class Q25IssametreeWalkthrough(ThreeDScene):
     def construct(self):
+        """Constructs an animated walkthrough of the recursive same-tree comparison algorithm, including its verified result and complexity."""
         self.camera.background_color = DARK_BG
         title = fixed_title(self, "Same Tree")
         self.play(Write(title))

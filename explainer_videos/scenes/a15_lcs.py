@@ -23,6 +23,16 @@ CODE = """public static int lcs(String a, String b) {
 
 
 def build_dp(a, b):
+    """
+    Build the dynamic-programming table for the longest common subsequence of two sequences.
+    
+    Parameters:
+    	a: The first sequence.
+    	b: The second sequence.
+    
+    Returns:
+    	A table containing the longest common subsequence length for each pair of prefixes.
+    """
     rows, cols = len(a) + 1, len(b) + 1
     dp = [[0] * cols for _ in range(rows)]
     for i in range(1, rows):
@@ -36,6 +46,9 @@ def build_dp(a, b):
 
 class A15LcsWalkthrough(ThreeDScene):
     def construct(self):
+        """
+        Animate a 3D walkthrough of the longest common subsequence dynamic-programming algorithm, including its DP table, result, complexity, and test verification.
+        """
         self.camera.background_color = DARK_BG
         title = fixed_title(self, "Longest Common Subsequence")
         self.play(Write(title))

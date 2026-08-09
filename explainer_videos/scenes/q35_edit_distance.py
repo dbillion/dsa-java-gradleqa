@@ -39,6 +39,11 @@ OPT_CODE = """public static int editDistance(String a, String b) {
 
 class EditDistanceBruteVsOptimized(ThreeDScene):
     def construct(self):
+        """
+        Builds a 3D animation comparing brute-force recursive edit distance with bottom-up dynamic programming.
+        
+        The scene visualizes recursive state exploration, fills a dynamic-programming table for the configured strings, displays the computed edit distance, replays the corresponding test result, and compares the algorithms' complexity.
+        """
         self.camera.background_color = DARK_BG
         title = fixed_title(self, f'Edit Distance  "{a}" \u2192 "{b}"')
         self.play(Write(title))
@@ -80,6 +85,14 @@ class EditDistanceBruteVsOptimized(ThreeDScene):
         MAX_HOPS = 50
 
         def recurse(i, j, depth):
+            """
+            Animate a bounded traversal of edit-distance recursion states.
+            
+            Parameters:
+                i (int): Current position in the first string.
+                j (int): Current position in the second string.
+                depth (int): Current recursion depth.
+            """
             nonlocal hops
             if hops >= MAX_HOPS or depth > 6:
                 return
@@ -131,6 +144,14 @@ class EditDistanceBruteVsOptimized(ThreeDScene):
             dp[0][j] = j
 
         def raise_cell(i, j, val):
+            """
+            Adjust a grid cell's height and position to visualize its value at the specified table coordinates.
+            
+            Parameters:
+                i (int): The row index of the cell.
+                j (int): The column index of the cell.
+                val (float): The value represented by the cell's height.
+            """
             h = max(val * 0.3, 0.15)
             grid[(i, j)].stretch_to_fit_height(h)
             grid[(i, j)].move_to(axes.c2p(j + 0.5, i + 0.5, 0)).shift(OUT * 0)

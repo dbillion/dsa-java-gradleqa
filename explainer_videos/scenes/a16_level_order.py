@@ -31,6 +31,9 @@ CODE = """public static List<List<Integer>> levelOrder(TreeNode root) {
 
 class A16LevelorderWalkthrough(ThreeDScene):
     def construct(self):
+        """
+        Builds a 3D walkthrough of binary-tree level-order traversal, including BFS processing, test verification, and complexity analysis.
+        """
         self.camera.background_color = DARK_BG
         title = fixed_title(self, "Level Order Traversal")
         self.play(Write(title))

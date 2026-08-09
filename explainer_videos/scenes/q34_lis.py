@@ -46,6 +46,11 @@ OPT_CODE = """public static int lengthOfLIS(int[] nums) {
 
 class LISBruteVsOptimized(ThreeDScene):
     def construct(self):
+        """
+        Constructs a 3D comparison of brute-force and optimized solutions for the Longest Increasing Subsequence problem.
+        
+        The scene visualizes the input sequence, animates both algorithms, replays a verified test case, and presents their time-complexity comparison.
+        """
         self.camera.background_color = DARK_BG
         title = fixed_title(self, "Longest Increasing Subsequence")
         self.play(Write(title))

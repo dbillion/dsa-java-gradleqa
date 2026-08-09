@@ -28,6 +28,7 @@ private static int[] mergeSorted(int[] l, int[] r) {
 
 class MergeSortWalkthrough(ThreeDScene):
     def construct(self):
+        """Builds and plays a 3D walkthrough of merge sort, including its recursive splitting, sorted merging, complexity, and test result."""
         self.camera.background_color = DARK_BG
         title = fixed_title(self, "Merge Sort")
         self.play(Write(title))
@@ -58,6 +59,15 @@ class MergeSortWalkthrough(ThreeDScene):
         self.wait(0.3)
 
         def merge_sort(indices):
+            """
+            Recursively sorts array positions by their corresponding values and animates each merge.
+            
+            Parameters:
+                indices (list[int]): Positions in the array to sort.
+            
+            Returns:
+                list[int]: The positions ordered by their corresponding array values.
+            """
             if len(indices) < 2:
                 return indices
             m = len(indices) // 2

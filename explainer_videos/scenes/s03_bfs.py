@@ -29,6 +29,13 @@ CODE = """public static <N> List<N> bfs(Map<N, List<N>> graph, N start) {
 
 class BFSWalkthrough(ThreeDScene):
     def construct(self):
+        """
+        Builds and animates a breadth-first search walkthrough on the sample graph.
+        
+        The scene presents the BFS source code, visualizes queue-based node visitation,
+        displays the resulting visit order and complexity, and replays the corresponding
+        test output with time and space complexity verification.
+        """
         self.camera.background_color = DARK_BG
         title = fixed_title(self, "Breadth-First Search")
         self.play(Write(title))

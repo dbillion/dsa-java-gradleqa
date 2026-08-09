@@ -24,6 +24,9 @@ CODE = """public static int maxDepth(TreeNode root) {
 
 class MaxDepthWalkthrough(ThreeDScene):
     def construct(self):
+        """
+        Constructs the animated walkthrough of binary-tree maximum depth, including the recursive calculation, verified test output, and complexity analysis.
+        """
         self.camera.background_color = DARK_BG
         title = fixed_title(self, "Max Depth of a Binary Tree")
         self.play(Write(title))
@@ -49,6 +52,15 @@ class MaxDepthWalkthrough(ThreeDScene):
         depth_labels = []
 
         def visit(node):
+            """
+            Compute and display the depth of a tree node and its descendants.
+            
+            Parameters:
+            	node: The node whose subtree depth is being calculated.
+            
+            Returns:
+            	int: The maximum depth of the subtree rooted at the node.
+            """
             self.play(nodes[node][0].animate.set_color(ACCENT),
                        hl.animate.move_to(code.code_lines[1]), run_time=0.3)
             kids = children[node]

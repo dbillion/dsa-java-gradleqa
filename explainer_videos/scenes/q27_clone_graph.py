@@ -34,6 +34,9 @@ CODE = """public static GraphNode cloneGraph(GraphNode node) {
 
 class Q27ClonegraphWalkthrough(ThreeDScene):
     def construct(self):
+        """
+        Builds a 3D walkthrough of breadth-first graph cloning, including node mapping, edge preservation, test verification, and complexity analysis.
+        """
         self.camera.background_color = DARK_BG
         title = fixed_title(self, "Clone Graph")
         self.play(Write(title))

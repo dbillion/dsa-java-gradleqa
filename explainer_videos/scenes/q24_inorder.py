@@ -26,6 +26,13 @@ CODE = """public static List<Integer> inorder(TreeNode root) {
 
 class Q24InorderWalkthrough(ThreeDScene):
     def construct(self):
+        """
+        Build and animate a 3D walkthrough of binary-tree inorder traversal.
+        
+        The scene demonstrates recursive traversal of a three-node binary search tree,
+        displays the sorted output, replays the corresponding JUnit test, and presents
+        the traversal's time and space complexity.
+        """
         self.camera.background_color = DARK_BG
         title = fixed_title(self, "Binary Tree Inorder Traversal")
         self.play(Write(title))

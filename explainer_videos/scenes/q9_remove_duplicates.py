@@ -23,6 +23,11 @@ CODE = """public static int removeDuplicates(int[] nums) {
 
 class Q9RemoveduplicatesWalkthrough(ThreeDScene):
     def construct(self):
+        """Render a 3D walkthrough of in-place duplicate removal from a sorted array.
+        
+        The scene animates the read and write pointers, displays the compacted result,
+        explains the single-pass property, and presents the algorithm's complexity.
+        """
         self.camera.background_color = DARK_BG
         title = fixed_title(self, "Remove Duplicates (in place)")
         self.play(Write(title))

@@ -29,6 +29,13 @@ CODE = """public static int[][] floydWarshall(int n, int[][] edges) {
 
 class FloydwarshallWalkthrough(ThreeDScene):
     def construct(self):
+        """
+        Visualize the Floyd–Warshall all-pairs shortest-path algorithm and its verified result.
+        
+        The scene displays the distance matrix, animates updates for each intermediate vertex,
+        presents the algorithm invariant and complexity, and replays the corresponding test
+        verification.
+        """
         self.camera.background_color = DARK_BG
         title = fixed_title(self, "Floyd-Warshall")
         self.play(Write(title))
@@ -74,6 +81,17 @@ class FloydwarshallWalkthrough(ThreeDScene):
         self.play(Write(k_tag))
 
         def redraw(i, j, value):
+            """
+            Create an animation that replaces a distance-matrix cell label with a new value.
+            
+            Parameters:
+                i (int): Source vertex row index.
+                j (int): Destination vertex column index.
+                value: Value to display in the cell.
+            
+            Returns:
+                Transform: Animation that changes the selected cell label to the new value.
+            """
             new_lbl = Text(str(value), color=WHITE).scale(0.32)
             new_lbl.rotate(90 * DEGREES, axis=RIGHT)
             new_lbl.move_to(row_labels[i][j].get_center())

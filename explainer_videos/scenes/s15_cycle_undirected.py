@@ -32,6 +32,13 @@ private static boolean dfsCycle(List<List<Integer>> adj, int u, int p, boolean[]
 
 class CycleUndirectedWalkthrough(ThreeDScene):
     def construct(self):
+        """
+        Render a visual walkthrough of cycle detection in an undirected triangle graph.
+        
+        The scene demonstrates depth-first search with parent tracking, highlights the
+        edge that closes a cycle, displays the resulting complexity, and replays the
+        corresponding verification test.
+        """
         self.camera.background_color = DARK_BG
         title = fixed_title(self, "Cycle Detection  (undirected graph)")
         self.play(Write(title))
@@ -57,6 +64,16 @@ class CycleUndirectedWalkthrough(ThreeDScene):
         found = [False]
 
         def dfs_cycle(u, p):
+            """
+            Detects whether the undirected graph contains a cycle reachable from a vertex.
+            
+            Parameters:
+                u (int): The vertex to explore.
+                p (int): The parent vertex of `u` in the DFS traversal.
+            
+            Returns:
+                bool: `True` if a cycle is found, `False` otherwise.
+            """
             seen.add(u)
             self.play(nodes[u][0].animate.set_color(GOOD),
                        hl.animate.move_to(code.code_lines[8]), run_time=0.3)

@@ -42,11 +42,24 @@ CODE = """public static OptionalInt astar(char[][] grid, int[] start, int[] end)
 
 
 def manhattan(r, c, end):
+    """Calculate the Manhattan distance from a grid cell to the destination.
+    
+    Parameters:
+        r (int): Row coordinate of the cell.
+        c (int): Column coordinate of the cell.
+        end (tuple): Destination coordinates as a row and column pair.
+    
+    Returns:
+        int: The sum of the absolute row and column differences.
+    """
     return abs(r - end[0]) + abs(c - end[1])
 
 
 class AstarWalkthrough(ThreeDScene):
     def construct(self):
+        """
+        Builds and animates a 3D walkthrough of A* search on the configured grid, including its heuristic, expansion process, result, and complexity comparison.
+        """
         self.camera.background_color = DARK_BG
         title = fixed_title(self, "A* Search")
         self.play(Write(title))

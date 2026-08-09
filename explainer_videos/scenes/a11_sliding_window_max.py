@@ -28,6 +28,7 @@ CODE = """public static int[] slidingWindowMax(int[] a, int k) {
 
 class A11SlidingwindowmaxWalkthrough(ThreeDScene):
     def construct(self):
+        """Constructs the animated walkthrough of the sliding-window maximum algorithm, including its deque invariant, output, complexity, and test verification."""
         self.camera.background_color = DARK_BG
         title = fixed_title(self, "Sliding Window Maximum")
         self.play(Write(title))

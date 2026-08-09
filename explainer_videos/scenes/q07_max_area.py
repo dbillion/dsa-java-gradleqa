@@ -38,6 +38,11 @@ OPT_CODE = """public static int maxArea(int[] heights) {
 
 class MaxAreaBruteVsOptimized(ThreeDScene):
     def construct(self):
+        """
+        Animate a comparison of brute-force and two-pointer solutions for the Container With Most Water problem.
+        
+        The scene visualizes all pair evaluations, explains the shorter-wall insight, replays a corresponding algorithm test, and concludes with the difference between quadratic and linear complexity.
+        """
         self.camera.background_color = DARK_BG
         title = fixed_title(self, "Container With Most Water")
         self.play(Write(title))

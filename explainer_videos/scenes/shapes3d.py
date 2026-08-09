@@ -18,9 +18,20 @@ CONE_COLOR = "#c94f6d"   # pointers / heap peaks
 
 
 def make_cylinder_queue(axes, values, spacing=1.0, radius=0.28, height_scale=0.25, min_height=0.3):
-    """FIFO queue / hash bucket -> row of upright cylinders (front-to-back).
-    Cylinders read as 'containers you push into / pop from the ends' -- a
-    clearer FIFO cue than cubes, which the array/stack helpers already own."""
+    """
+    Create upright cylinders representing values in a queue or hash bucket.
+    
+    Parameters:
+        axes: Coordinate axes used to position the cylinders.
+        values: Values represented by the cylinders.
+        spacing (float): Horizontal distance between adjacent cylinders.
+        radius (float): Radius of each cylinder.
+        height_scale (float): Factor used to scale cylinder height by value magnitude.
+        min_height (float): Minimum cylinder height.
+    
+    Returns:
+        tuple: A pair containing the cylinder group and its corresponding label group.
+    """
     cyls, labels = VGroup(), VGroup()
     for i, v in enumerate(values):
         h = max(abs(v) * height_scale, min_height)
@@ -37,9 +48,19 @@ def make_cylinder_queue(axes, values, spacing=1.0, radius=0.28, height_scale=0.2
 
 
 def make_ring(axes, node_values, ring_radius=1.6, tube_radius=0.05, node_radius=0.16):
-    """Circular queue / cycle-in-a-linked-list / ring buffer -> Torus track
-    with dots seated on it. The closed loop *is* the concept (wrap-around,
-    a detected cycle) in a way a straight cube row can't show."""
+    """
+    Create a torus with evenly spaced labeled spherical nodes for a circular structure.
+    
+    Parameters:
+    	axes: Coordinate system used to position the ring and its nodes.
+    	node_values: Values displayed on the ring nodes.
+    	ring_radius: Radius of the torus and node arrangement.
+    	tube_radius: Radius of the torus tube.
+    	node_radius: Radius of each spherical node.
+    
+    Returns:
+    	tuple: The torus, node group, and label group.
+    """
     ring = Torus(major_radius=ring_radius, minor_radius=tube_radius,
                   checkerboard_colors=False, fill_color=RING_COLOR,
                   fill_opacity=0.5, resolution=(24, 12))
@@ -61,9 +82,16 @@ def make_ring(axes, node_values, ring_radius=1.6, tube_radius=0.05, node_radius=
 
 
 def make_cone_pointer(location, color=CONE_COLOR, size=0.22, direction=DOWN):
-    """A pointer/cursor marker: 'current node', 'top of stack', 'i / j index',
-    heap root. Cones read as arrows in a way cubes/spheres don't -- use for
-    anything that moves through a structure across the animation."""
+    """
+    Create a cone marker positioned at the specified location.
+    
+    Parameters:
+        location: Position for the pointer.
+        direction: Direction in which the cone points.
+    
+    Returns:
+        The positioned cone pointer.
+    """
     cone = Cone(base_radius=size, height=size * 1.8, direction=direction,
                 fill_color=color, fill_opacity=0.95, stroke_color=WHITE, resolution=8)
     cone.move_to(location)
@@ -71,9 +99,17 @@ def make_cone_pointer(location, color=CONE_COLOR, size=0.22, direction=DOWN):
 
 
 def make_min_heap_tree(axes, values, x_spread=1.4, y_step=1.1):
-    """Binary (min-)heap -> tree of cones, root at top pointing up, sized by
-    value. The 'peak' shape reinforces heap-property intuition (root is the
-    extreme) better than a uniform cube/sphere tree."""
+    """
+    Build a cone-based binary tree visualization for heap values.
+    
+    Parameters:
+    	values: Values to display as heap nodes.
+    	x_spread: Horizontal spread of the tree.
+    	y_step: Vertical distance between tree levels.
+    
+    Returns:
+    	A tuple containing the cone group, label group, and parent-child edge group.
+    """
     n = len(values)
     cones, labels, positions = VGroup(), VGroup(), {}
     for i, v in enumerate(values):
@@ -102,10 +138,19 @@ def make_min_heap_tree(axes, values, x_spread=1.4, y_step=1.1):
 
 
 def make_split_wedge(axes, x_pos, y_height=1.2, depth=0.5, color=ACCENT):
-    """Triangular prism 'wedge' driven through an array to show a
-    divide-and-conquer split point (merge sort midpoint, quickselect
-    partition, binary search elimination). No cube/sphere/cone reads as
-    'a cut' the way a wedge does."""
+    """
+    Create a triangular prism marking a split or partition position.
+    
+    Parameters:
+    	axes: Coordinate axes used to position the wedge.
+    	x_pos: Horizontal position of the split.
+    	y_height: Height of the wedge apex.
+    	depth: Depth of the wedge.
+    	color: Fill color of the wedge.
+    
+    Returns:
+    	wedge: The colored triangular prism.
+    """
     apex = axes.c2p(x_pos, y_height, depth / 2)
     base_l = axes.c2p(x_pos - 0.35, 0, depth / 2)
     base_r = axes.c2p(x_pos + 0.35, 0, depth / 2)
@@ -122,9 +167,15 @@ def make_split_wedge(axes, x_pos, y_height=1.2, depth=0.5, color=ACCENT):
 
 
 def make_prism_grid(axes, rows, cols, cell_values=None, cell_size=0.4, gap=0.06):
-    """2D DP table (edit distance, knapsack, LCS) as a grid of thin
-    rectangular prisms lying flat, height encoding cell value -- a literal
-    'grid you fill in' rather than a row of cubes standing for an array."""
+    """
+    Create a 3D grid of prisms whose heights represent dynamic-programming cell values.
+    
+    Parameters:
+        cell_values: Optional matrix of values used to determine prism heights and labels. Missing values default to zero.
+    
+    Returns:
+        A tuple containing the prism group and the label group.
+    """
     step = cell_size + gap
     prisms, labels = VGroup(), VGroup()
     for r in range(rows):

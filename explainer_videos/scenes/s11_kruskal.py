@@ -25,6 +25,10 @@ CODE = """public static int kruskal(int n, int[][] edges) {
 
 class KruskalWalkthrough(ThreeDScene):
     def construct(self):
+        """Build and animate a three-dimensional walkthrough of Kruskal's minimum spanning tree algorithm.
+        
+        The scene visualizes edge selection, cycle rejection, union-find processing, the computed MST weight, and algorithmic complexity.
+        """
         self.camera.background_color = DARK_BG
         title = fixed_title(self, "Kruskal's Minimum Spanning Tree")
         self.play(Write(title))
@@ -53,6 +57,14 @@ class KruskalWalkthrough(ThreeDScene):
         parent = list(range(3))
 
         def find(x):
+            """Find the representative element for a node in the parent array.
+            
+            Parameters:
+            	x (int): The node whose component representative to find.
+            
+            Returns:
+            	int: The representative element of the node's component.
+            """
             while parent[x] != x:
                 x = parent[x]
             return x

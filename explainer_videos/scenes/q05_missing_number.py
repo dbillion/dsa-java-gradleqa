@@ -36,6 +36,11 @@ OPT_CODE = """public static int missingNumber(int[] nums) {
 
 class MissingNumberBruteVsOptimized(ThreeDScene):
     def construct(self):
+        """
+        Demonstrate brute-force and XOR-based approaches for finding the missing number in a range.
+        
+        The scene visualizes both algorithms using the sample input `[3, 0, 1]`, replays the verified test result, and compares their time complexities.
+        """
         self.camera.background_color = DARK_BG
         title = fixed_title(self, "Missing Number  (range 0..n)")
         self.play(Write(title))

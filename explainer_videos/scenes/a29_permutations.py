@@ -22,7 +22,15 @@ CODE = """public static List<List<Integer>> permutations(int[] nums) {
 
 
 def _perm_tree(values):
-    """Cone recursion tree: level 0 = root, level d = choices made so far."""
+    """
+    Build coordinates for the permutation recursion tree.
+    
+    Parameters:
+        values (iterable): Values used to form the tree paths.
+    
+    Returns:
+        dict: A mapping from permutation prefixes to their two-dimensional coordinates.
+    """
     layout = {(): (0.0, 2.0)}
     level_1 = [(v,) for v in values]
     for k, p in enumerate(level_1):
@@ -48,6 +56,13 @@ LAYOUT = _perm_tree(nums)
 
 class A29PermutationsWalkthrough(ThreeDScene):
     def construct(self):
+        """
+        Animate a 3D walkthrough of permutation generation by backtracking.
+        
+        The scene visualizes the input values, recursion tree traversal, generated
+        permutations, storage reuse through backtracking, complexity, and test
+        verification.
+        """
         self.camera.background_color = DARK_BG
         title = fixed_title(self, f"Permutations  (nums = {nums})")
         self.play(Write(title))
@@ -97,6 +112,12 @@ class A29PermutationsWalkthrough(ThreeDScene):
         results = []
 
         def dfs(prefix):
+            """
+            Generate permutations by recursively extending the current prefix with each unused input value.
+            
+            Parameters:
+            	prefix (tuple): The current partial permutation.
+            """
             if len(prefix) == len(nums):
                 results.append(prefix)
                 self.play(cones[prefix].animate.set_color(GOOD),

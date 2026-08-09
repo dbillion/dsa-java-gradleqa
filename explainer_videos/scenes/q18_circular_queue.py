@@ -33,6 +33,13 @@ CODE = """static class CircularQueue {
 
 class Q18CircularqueueWalkthrough(ThreeDScene):
     def construct(self):
+        """
+        Visualize circular queue operations, pointer wraparound, and their complexity.
+        
+        The scene demonstrates enqueue and dequeue behavior on a fixed-capacity circular
+        buffer, including the empty state and constant-time operations. It also displays
+        the corresponding Java implementation and replays the associated JUnit test.
+        """
         self.camera.background_color = DARK_BG
         title = fixed_title(self, "Circular Queue")
         self.play(Write(title))

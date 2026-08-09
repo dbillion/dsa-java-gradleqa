@@ -26,6 +26,7 @@ CODE = """static class MaxStack {
 
 class Q19MaxstackWalkthrough(ThreeDScene):
     def construct(self):
+        """Create a 3D walkthrough animation of the Java MaxStack implementation, including its operations, tracked maxima, test result, and complexity."""
         self.camera.background_color = DARK_BG
         title = fixed_title(self, "Max Stack")
         self.play(Write(title))

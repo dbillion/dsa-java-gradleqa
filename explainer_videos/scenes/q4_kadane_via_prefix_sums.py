@@ -40,15 +40,37 @@ OPT_CODE = """public static int kadaneViaPrefixSums(int[] nums) {
 
 
 def bf(x):
+    """
+    Compute the quadratic complexity value for an input size.
+    
+    Parameters:
+    	x (int | float): The input size.
+    
+    Returns:
+    	int | float: The square of the input size.
+    """
     return x ** 2
 
 
 def opt(x):
+    """Calculate the linear complexity value used in the visualization.
+    
+    Parameters:
+    	x (int or float): Input size.
+    
+    Returns:
+    	The scaled value representing linear growth.
+    """
     return x * 8
 
 
 class Q4KadaneviaprefixsumsBruteVsOptimized(ThreeDScene):
     def construct(self):
+        """
+        Animate a comparison of brute-force and prefix-minimum approaches to Kadane's algorithm.
+        
+        Visualizes the sample array, contrasts quadratic window scanning with a linear prefix-minimum pass, displays the running algorithm state, replays the verified test result, and concludes with a complexity comparison.
+        """
         self.camera.background_color = DARK_BG
         title = fixed_title(self, "Kadane via Prefix Sums")
         self.play(Write(title))

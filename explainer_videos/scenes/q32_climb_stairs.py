@@ -23,6 +23,11 @@ CODE = """public static int climbStairs(int n) {
 
 class Q32ClimbstairsWalkthrough(ThreeDScene):
     def construct(self):
+        """
+        Create an animated walkthrough of the dynamic-programming solution to the Climbing Stairs problem.
+        
+        The scene visualizes the rolling values, code execution, recurrence, complexity characteristics, and verified test result for `climbStairs(3)`.
+        """
         self.camera.background_color = DARK_BG
         title = fixed_title(self, "Climbing Stairs")
         self.play(Write(title))

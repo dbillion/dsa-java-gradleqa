@@ -43,6 +43,9 @@ OPT_CODE = """public static int lengthOfLongestSubstring(String s) {
 
 class LongestSubstringBruteVsOptimized(ThreeDScene):
     def construct(self):
+        """
+        Builds a 3D animation comparing brute-force and sliding-window solutions for finding the longest substring without repeated characters.
+        """
         self.camera.background_color = DARK_BG
         title = fixed_title(self, f'Longest Substring Without Repeats  "{s}"')
         self.play(Write(title))

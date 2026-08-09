@@ -28,6 +28,9 @@ CODE = """public static boolean isValidBST(TreeNode root) {
 
 class Q23IsvalidbstWalkthrough(ThreeDScene):
     def construct(self):
+        """
+        Animate a walkthrough of validating binary search trees with inorder traversal, including valid and invalid examples, complexity analysis, and test verification.
+        """
         self.camera.background_color = DARK_BG
         title = fixed_title(self, "Validate BST")
         self.play(Write(title))
