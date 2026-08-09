@@ -3,3 +3,12 @@ build/
 *.class
 .idea/
 *.iml
+.agents/skills/manim-brilliance-explainer
+# v2 rollout: rendered videos + scratch are reproducible from source
+explainer_videos/scenes/media/
+explainer_videos/scenes/_*.py
+explainer_videos/_*.json
+explainer_videos/*.log
+explainer_videos/*.sh
+explainer_videos/final_videos/
+explainer_videos/organized/
