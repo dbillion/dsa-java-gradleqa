@@ -33,6 +33,7 @@ private static int partition(int[] a, int lo, int hi) {
 
 class A3QuicksortWalkthrough(ThreeDScene):
     def construct(self):
+        """Builds and animates a 3D walkthrough of quicksort, including its partitioning process, sorted result, test verification, and complexity analysis."""
         self.camera.background_color = DARK_BG
         title = fixed_title(self, "Quick Sort")
         self.play(Write(title))
@@ -57,9 +58,26 @@ class A3QuicksortWalkthrough(ThreeDScene):
         order = list(range(len(arr)))
 
         def val_at(pos):
+            """Return the array value currently occupying a visual position.
+            
+            Parameters:
+            	pos (int): The visual position to inspect.
+            
+            Returns:
+            	The value at the specified visual position.
+            """
             return arr[order[pos]]
 
         def center_for(pos):
+            """
+            Calculate the visual center for the value at a position.
+            
+            Parameters:
+            	pos (int): The array position whose cube center is calculated.
+            
+            Returns:
+            	np.ndarray: The 3D point used to position the value's cube.
+            """
             v = val_at(pos)
             h = max(abs(v) * 0.4, 0.25)
             return axes.c2p(pos + 0.5, 0, 0) + UP * h / 2
@@ -77,6 +95,14 @@ class A3QuicksortWalkthrough(ThreeDScene):
                       run_time=0.35)
 
         def recurse(lo, hi, depth=0):
+            """
+            Animate quicksort partitioning and recursively sort the selected range.
+            
+            Parameters:
+                lo (int): Inclusive start position of the range to partition.
+                hi (int): Inclusive end position of the range to partition.
+                depth (int): Recursion depth for the current partition.
+            """
             if lo >= hi:
                 return
             # partition on positions lo..hi

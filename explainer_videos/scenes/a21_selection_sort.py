@@ -22,6 +22,9 @@ CODE = """public static void selectionSort(int[] a) {
 
 class A21SelectionsortWalkthrough(ThreeDScene):
     def construct(self):
+        """
+        Constructs a 3D animation that visualizes selection sort, including its comparisons, swaps, sorted output, complexity, and test verification.
+        """
         self.camera.background_color = DARK_BG
         title = fixed_title(self, "Selection Sort")
         self.play(Write(title))
@@ -48,6 +51,14 @@ class A21SelectionsortWalkthrough(ThreeDScene):
         order = list(range(len(a)))  # order[pos] = which cube sits at pos
 
         def slot(pos, idx):
+            """Calculate the position for an array element's visual slot.
+            
+            Parameters:
+            	pos (float): Horizontal position of the slot.
+            	idx (int): Index of the array element used to determine its height.
+            
+            Returns:
+            	The three-dimensional scene position for the element."""
             h = max(abs(arr[idx]) * 0.4, 0.4)
             return axes.c2p(pos + 0.5, 0, 0) + UP * h / 2
 

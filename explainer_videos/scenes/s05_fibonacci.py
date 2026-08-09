@@ -22,6 +22,9 @@ CODE = """public static long fib(int n) {
 
 class FibonacciWalkthrough(ThreeDScene):
     def construct(self):
+        """
+        Builds an animated 3D walkthrough of memoized Fibonacci computation for the configured input, including its result, test verification, and complexity comparison.
+        """
         self.camera.background_color = DARK_BG
         title = fixed_title(self, f"Fibonacci (memoized)  fib({n})")
         self.play(Write(title))

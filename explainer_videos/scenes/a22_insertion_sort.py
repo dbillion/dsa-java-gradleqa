@@ -22,6 +22,9 @@ CODE = """public static void insertionSort(int[] a) {
 
 class A22InsertionsortWalkthrough(ThreeDScene):
     def construct(self):
+        """
+        Builds an animated 3D walkthrough of insertion sort, including its execution, sorted-prefix invariant, test verification, and complexity analysis.
+        """
         self.camera.background_color = DARK_BG
         title = fixed_title(self, "Insertion Sort")
         self.play(Write(title))
@@ -48,10 +51,30 @@ class A22InsertionsortWalkthrough(ThreeDScene):
         order = list(range(len(a)))  # order[pos] = cube index currently at that position
 
         def slot(pos, idx):
+            """
+            Compute the position for an array element's visual representation.
+            
+            Parameters:
+                pos: The array position.
+                idx: The index of the element whose height determines the vertical offset.
+            
+            Returns:
+                The 3D point at which to place the element.
+            """
             h = max(abs(arr[idx]) * 0.4, 0.4)
             return axes.c2p(pos + 0.5, 0, 0) + UP * h / 2
 
         def lbl_slot(pos, idx):
+            """
+            Calculate the position for an array element's label.
+            
+            Parameters:
+                pos (int): The element's horizontal slot position.
+                idx (int): The element's index in the array.
+            
+            Returns:
+                The label position beneath the element's visual representation.
+            """
             h = max(abs(arr[idx]) * 0.4, 0.4)
             return axes.c2p(pos + 0.5, 0, 0) + UP * h / 2 + DOWN * (h / 2 + 0.24)
 

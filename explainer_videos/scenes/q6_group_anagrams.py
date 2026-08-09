@@ -23,6 +23,12 @@ CODE = """public static List<List<String>> groupAnagrams(String[] words) {
 
 class Q6GroupanagramsWalkthrough(ThreeDScene):
     def construct(self):
+        """
+        Animate a walkthrough of grouping anagrams by sorted-letter keys.
+        
+        The scene visualizes key generation, bucket assignment, grouped results,
+        complexity, and verification with the corresponding JUnit test.
+        """
         self.camera.background_color = DARK_BG
         title = fixed_title(self, "Group Anagrams")
         self.play(Write(title))

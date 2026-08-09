@@ -24,6 +24,9 @@ CODE = """public static ListNode mergeTwoLists(ListNode a, ListNode b) {
 
 class Q21MergetwolistsWalkthrough(ThreeDScene):
     def construct(self):
+        """
+        Visualize the recursive merging of two sorted linked lists and verify the result with a test.
+        """
         self.camera.background_color = DARK_BG
         title = fixed_title(self, "Merge Two Sorted Lists")
         self.play(Write(title))

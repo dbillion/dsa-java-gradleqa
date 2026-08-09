@@ -36,6 +36,12 @@ private static void tarjan(..., int u, int p, int[] disc, int[] low, int[] time,
 
 class BridgesWalkthrough(ThreeDScene):
     def construct(self):
+        """
+        Animate a Tarjan bridge-finding walkthrough for a three-node path graph.
+        
+        The scene visualizes discovery and low-link values, highlights detected bridges,
+        displays the algorithm's complexity, and replays the corresponding Java test.
+        """
         self.camera.background_color = DARK_BG
         title = fixed_title(self, "Bridges in a Graph  (Tarjan)")
         self.play(Write(title))
@@ -64,6 +70,13 @@ class BridgesWalkthrough(ThreeDScene):
         disc_labels = {}
 
         def tarjan(u, p):
+            """
+            Explore a node's depth-first-search subtree and identify bridge edges.
+            
+            Parameters:
+                u (int): The node currently being explored.
+                p (int): The parent node in the depth-first-search traversal.
+            """
             visited.add(u)
             time[0] += 1
             disc[u] = low[u] = time[0]

@@ -38,10 +38,27 @@ OPT_CODE = """public static int searchRotated(int[] nums, int target) {
 
 
 def bf(x):
+    """Scale a value linearly for complexity visualization.
+    
+    Parameters:
+    	x (int | float): The input value.
+    
+    Returns:
+    	The input value multiplied by 10.
+    """
     return x * 10
 
 
 def opt(x):
+    """
+    Calculate the logarithmic complexity curve used for visualization.
+    
+    Parameters:
+    	x (int or float): Input size.
+    
+    Returns:
+    	float: The value of 25 times the base-2 logarithm of x plus 1.
+    """
     return 25 * np.log2(x + 1)
 
 

@@ -48,6 +48,9 @@ PATHS = {"cat": ["root", "c", "a", "t"], "car": ["root", "c", "a", "r"]}
 
 class A27TrieWalkthrough(ThreeDScene):
     def construct(self):
+        """
+        Builds an animated 3D walkthrough of trie insertion, searching, shared-prefix storage, and complexity.
+        """
         self.camera.background_color = DARK_BG
         title = fixed_title(self, 'Trie  (insert "cat", "car")')
         self.play(Write(title))

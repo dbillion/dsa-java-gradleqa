@@ -27,6 +27,10 @@ CODE = """public static boolean hasCycle(ListNode head) {
 
 class Q20HascycleWalkthrough(ThreeDScene):
     def construct(self):
+        """Animate a 3D walkthrough of Floyd’s tortoise-and-hare algorithm for detecting a linked-list cycle.
+        
+        Displays a cyclic list, moves slow and fast pointers around the ring, highlights their meeting point, and presents the verified result with time and space complexity.
+        """
         self.camera.background_color = DARK_BG
         title = fixed_title(self, "Linked List Cycle  (Floyd's tortoise & hare)")
         self.play(Write(title))

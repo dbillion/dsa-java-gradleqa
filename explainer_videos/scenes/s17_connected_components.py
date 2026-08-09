@@ -23,6 +23,11 @@ CODE = """public static int connectedComponents(int n, int[][] edges) {
 
 class ConnectedComponentsWalkthrough(ThreeDScene):
     def construct(self):
+        """
+        Animate a walkthrough of the union-find algorithm for counting connected components in an undirected graph.
+        
+        The scene displays the graph, visualizes root merging and component coloring, counts surviving roots, presents the result and complexity, and replays a corresponding JUnit test.
+        """
         self.camera.background_color = DARK_BG
         title = fixed_title(self, "Connected Components")
         self.play(Write(title))
@@ -47,6 +52,14 @@ class ConnectedComponentsWalkthrough(ThreeDScene):
         palette = [GOOD, ACCENT]
 
         def find(x):
+            """Finds the root of an element in the union-find parent structure.
+            
+            Parameters:
+            	x (int): The element whose root to locate.
+            
+            Returns:
+            	int: The root element of the set containing `x`.
+            """
             while parent[x] != x:
                 x = parent[x]
             return x

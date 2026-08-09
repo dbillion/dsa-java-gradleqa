@@ -34,6 +34,11 @@ CODE = """public static int dijkstra(int n, int[][] edges, int src, int dst) {
 
 class DijkstraWalkthrough(ThreeDScene):
     def construct(self):
+        """
+        Animate a 3D walkthrough of Dijkstra's shortest-path algorithm on a weighted graph.
+        
+        The scene displays the graph and pseudocode, visualizes distance initialization and priority-queue processing, highlights stale entries and edge relaxation, and presents the computed shortest-path result and complexity comparison.
+        """
         self.camera.background_color = DARK_BG
         title = fixed_title(self, "Dijkstra's Shortest Path")
         self.play(Write(title))

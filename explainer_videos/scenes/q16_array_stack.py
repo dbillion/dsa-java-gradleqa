@@ -27,6 +27,9 @@ CODE = """public static class ArrayStack {
 
 class Q16ArraystackWalkthrough(ThreeDScene):
     def construct(self):
+        """
+        Animate a 3D walkthrough of a fixed-capacity array-backed stack, including its core operations, complexity, and test result.
+        """
         self.camera.background_color = DARK_BG
         title = fixed_title(self, "ArrayStack: push / pop / top")
         self.play(Write(title))
@@ -68,6 +71,7 @@ class Q16ArraystackWalkthrough(ThreeDScene):
         self.play(Write(readout))
 
         def say(text, color=GOOD):
+            """Display a status message at the bottom of the scene."""
             new_read = Text(text, color=color).scale(0.42)
             self.add_fixed_in_frame_mobjects(new_read)
             new_read.to_edge(DOWN)

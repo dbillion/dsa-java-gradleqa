@@ -27,7 +27,19 @@ SCENE_SHIFT = RIGHT * 3.0
 
 
 def make_cube_row(axes, values, height_scale=0.25, min_height=0.25, label_fn=str):
-    """Array/sequence -> row of cubes along the x-axis (skill's array metaphor)."""
+    """
+    Create a row of vertically scaled cubes representing numeric values.
+    
+    Parameters:
+        axes: Coordinate axes used to position the cubes.
+        values: Values represented by the cubes.
+        height_scale: Factor applied to each value's absolute magnitude.
+        min_height: Minimum height assigned to each cube.
+        label_fn: Function that converts each value into its label text.
+    
+    Returns:
+        tuple: A pair containing the cube group and corresponding label group.
+    """
     cubes = VGroup()
     labels = VGroup()
     for i, v in enumerate(values):
@@ -45,6 +57,19 @@ def make_cube_row(axes, values, height_scale=0.25, min_height=0.25, label_fn=str
 
 
 def fixed_title(scene, text, color=WHITE, scale=0.6, edge=UP):
+    """
+    Create a camera-fixed title positioned along a selected edge.
+    
+    Parameters:
+        scene: The scene to which the title is added.
+        text (str): The title text to display.
+        color: The title's text color.
+        scale (float): The title's scale factor.
+        edge: The edge where the title is positioned.
+    
+    Returns:
+        Text: The configured title object.
+    """
     t = Text(text, color=color).scale(scale)
     scene.add_fixed_in_frame_mobjects(t)
     t.to_edge(edge)
@@ -52,8 +77,20 @@ def fixed_title(scene, text, color=WHITE, scale=0.6, edge=UP):
 
 
 def code_panel(scene, code_str, label_text, label_color, scale=0.65, y_shift=-0.3):
-    """Split-screen Code mobject + corner label, fixed-in-frame (ThreeDScene-safe).
-    Font/scale bumped (v2 legibility) so the static source is clearly readable."""
+    """
+    Create a fixed-in-frame Java code panel with a colored corner label.
+    
+    Parameters:
+        scene: Scene to which the label and code panel are added.
+        code_str (str): Java source code to display.
+        label_text (str): Text shown in the corner label.
+        label_color: Color applied to the corner label.
+        scale (float): Scale factor applied to the code panel.
+        y_shift (float): Vertical offset applied to the code panel.
+    
+    Returns:
+        tuple: The corner label and code panel.
+    """
     label = Text(label_text, color=label_color, font=FONT, weight=BOLD).scale(0.55)
     scene.add_fixed_in_frame_mobjects(label)
     label.to_corner(UL).shift(DOWN * 0.7)
@@ -67,14 +104,35 @@ def code_panel(scene, code_str, label_text, label_color, scale=0.65, y_shift=-0.
 
 
 def make_highlight(scene, code, line_idx, color):
+    """
+    Highlights a selected line of code with a fixed-in-frame rectangle.
+    
+    Parameters:
+        scene: The scene containing the code panel.
+        code: The code object whose line should be highlighted.
+        line_idx (int): Zero-based index of the line to highlight.
+        color: The rectangle's outline color.
+    
+    Returns:
+        The fixed-in-frame highlight rectangle.
+    """
     hl = SurroundingRectangle(code.code_lines[line_idx], color=color, buff=0.05)
     scene.add_fixed_in_frame_mobjects(hl)
     return hl
 
 
 def test_panel(scene, test_code, expected_text, label="Verified by test (JUnit)"):
-    """Act 5b: show the REAL @Test that proves correctness, with the expected
-    OUTPUT made prominent (big, centered, dwelled). Returns mobjects."""
+    """Display JUnit test code with a prominent expected output label and value.
+    
+    Parameters:
+    	scene: Scene to which the fixed-frame objects are added.
+    	test_code: Java test source code to display.
+    	expected_text: Expected test output to display prominently.
+    	label: Verification label shown with the test panel.
+    
+    Returns:
+    	A tuple containing the verification label, code display, output label, and expected output text.
+    """
     label = Text(label, color=GOOD).scale(0.5)
     scene.add_fixed_in_frame_mobjects(label)
     label.to_corner(UL).shift(DOWN * 0.7)
@@ -95,7 +153,18 @@ def test_panel(scene, test_code, expected_text, label="Verified by test (JUnit)"
 
 def complexity_payoff(scene, bf_fn, opt_fn, bf_tag_text, opt_tag_text,
                        x_range=(0, 10, 2), y_range=(0, 100, 20)):
-    """Act 5: cut to 2D complexity graph, brute vs optimized curve."""
+    """
+                       Display a two-dimensional comparison of brute-force and optimized complexity functions.
+                       
+                       Parameters:
+                       	scene: Manim scene used to render the graph.
+                       	bf_fn (callable): Brute-force complexity function plotted in the accent color.
+                       	opt_fn (callable): Optimized complexity function plotted in the optimized color.
+                       	bf_tag_text (str): Label for the brute-force curve.
+                       	opt_tag_text (str): Label for the optimized curve.
+                       	x_range (tuple): Graph x-axis range as (minimum, maximum, step).
+                       	y_range (tuple): Graph y-axis range as (minimum, maximum, step).
+                       """
     graph_axes = Axes(x_range=list(x_range), y_range=list(y_range),
                        x_length=7, y_length=4,
                        axis_config={"color": WHITE}).to_edge(DOWN, buff=0.8)
@@ -130,6 +199,19 @@ def complexity_payoff(scene, bf_fn, opt_fn, bf_tag_text, opt_tag_text,
 # Scenes opt into v2 by calling these.
 
 def subtitle(scene, text, color=WHITE, scale=LABEL_SIZE, edge=None):
+    """
+    Create a fixed-in-frame subtitle with the specified styling and position.
+    
+    Parameters:
+    	scene (Scene): Scene to which the subtitle is added.
+    	text (str): Subtitle text to display.
+    	color: Text color.
+    	scale (float): Subtitle scale.
+    	edge: Optional position for the subtitle.
+    
+    Returns:
+    	Text: The created subtitle.
+    """
     t = Text(text, color=color, font=FONT, weight=BOLD).scale(scale)
     scene.add_fixed_in_frame_mobjects(t)
     if edge is not None:
@@ -140,7 +222,27 @@ def subtitle(scene, text, color=WHITE, scale=LABEL_SIZE, edge=None):
 def complexity_v2(scene, time_from, time_to, space_from, space_to,
                  why_time_from="", why_time_to="", why_space_from="",
                  why_space_to="", time_color=ACCENT, opt_color=GOOD, scale=None):
-    scale = scale or LABEL_SIZE
+    """
+                 Display before-and-after time and space complexity comparisons with visual indicators.
+                 
+                 Parameters:
+                 	scene: Manim scene used to display and animate the comparison.
+                 	time_from: Initial time-complexity expression.
+                 	time_to: Final time-complexity expression.
+                 	space_from: Initial space-complexity expression.
+                 	space_to: Final space-complexity expression.
+                 	why_time_from: Optional explanation for the initial time complexity.
+                 	why_time_to: Optional explanation for the final time complexity.
+                 	why_space_from: Optional explanation for the initial space complexity.
+                 	why_space_to: Optional explanation for the final space complexity.
+                 	time_color: Color for the initial complexity expressions and indicators.
+                 	opt_color: Color for the final complexity expressions and indicators.
+                 	scale: Optional base scale for displayed text.
+                 
+                 Returns:
+                 	tuple: The initial and final time and space expressions, followed by their visual indicators.
+                 """
+                 scale = scale or LABEL_SIZE
     # force a flat, viewer-facing plane so payoff text never tilts in 3D
     try:
         scene.move_camera(phi=0, theta=-90 * DEGREES, frame_center=ORIGIN, run_time=0.4)
@@ -208,12 +310,25 @@ def complexity_v2(scene, time_from, time_to, space_from, space_to,
 def run_test_and_capture(test_class, test_method, repo_dir, java_home=None,
                          gradle_task="test", fallback_input=None,
                          fallback_output=None, fallback_target="0"):
-    """Execute ONE real JUnit test via Gradle and confirm it PASSES (real run).
-    If the test emits a `REPLAY: method=.. input=.. target=.. output=..` log
-    line, the actual output is captured from that (preferred). Otherwise it
-    falls back to the scene-supplied fallback_input/fallback_output (the scene
-    already displays these), so capture never crashes and the test STILL runs
-    for real to prove `passed`."""
+    """
+                         Run a specific Gradle test and capture its replay data or fallback values.
+                         
+                         Parameters:
+                         	test_class (str): Fully qualified JUnit test class name.
+                         	test_method (str): Name of the test method to execute.
+                         	repo_dir (str): Repository directory in which to run Gradle.
+                         	java_home (str, optional): Java installation path to use for the test.
+                         	gradle_task (str): Gradle task used to execute the test.
+                         	fallback_input: Input value to use when the test output contains no replay data.
+                         	fallback_output: Output value to use when the test output contains no replay data.
+                         	fallback_target (str): Target value to use with the fallback data.
+                         
+                         Returns:
+                         	dict: Captured method, input, target, output, and a boolean indicating whether the test passed.
+                         
+                         Raises:
+                         	RuntimeError: If no replay data is emitted and fallback input or output is missing.
+                         """
     env = dict(os.environ)
     if java_home:
         env["JAVA_HOME"] = java_home
@@ -239,11 +354,19 @@ def run_test_and_capture(test_class, test_method, repo_dir, java_home=None,
     )
 def test_replay(scene, capture, label="Verified by real @Test (JUnit)",
                 scale=None, test_code=None):
-    """Animate the captured test result as the payoff, AND (optionally) show the
-    test SOURCE as a static Code panel -- so the code stays visible (static +
-    dynamic), not just the asserted result. Shows method(input), the OUTPUT it
-    asserted, and a green check if passed. At the end it FADES OUT everything it
-    created, so a following complexity beat starts on a clear screen (no overlap)."""
+    """
+                Animate a captured test invocation, its output, and pass/fail status, optionally displaying the test source.
+                
+                Parameters:
+                    scene: Manim scene used for the animation.
+                    capture (dict): Captured test data containing `method`, `input`, `target`, `output`, and `passed`.
+                    label (str): Heading displayed above the test result.
+                    scale (float or None): Scale applied to the displayed result.
+                    test_code (str or None): Optional Java test source to display.
+                
+                Returns:
+                    tuple: The title, method invocation, output, and status text objects created for the result.
+                """
     scale = scale or LABEL_SIZE
     # force a flat, viewer-facing plane so payoff text/code never tilts in 3D
     try:

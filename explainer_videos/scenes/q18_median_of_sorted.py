@@ -25,6 +25,9 @@ CODE = """public static OptionalDouble medianOfSorted(int[] a, int[] b) {
 
 class Q18MedianofsortedWalkthrough(ThreeDScene):
     def construct(self):
+        """
+        Constructs the 3D walkthrough of finding the median of two sorted arrays, including the merge, median selection, complexity explanation, and verified test replay.
+        """
         self.camera.background_color = DARK_BG
         title = fixed_title(self, "Median of Two Sorted Arrays")
         self.play(Write(title))

@@ -44,15 +44,32 @@ MOD = 1_000_000_007
 
 
 def bf(x):
+    """Represent quadratic growth for a given input size.
+    
+    Parameters:
+    	x (int | float): Input size.
+    
+    Returns:
+    	(int | float): The square of the input size.
+    """
     return x ** 2
 
 
 def opt(x):
+    """Calculate linear optimized growth for a given input size.
+    
+    Parameters:
+    	x (int): Input size.
+    
+    Returns:
+    	int: Eight times the input size.
+    """
     return x * 8
 
 
 class A26RabinkarpBruteVsOptimized(ThreeDScene):
     def construct(self):
+        """Animate a comparison of brute-force substring search and Rabin–Karp rolling-hash search for the sample text and pattern."""
         self.camera.background_color = DARK_BG
         title = fixed_title(self, f'Rabin-Karp  ("{text}", "{pat}")')
         self.play(Write(title))

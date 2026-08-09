@@ -11,7 +11,17 @@ NODE_COLOR = "#3a3f4b"
 
 
 def make_graph(axes, positions, edges):
-    """positions: {node_id: (x, y, z)}. edges: [(a, b), ...]. Returns (nodes dict, lines VGroup)."""
+    """
+    Create labeled 3D graph nodes and lines connecting the specified node pairs.
+    
+    Parameters:
+        axes: Coordinate system used to place the graph elements.
+        positions (dict): Maps node identifiers to their 3D coordinate positions.
+        edges (list): Pairs of node identifiers defining the connections.
+    
+    Returns:
+        tuple: A node dictionary and a VGroup containing the connecting lines.
+    """
     nodes = {}
     for nid, pos in positions.items():
         dot = Sphere(radius=0.18, fill_color=NODE_COLOR, fill_opacity=0.95, resolution=(8, 8))
@@ -29,12 +39,31 @@ def make_graph(axes, positions, edges):
 
 
 def make_tree(axes, tree_positions, edges):
-    """tree_positions: {node_id: (x, y, z)} laid out with root at top (highest y)."""
+    """
+    Create a labeled 3D tree graph from node positions and edges.
+    
+    Parameters:
+        tree_positions (dict): Mapping of node identifiers to 3D coordinates, with the root at the highest y-coordinate.
+        edges (iterable): Pairs of node identifiers specifying the tree connections.
+    
+    Returns:
+        tuple: A node dictionary and a group of connecting edges.
+    """
     return make_graph(axes, tree_positions, edges)
 
 
 def make_vertical_stack(axes, values, cube_size=0.5):
-    """Cube row oriented vertically -- a stack, bottom to top."""
+    """
+    Create a vertically oriented stack of labeled cubes.
+    
+    Parameters:
+        axes: Coordinate axes used to position the stack.
+        values: Values displayed beside the cubes from bottom to top.
+        cube_size (float): Side length of each cube.
+    
+    Returns:
+        tuple: A pair containing the cube group and the corresponding label group.
+    """
     cubes = VGroup()
     labels = VGroup()
     for i, v in enumerate(values):

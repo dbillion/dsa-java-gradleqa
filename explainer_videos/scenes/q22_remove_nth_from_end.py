@@ -27,6 +27,9 @@ CODE = """public static ListNode removeNthFromEnd(ListNode head, int n) {
 
 class Q22RemoventhfromendWalkthrough(ThreeDScene):
     def construct(self):
+        """
+        Builds and plays the 3D walkthrough for removing the Nth node from the end of a linked list.
+        """
         self.camera.background_color = DARK_BG
         title = fixed_title(self, f"Remove Nth Node From End  (n = {N})")
         self.play(Write(title))

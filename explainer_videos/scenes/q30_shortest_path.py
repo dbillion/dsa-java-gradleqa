@@ -39,6 +39,11 @@ CODE = """public static OptionalInt shortestPath(char[][] grid, int[] start, int
 
 class Q30ShortestpathWalkthrough(ThreeDScene):
     def construct(self):
+        """
+        Builds a 3D Manim walkthrough of breadth-first search finding the shortest path through a grid.
+        
+        The scene animates the BFS traversal, displays the corresponding algorithm and distance updates, presents the result and complexity, and replays the associated Java test output.
+        """
         self.camera.background_color = DARK_BG
         title = fixed_title(self, "Shortest Path (BFS Grid)")
         self.play(Write(title))

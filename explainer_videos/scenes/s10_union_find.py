@@ -32,6 +32,9 @@ CODE = """public final class UnionFind {
 
 class UnionFindWalkthrough(ThreeDScene):
     def construct(self):
+        """
+        Builds and animates a 3D walkthrough of Union-Find operations, including union attempts, path compression, test verification, and complexity analysis.
+        """
         self.camera.background_color = DARK_BG
         title = fixed_title(self, "Union-Find (Disjoint Set)")
         self.play(Write(title))
@@ -56,11 +59,28 @@ class UnionFindWalkthrough(ThreeDScene):
         drawn_lines = []
 
         def find(x):
+            """
+            Find the root representative of an element in the Union-Find structure.
+            
+            Parameters:
+            	x (int): The element whose root representative to find
+            
+            Returns:
+            	int: The root representative of the element
+            """
             while parent[x] != x:
                 x = parent[x]
             return x
 
         def do_union(a, b, color):
+            """
+            Visualize and apply a union operation between two nodes.
+            
+            Parameters:
+                a (int): Index of the first node.
+                b (int): Index of the second node.
+                color: Color used for the connecting edge and nodes.
+            """
             ra, rb = find(a), find(b)
             self.play(hl.animate.move_to(code.code_lines[8]), run_time=0.2)
             if ra == rb:

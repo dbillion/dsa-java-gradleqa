@@ -37,15 +37,36 @@ OPT_CODE = """public static OptionalInt firstUniqueChar(String s) {
 
 
 def bf(x):
+    """Calculate the quadratic growth value for an input size.
+    
+    Parameters:
+    	x: The input size.
+    
+    Returns:
+    	The square of the input size.
+    """
     return x ** 2
 
 
 def opt(x):
+    """Calculate the linear-work reference value for input size x.
+    
+    Parameters:
+        x (int): Input size.
+    
+    Returns:
+        int: Eight times the input size.
+    """
     return x * 8
 
 
 class Q8FirstuniquecharBruteVsOptimized(ThreeDScene):
     def construct(self):
+        """
+        Builds a 3D animation comparing brute-force and hash-count approaches for finding the first unique character in `"leetcode"`.
+        
+        The scene visualizes each algorithm, highlights the resulting index, replays the corresponding test output, and compares their time complexities.
+        """
         self.camera.background_color = DARK_BG
         title = fixed_title(self, 'First Unique Character  ("leetcode")')
         self.play(Write(title))

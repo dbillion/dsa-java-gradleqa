@@ -46,6 +46,9 @@ COLS = CAPACITY + 1
 
 class Q36KnapsackWalkthrough(ThreeDScene):
     def construct(self):
+        """
+        Present a visual walkthrough of the 0/1 knapsack dynamic-programming algorithm, including table construction, backtracking, test verification, and complexity comparison.
+        """
         self.camera.background_color = DARK_BG
         title = fixed_title(self, "0/1 Knapsack")
         self.play(Write(title))

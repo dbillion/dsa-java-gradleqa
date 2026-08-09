@@ -29,6 +29,9 @@ CODE = """public static int[] bellmanFord(int n, int[][] edges, int src) {
 
 class BellmanfordWalkthrough(ThreeDScene):
     def construct(self):
+        """
+        Visualize the Bellman-Ford algorithm on a weighted graph, including relaxation rounds, negative-cycle detection, shortest-path results, and complexity verification.
+        """
         self.camera.background_color = DARK_BG
         title = fixed_title(self, "Bellman-Ford")
         self.play(Write(title))
@@ -66,6 +69,16 @@ class BellmanfordWalkthrough(ThreeDScene):
         self.wait(0.3)
 
         def redraw(idx, value):
+            """
+            Create an animation that updates a distance label to display a new value.
+            
+            Parameters:
+                idx (int): Index of the label to update.
+                value: Value to display in the label.
+            
+            Returns:
+                Transform: Animation that replaces the selected label with the updated label.
+            """
             new_lbl = Text(str(value), color=WHITE).scale(0.32)
             new_lbl.rotate(90 * DEGREES, axis=RIGHT)
             new_lbl.move_to(labels[idx].get_center())

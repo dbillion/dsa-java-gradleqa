@@ -27,6 +27,9 @@ CODE = """static class QueueWithStacks {
 
 class Q20QueuewithstacksWalkthrough(ThreeDScene):
     def construct(self):
+        """
+        Constructs a 3D walkthrough of a queue implemented with two stacks, including enqueue and dequeue operations, FIFO ordering, amortized complexity, and test verification.
+        """
         self.camera.background_color = DARK_BG
         title = fixed_title(self, "Queue With Two Stacks")
         self.play(Write(title))

@@ -32,6 +32,12 @@ CODE = """public static List<Integer> serializeTree(TreeNode root) {
 
 class Q24SerializetreeWalkthrough(ThreeDScene):
     def construct(self):
+        """
+        Animate a breadth-first traversal that serializes a binary tree and illustrates its output, queue states, source code, test verification, and complexity.
+        
+        Returns:
+        	None
+        """
         self.camera.background_color = DARK_BG
         title = fixed_title(self, "Serialize Tree (BFS)")
         self.play(Write(title))

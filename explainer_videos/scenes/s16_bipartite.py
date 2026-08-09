@@ -33,6 +33,12 @@ CODE = """public static boolean isBipartite(int n, int[][] edges) {
 
 class BipartiteWalkthrough(ThreeDScene):
     def construct(self):
+        """
+        Visualize a BFS-based two-coloring check for whether a four-node cycle is bipartite.
+        
+        The scene animates graph construction, node coloring, the bipartite invariant,
+        the verified test result, and the algorithm's time and space complexity.
+        """
         self.camera.background_color = DARK_BG
         title = fixed_title(self, "Bipartite Check  (2-coloring)")
         self.play(Write(title))

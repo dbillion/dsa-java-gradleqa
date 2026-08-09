@@ -28,6 +28,7 @@ CODE = """public static <T extends Comparable<? super T>> List<T> heapSort(List<
 
 class A4HeapsortWalkthrough(ThreeDScene):
     def construct(self):
+        """Create a 3D visualization of heap sort, including heap construction, extraction steps, test verification, and complexity analysis."""
         self.camera.background_color = DARK_BG
         title = fixed_title(self, "Heap Sort")
         self.play(Write(title))

@@ -27,6 +27,11 @@ CODE = """public static List<String> allPalindromicSubstrings(String s) {
 
 class Q2AllpalindromicsubstringsWalkthrough(ThreeDScene):
     def construct(self):
+        """
+        Visualize the expand-around-center algorithm for finding all palindromic substrings in the sample string.
+        
+        The scene animates each of the 2n−1 possible palindrome centers, highlights matching character expansions, displays the discovered substrings and complexity, and replays the associated test verification.
+        """
         self.camera.background_color = DARK_BG
         title = fixed_title(self, 'Palindromic Substrings  ("abcba")')
         self.play(Write(title))

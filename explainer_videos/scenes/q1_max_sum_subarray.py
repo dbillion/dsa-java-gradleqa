@@ -39,15 +39,34 @@ OPT_CODE = """public static SubarrayResult maxSumSubarray(int[] nums) {
 
 
 def bf(x):
+    """Calculate quadratic growth for a given value.
+    
+    Parameters:
+    	x (int | float): The input value.
+    
+    Returns:
+    	int | float: The square of the input value.
+    """
     return x ** 2
 
 
 def opt(x):
+    """Represent linear growth for the complexity comparison.
+    
+    Parameters:
+        x: The input value used to calculate the growth.
+    
+    Returns:
+        The input value multiplied by 8.
+    """
     return x * 8
 
 
 class Q1MaxsumsubarrayBruteVsOptimized(ThreeDScene):
     def construct(self):
+        """
+        Constructs an animation comparing brute-force and Kadane maximum-sum subarray algorithms, including their results, test verification, and time complexity.
+        """
         self.camera.background_color = DARK_BG
         title = fixed_title(self, "Maximum Sum Subarray")
         self.play(Write(title))

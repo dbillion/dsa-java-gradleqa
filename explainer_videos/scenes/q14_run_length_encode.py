@@ -27,6 +27,7 @@ CODE = """public static RLE runLengthEncode(String s) {
 
 class Q14RunlengthencodeWalkthrough(ThreeDScene):
     def construct(self):
+        """Builds a 3D walkthrough of run-length encoding the input string and displays its result and complexity."""
         self.camera.background_color = DARK_BG
         title = fixed_title(self, 'Run Length Encoding  ("aaabbc")')
         self.play(Write(title))

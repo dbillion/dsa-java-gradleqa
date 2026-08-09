@@ -39,6 +39,7 @@ private static int quickselect(List<Integer> l, int k) {
 
 class KthSmallestBruteVsOptimized(ThreeDScene):
     def construct(self):
+        """Constructs a 3D animation comparing full sorting with quickselect for finding the kth smallest element."""
         self.camera.background_color = DARK_BG
         title = fixed_title(self, f"{k}rd Smallest Element")
         self.play(Write(title))
@@ -100,6 +101,16 @@ class KthSmallestBruteVsOptimized(ThreeDScene):
         self.add(trail2, particle2)
 
         def quickselect_visual(indices, target_rank):
+            """
+            Visualize quickselect partitioning and identify the index of the requested-ranked element.
+            
+            Parameters:
+                indices (list[int]): Array positions currently under consideration.
+                target_rank (int): Zero-based rank to locate within the selected positions.
+            
+            Returns:
+                int: Array index of the element at the requested rank.
+            """
             pivot_idx = indices[len(indices) // 2]
             pivot_val = arr[pivot_idx]
             self.play(particle2.animate.move_to(cubes[pivot_idx].get_top()),

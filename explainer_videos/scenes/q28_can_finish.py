@@ -33,6 +33,9 @@ CODE = """public static boolean canFinish(int numCourses, int[][] prerequisites)
 
 class Q28CanfinishWalkthrough(ThreeDScene):
     def construct(self):
+        """
+        Present a Manim walkthrough of Java's `canFinish` course-scheduling algorithm, including cycle detection and complexity.
+        """
         self.camera.background_color = DARK_BG
         title = fixed_title(self, "Course Schedule")
         self.play(Write(title))

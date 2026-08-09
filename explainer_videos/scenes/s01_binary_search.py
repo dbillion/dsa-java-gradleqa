@@ -24,6 +24,12 @@ CODE = """public static int binarySearch(int[] nums, int target) {
 
 class BinarySearchWalkthrough(ThreeDScene):
     def construct(self):
+        """
+        Constructs a 3D animation that demonstrates binary search for target 9 in a sorted array.
+        
+        The scene visualizes midpoint checks, eliminates invalid halves, highlights the matching
+        value at index 4, and presents the algorithm's time and space complexity.
+        """
         self.camera.background_color = DARK_BG
         title = fixed_title(self, f"Binary Search  (target = {target})")
         self.play(Write(title))

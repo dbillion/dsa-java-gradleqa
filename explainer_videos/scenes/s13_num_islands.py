@@ -28,6 +28,11 @@ private static void dfs(char[][] g, int r, int c) {
 
 class NumIslandsWalkthrough(ThreeDScene):
     def construct(self):
+        """
+        Visualize the grid-based depth-first search solution for counting islands.
+        
+        The scene renders the grid, animates flood-filling each unvisited island, and displays the resulting island count and algorithm complexity.
+        """
         self.camera.background_color = DARK_BG
         title = fixed_title(self, "Number of Islands  (grid DFS)")
         self.play(Write(title))
@@ -60,6 +65,13 @@ class NumIslandsWalkthrough(ThreeDScene):
         count = 0
 
         def flood(r, c):
+            """
+            Mark the connected land region containing a grid cell as visited and animate each visited cell.
+            
+            Parameters:
+                r (int): Row index of the starting cell.
+                c (int): Column index of the starting cell.
+            """
             if r < 0 or c < 0 or r >= rows or c >= cols or visited_grid[r][c] != '1':
                 return
             visited_grid[r][c] = '0'

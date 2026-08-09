@@ -26,6 +26,9 @@ CODE = """public static TreeNode lowestCommonAncestor(TreeNode root, TreeNode p,
 
 class Q22LcaWalkthrough(ThreeDScene):
     def construct(self):
+        """
+        Present a visual walkthrough of the recursive lowest common ancestor algorithm for nodes 4 and 5, including its execution and complexity.
+        """
         self.camera.background_color = DARK_BG
         title = fixed_title(self, "Lowest Common Ancestor")
         self.play(Write(title))

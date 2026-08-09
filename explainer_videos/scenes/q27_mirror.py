@@ -24,6 +24,9 @@ CODE = """public static void mirror(TreeNode n) {
 
 class Q27MirrorWalkthrough(ThreeDScene):
     def construct(self):
+        """
+        Visualize the recursive process of mirroring a binary tree, including its test verification and complexity analysis.
+        """
         self.camera.background_color = DARK_BG
         title = fixed_title(self, "Mirror a Binary Tree")
         self.play(Write(title))

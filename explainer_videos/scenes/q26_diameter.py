@@ -29,6 +29,9 @@ CODE = """public static int diameter(TreeNode root) {
 
 class Q26DiameterWalkthrough(ThreeDScene):
     def construct(self):
+        """
+        Builds and animates a 3D walkthrough of the binary-tree diameter algorithm, including its post-order computation, diameter path, result, test replay, and complexity analysis.
+        """
         self.camera.background_color = DARK_BG
         title = fixed_title(self, "Tree Diameter")
         self.play(Write(title))

@@ -23,6 +23,9 @@ CODE = """public static int[] mergeTwoSorted(int[] a, int[] b) {
 
 class Q6MergetwosortedWalkthrough(ThreeDScene):
     def construct(self):
+        """
+        Visualize the merging of two sorted arrays, including the algorithm walkthrough, verified result, and complexity analysis.
+        """
         self.camera.background_color = DARK_BG
         title = fixed_title(self, "Merge Two Sorted Arrays")
         self.play(Write(title))

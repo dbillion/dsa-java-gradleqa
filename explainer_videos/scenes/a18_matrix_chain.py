@@ -27,6 +27,15 @@ CODE = """public static int matrixChain(int[] dims) {
 
 
 def solve(d):
+    """
+    Compute minimum matrix-chain multiplication costs and record completed intervals.
+    
+    Parameters:
+    	d (list): Matrix dimensions, where consecutive values define each matrix's shape.
+    
+    Returns:
+    	tuple: The dynamic-programming cost table and a list of `(start, end, cost)` records for each completed subchain.
+    """
     n = len(d) - 1
     dp = [[0] * n for _ in range(n)]
     steps = []
@@ -45,6 +54,12 @@ def solve(d):
 
 class A18MatrixchainWalkthrough(ThreeDScene):
     def construct(self):
+        """
+        Builds a 3D walkthrough of the matrix-chain multiplication dynamic programming algorithm.
+        
+        The scene visualizes interval-cost computation, highlights the optimal result, and presents
+        the algorithm's time and space complexity.
+        """
         self.camera.background_color = DARK_BG
         title = fixed_title(self, "Matrix Chain Multiplication")
         self.play(Write(title))

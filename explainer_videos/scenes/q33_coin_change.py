@@ -42,6 +42,11 @@ OPT_CODE = """public static int coinChange(int[] coins, int amount) {
 
 class CoinChangeBruteVsOptimized(ThreeDScene):
     def construct(self):
+        """
+        Animate a comparison of brute-force recursive coin change and bottom-up dynamic programming.
+        
+        The scene visualizes repeated recursive subproblem exploration, cached sub-amount computation, the result for coins `[1, 2, 5]` and amount `11`, test verification, and the corresponding complexity comparison.
+        """
         self.camera.background_color = DARK_BG
         title = fixed_title(self, f"Coin Change  coins={coins}, amount={amount}")
         self.play(Write(title))
@@ -72,6 +77,12 @@ class CoinChangeBruteVsOptimized(ThreeDScene):
         MAX_HOPS = 60  # skill: subsample/compress instead of animating full 3^11 explosion
 
         def recurse(a, depth):
+            """Animate a bounded recursive traversal of reachable coin-change subamounts.
+            
+            Parameters:
+            	a (int): The current remaining amount.
+            	depth (int): The current recursion depth.
+            """
             nonlocal hops
             if hops >= MAX_HOPS or a < 0 or depth > 4:
                 return

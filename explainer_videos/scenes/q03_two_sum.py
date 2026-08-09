@@ -39,6 +39,11 @@ OPT_CODE = """public static int[] twoSum(int[] nums, int target) {
 
 class TwoSumBruteVsOptimized(ThreeDScene):
     def construct(self):
+        """Animate a comparison of brute-force and hashmap-based solutions to the Two Sum problem.
+        
+        The scene visualizes pair checking, the optimized single-pass lookup, test verification,
+        and the resulting time-space complexity trade-off.
+        """
         self.camera.background_color = DARK_BG
         title = fixed_title(self, f"Two Sum  (target = {target})")
         self.play(Write(title))
