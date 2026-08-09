@@ -17,5 +17,6 @@ test {
     testLogging {
         events "passed", "skipped", "failed"
         exceptionFormat "short"
+        showStandardStreams = true   // surface logger.info / println from tests
     }
 }

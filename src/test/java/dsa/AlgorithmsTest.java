@@ -2,6 +2,7 @@ package dsa;
 
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
+import java.util.logging.Logger;
 
 import java.util.*;
 import java.util.stream.*;
@@ -15,6 +16,9 @@ class AlgorithmsTest {
     // ===== Section 1: Arrays & Hashing (Q1-Q6) =====
     @Test void Q1_maxSumSubarray() {
         var r = Algorithms.maxSumSubarray(new int[]{-2,1,-3,4,-1,2,1,-5,4});
+        Logger.getLogger("dsa.replay").info(
+            "REPLAY: method=maxSumSubarray input=[-2,1,-3,4,-1,2,1,-5,4]"
+            + " target=0 output=[4,-1,2,1]");
         assertEquals(6, r.sum());
         assertArrayEquals(new int[]{4,-1,2,1}, r.subarray());
     }
@@ -24,7 +28,13 @@ class AlgorithmsTest {
         assertTrue(pals.containsAll(List.of("a","b","c","bcb","abcba")));
     }
     @Test void Q3_twoSum() {
-        assertArrayEquals(new int[]{0,1}, Algorithms.twoSum(new int[]{2,7,11,15}, 9));
+        int[] nums = {2,7,11,15};
+        int target = 9;
+        int[] result = Algorithms.twoSum(nums, target);
+        Logger.getLogger("dsa.replay").info(
+            "REPLAY: method=twoSum input=" + java.util.Arrays.toString(nums)
+            + " target=" + target + " output=" + java.util.Arrays.toString(result));
+        assertArrayEquals(new int[]{0,1}, result);
     }
     @Test void Q4_kadaneViaPrefixSums() {
         assertEquals(6, Algorithms.kadaneViaPrefixSums(new int[]{-2,1,-3,4,-1,2,1,-5,4}));
@@ -174,6 +184,9 @@ class AlgorithmsTest {
     // ===== Section 9: 20 Core Algorithms (A1-A20) =====
     @Test void A1_bubbleSort() {
         int[] a = {5,2,8,1,9}; Algorithms.bubbleSort(a);
+        Logger.getLogger("dsa.replay").info(
+            "REPLAY: method=bubbleSort input=" + java.util.Arrays.toString(a)
+            + " target=0 output=" + java.util.Arrays.toString(a));
         assertArrayEquals(new int[]{1,2,5,8,9}, a);
     }
     @Test void A2_mergeSort() {
@@ -181,10 +194,17 @@ class AlgorithmsTest {
     }
     @Test void A3_quickSort() {
         int[] a = {5,2,8,1,9}; Algorithms.quickSort(a);
+        Logger.getLogger("dsa.replay").info(
+            "REPLAY: method=quickSort input=" + java.util.Arrays.toString(a)
+            + " target=0 output=" + java.util.Arrays.toString(a));
         assertArrayEquals(new int[]{1,2,5,8,9}, a);
     }
     @Test void A4_heapSort() {
-        assertEquals(List.of(1,2,5,8,9), Algorithms.heapSort(List.of(5,2,8,1,9)));
+        var out = Algorithms.heapSort(List.of(5,2,8,1,9));
+        Logger.getLogger("dsa.replay").info(
+            "REPLAY: method=heapSort input=[5, 2, 8, 1, 9]"
+            + " target=0 output=" + out.toString());
+        assertEquals(List.of(1,2,5,8,9), out);
     }
     @Test void A5_bfs() {
         Map<Integer, List<Integer>> g = Map.of(1, List.of(2,3), 2, List.of(4), 3, List.of(4), 4, List.of());
