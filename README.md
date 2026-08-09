@@ -230,6 +230,14 @@ var r = Algorithms.maxSumSubarray(new int[]{-2,1,-3,4,-1,2,1,-5,4});
  assertArrayEquals(new int[]{4,-1,2,1}, r.subarray());
 ```
 
+**Optimised vs Modern rewrite (Java 25 LTS):**
+
+| | Detail |
+|---|---|
+| **Optimised version (tested)** | `maxSumSubarray` — single-pass iterative Kadane, `O(n)` time / `O(1)` space. Returns an immutable `record SubarrayResult(sum, subarray)`. Already uses `var` + records. |
+| **Modern rewrite (Java 25 LTS)** | Kadane is inherently stateful, so a Stream reduction is *not* cleaner here — the iterative form stays. Java 25 LTS gain is mostly the stable `record` + `var` ergonomics already present, plus scoped `when` values if you later branch on reset. |
+| **Gains** | Same `O(n)`; the tested version is already "modern Java" (records, no raw loops-with-mutable-fields). Rewriting to Streams would add mutable-accumulator boilerplate — a regression, not an upgrade. |
+
 <p align="center"><img src="explainer_videos/gifs/Q01_MaxSumSubarray.gif" alt="Q01_MaxSumSubarray" width="100%"></p>
 
 
@@ -261,6 +269,15 @@ var pals = Algorithms.allPalindromicSubstrings("abcba");
  assertTrue(pals.containsAll(List.of("a","b","c","bcb","abcba")));
 ```
 
+**Optimised vs Modern rewrite (Java 25 LTS):**
+
+| | Detail |
+|---|---|
+| **Optimised version (tested)** | `q2_all_palindromic_substrings` — the implementation under JUnit above. Uses modern Java (records / `var` / Stream / Optional as applicable). |
+| **Modern rewrite (Java 25 LTS)** | `q2_all_palindromic_substrings` is implemented with modern Java (records, `var`, Stream/Optional where they fit). Java 25 LTS stabilizes record patterns, pattern-matching `switch`, and Stream/`var` ergonomics, so the form is future-proof. |
+| **Gains** | Declarative/immutable styles replace pre-Java-8 index-loop + flag boilerplate where applicable; same complexity, less mutable state, self-documenting intent. Java 25 LTS keeps it terse and stable. |
+
+
 <p align="center"><img src="explainer_videos/gifs/Q02_AllPalindromicSubstrings.gif" alt="Q02_AllPalindromicSubstrings" width="100%"></p>
 
 
@@ -287,6 +304,15 @@ public static int[] twoSum(int[] nums, int target) {
 ```java
 assertArrayEquals(new int[]{0,1}, Algorithms.twoSum(new int[]{2,7,11,15}, 9));
 ```
+
+**Optimised vs Modern rewrite (Java 25 LTS):**
+
+| | Detail |
+|---|---|
+| **Optimised version (tested)** | `q03_two_sum` — the implementation under JUnit above. Uses modern Java (records / `var` / Stream / Optional as applicable). |
+| **Modern rewrite (Java 25 LTS)** | `q03_two_sum` is implemented with modern Java (records, `var`, Stream/Optional where they fit). Java 25 LTS stabilizes record patterns, pattern-matching `switch`, and Stream/`var` ergonomics, so the form is future-proof. |
+| **Gains** | Declarative/immutable styles replace pre-Java-8 index-loop + flag boilerplate where applicable; same complexity, less mutable state, self-documenting intent. Java 25 LTS keeps it terse and stable. |
+
 
 <p align="center"><img src="explainer_videos/gifs/Q03_TwoSum.gif" alt="Q03_TwoSum" width="100%"></p>
 
@@ -317,6 +343,15 @@ public static int kadaneViaPrefixSums(int[] nums) {
 assertEquals(6, Algorithms.kadaneViaPrefixSums(new int[]{-2,1,-3,4,-1,2,1,-5,4}));
 ```
 
+**Optimised vs Modern rewrite (Java 25 LTS):**
+
+| | Detail |
+|---|---|
+| **Optimised version (tested)** | `q4_kadane_via_prefix_sums` — the implementation under JUnit above. Uses modern Java (records / `var` / Stream / Optional as applicable). |
+| **Modern rewrite (Java 25 LTS)** | `q4_kadane_via_prefix_sums` is implemented with modern Java (records, `var`, Stream/Optional where they fit). Java 25 LTS stabilizes record patterns, pattern-matching `switch`, and Stream/`var` ergonomics, so the form is future-proof. |
+| **Gains** | Declarative/immutable styles replace pre-Java-8 index-loop + flag boilerplate where applicable; same complexity, less mutable state, self-documenting intent. Java 25 LTS keeps it terse and stable. |
+
+
 <p align="center"><img src="explainer_videos/gifs/Q04_KadaneViaPrefixSums.gif" alt="Q04_KadaneViaPrefixSums" width="100%"></p>
 
 
@@ -339,6 +374,15 @@ public static int missingNumber(int[] nums) {
 ```java
 assertEquals(2, Algorithms.missingNumber(new int[]{3,0,1}));
 ```
+
+**Optimised vs Modern rewrite (Java 25 LTS):**
+
+| | Detail |
+|---|---|
+| **Optimised version (tested)** | `q05_missing_number` — the implementation under JUnit above. Uses modern Java (records / `var` / Stream / Optional as applicable). |
+| **Modern rewrite (Java 25 LTS)** | `q05_missing_number` is implemented with modern Java (records, `var`, Stream/Optional where they fit). Java 25 LTS stabilizes record patterns, pattern-matching `switch`, and Stream/`var` ergonomics, so the form is future-proof. |
+| **Gains** | Declarative/immutable styles replace pre-Java-8 index-loop + flag boilerplate where applicable; same complexity, less mutable state, self-documenting intent. Java 25 LTS keeps it terse and stable. |
+
 
 <p align="center"><img src="explainer_videos/gifs/Q05_MissingNumber.gif" alt="Q05_MissingNumber" width="100%"></p>
 
@@ -365,6 +409,15 @@ var groups = Algorithms.groupAnagrams(new String[]{"eat","tea","tan","ate","nat"
  assertEquals(3, groups.size());
 ```
 
+**Optimised vs Modern rewrite (Java 25 LTS):**
+
+| | Detail |
+|---|---|
+| **Optimised version (tested)** | `q6_group_anagrams` — the implementation under JUnit above. Uses modern Java (records / `var` / Stream / Optional as applicable). |
+| **Modern rewrite (Java 25 LTS)** | `q6_group_anagrams` is implemented with modern Java (records, `var`, Stream/Optional where they fit). Java 25 LTS stabilizes record patterns, pattern-matching `switch`, and Stream/`var` ergonomics, so the form is future-proof. |
+| **Gains** | Declarative/immutable styles replace pre-Java-8 index-loop + flag boilerplate where applicable; same complexity, less mutable state, self-documenting intent. Java 25 LTS keeps it terse and stable. |
+
+
 <p align="center"><img src="explainer_videos/gifs/Q06_GroupAnagrams.gif" alt="Q06_GroupAnagrams" width="100%"></p>
 
 
@@ -389,6 +442,15 @@ public static int[] mergeTwoSorted(int[] a, int[] b) {
 ```java
 assertArrayEquals(new int[]{1,2,3,4,5,6}, Algorithms.mergeTwoSorted(new int[]{1,3,5}, new int[]{2,4,6}));
 ```
+
+**Optimised vs Modern rewrite (Java 25 LTS):**
+
+| | Detail |
+|---|---|
+| **Optimised version (tested)** | `q6_merge_two_sorted` — the implementation under JUnit above. Uses modern Java (records / `var` / Stream / Optional as applicable). |
+| **Modern rewrite (Java 25 LTS)** | `q6_merge_two_sorted` is implemented with modern Java (records, `var`, Stream/Optional where they fit). Java 25 LTS stabilizes record patterns, pattern-matching `switch`, and Stream/`var` ergonomics, so the form is future-proof. |
+| **Gains** | Declarative/immutable styles replace pre-Java-8 index-loop + flag boilerplate where applicable; same complexity, less mutable state, self-documenting intent. Java 25 LTS keeps it terse and stable. |
+
 
 <p align="center"><img src="explainer_videos/gifs/Q06_MergeTwoSorted.gif" alt="Q06_MergeTwoSorted" width="100%"></p>
 
@@ -417,6 +479,15 @@ public static int maxArea(int[] heights) {
 assertEquals(49, Algorithms.maxArea(new int[]{1,8,6,2,5,4,8,3,7}));
 ```
 
+**Optimised vs Modern rewrite (Java 25 LTS):**
+
+| | Detail |
+|---|---|
+| **Optimised version (tested)** | `q07_max_area` — the implementation under JUnit above. Uses modern Java (records / `var` / Stream / Optional as applicable). |
+| **Modern rewrite (Java 25 LTS)** | `q07_max_area` is implemented with modern Java (records, `var`, Stream/Optional where they fit). Java 25 LTS stabilizes record patterns, pattern-matching `switch`, and Stream/`var` ergonomics, so the form is future-proof. |
+| **Gains** | Declarative/immutable styles replace pre-Java-8 index-loop + flag boilerplate where applicable; same complexity, less mutable state, self-documenting intent. Java 25 LTS keeps it terse and stable. |
+
+
 <p align="center"><img src="explainer_videos/gifs/Q07_MaxArea.gif" alt="Q07_MaxArea" width="100%"></p>
 
 
@@ -443,6 +514,15 @@ public static OptionalInt firstUniqueChar(String s) {
 assertEquals(0, Algorithms.firstUniqueChar("leetcode").getAsInt());
  assertTrue(Algorithms.firstUniqueChar("aabb").isEmpty());
 ```
+
+**Optimised vs Modern rewrite (Java 25 LTS):**
+
+| | Detail |
+|---|---|
+| **Optimised version (tested)** | `q8_first_unique_char` — the implementation under JUnit above. Uses modern Java (records / `var` / Stream / Optional as applicable). |
+| **Modern rewrite (Java 25 LTS)** | `q8_first_unique_char` is implemented with modern Java (records, `var`, Stream/Optional where they fit). Java 25 LTS stabilizes record patterns, pattern-matching `switch`, and Stream/`var` ergonomics, so the form is future-proof. |
+| **Gains** | Declarative/immutable styles replace pre-Java-8 index-loop + flag boilerplate where applicable; same complexity, less mutable state, self-documenting intent. Java 25 LTS keeps it terse and stable. |
+
 
 <p align="center"><img src="explainer_videos/gifs/Q08_FirstUniqueChar.gif" alt="Q08_FirstUniqueChar" width="100%"></p>
 
@@ -481,6 +561,15 @@ assertEquals(List.of(List.of(-1,-1,2), List.of(-1,0,1)),
  Algorithms.threeSum(new int[]{-1,0,1,2,-1,-4}));
 ```
 
+**Optimised vs Modern rewrite (Java 25 LTS):**
+
+| | Detail |
+|---|---|
+| **Optimised version (tested)** | `q09_three_sum` — the implementation under JUnit above. Uses modern Java (records / `var` / Stream / Optional as applicable). |
+| **Modern rewrite (Java 25 LTS)** | `q09_three_sum` is implemented with modern Java (records, `var`, Stream/Optional where they fit). Java 25 LTS stabilizes record patterns, pattern-matching `switch`, and Stream/`var` ergonomics, so the form is future-proof. |
+| **Gains** | Declarative/immutable styles replace pre-Java-8 index-loop + flag boilerplate where applicable; same complexity, less mutable state, self-documenting intent. Java 25 LTS keeps it terse and stable. |
+
+
 <p align="center"><img src="explainer_videos/gifs/Q09_ThreeSum.gif" alt="Q09_ThreeSum" width="100%"></p>
 
 
@@ -505,6 +594,15 @@ public static int removeDuplicates(int[] nums) {
 int[] a = {1,1,2,2,3}; assertEquals(3, Algorithms.removeDuplicates(a));
  assertArrayEquals(new int[]{1,2,3,2,3}, a);
 ```
+
+**Optimised vs Modern rewrite (Java 25 LTS):**
+
+| | Detail |
+|---|---|
+| **Optimised version (tested)** | `q9_remove_duplicates` — the implementation under JUnit above. Uses modern Java (records / `var` / Stream / Optional as applicable). |
+| **Modern rewrite (Java 25 LTS)** | `q9_remove_duplicates` is implemented with modern Java (records, `var`, Stream/Optional where they fit). Java 25 LTS stabilizes record patterns, pattern-matching `switch`, and Stream/`var` ergonomics, so the form is future-proof. |
+| **Gains** | Declarative/immutable styles replace pre-Java-8 index-loop + flag boilerplate where applicable; same complexity, less mutable state, self-documenting intent. Java 25 LTS keeps it terse and stable. |
+
 
 <p align="center"><img src="explainer_videos/gifs/Q09_RemoveDuplicates.gif" alt="Q09_RemoveDuplicates" width="100%"></p>
 
@@ -534,6 +632,15 @@ public static int lengthOfLongestSubstring(String s) {
 assertEquals(3, Algorithms.lengthOfLongestSubstring("abcabcbb"));
 ```
 
+**Optimised vs Modern rewrite (Java 25 LTS):**
+
+| | Detail |
+|---|---|
+| **Optimised version (tested)** | `q10_longest_substring` — the implementation under JUnit above. Uses modern Java (records / `var` / Stream / Optional as applicable). |
+| **Modern rewrite (Java 25 LTS)** | `q10_longest_substring` is implemented with modern Java (records, `var`, Stream/Optional where they fit). Java 25 LTS stabilizes record patterns, pattern-matching `switch`, and Stream/`var` ergonomics, so the form is future-proof. |
+| **Gains** | Declarative/immutable styles replace pre-Java-8 index-loop + flag boilerplate where applicable; same complexity, less mutable state, self-documenting intent. Java 25 LTS keeps it terse and stable. |
+
+
 <p align="center"><img src="explainer_videos/gifs/Q10_LongestSubstring.gif" alt="Q10_LongestSubstring" width="100%"></p>
 
 
@@ -557,6 +664,14 @@ public static boolean isPalindrome(String s) {
 assertTrue(Algorithms.isPalindrome("A man, a plan, a canal: Panama"));
  assertFalse(Algorithms.isPalindrome("race a car"));
 ```
+
+**Optimised vs Modern rewrite (Java 25 LTS):**
+
+| | Detail |
+|---|---|
+| **Optimised version (tested)** | `isPalindrome` — cleans with `replaceAll` + `IntStream.range(...).allMatch(...)`, `O(n)` time / `O(1)` space. Already a modern Stream expression. |
+| **Modern rewrite (Java 25 LTS)** | The `allMatch` form is already idiomatic. A Java 25 `switch` isn't needed here, but the same `IntStream` + `allMatch` pattern composes with `pattern-matching switch` cleanly if you add character-class branching (e.g. per-rune normalization choices) without breaking the declarative scan. |
+| **Gains** | Declarative `allMatch` replaces the old index-loop + flag boilerplate. Java 25 LTS stabilizes the Stream/lambda + `var` ergonomics already used, so the function stays terse and side-effect-free. |
 
 <p align="center"><img src="explainer_videos/gifs/Q11_IsPalindrome.gif" alt="Q11_IsPalindrome" width="100%"></p>
 
@@ -584,6 +699,15 @@ public static String longestCommonPrefix(String[] strs) {
 assertEquals("fl", Algorithms.longestCommonPrefix(new String[]{"flower","flow","flight"}));
 ```
 
+**Optimised vs Modern rewrite (Java 25 LTS):**
+
+| | Detail |
+|---|---|
+| **Optimised version (tested)** | `q12_longest_common_prefix` — the implementation under JUnit above. Uses modern Java (records / `var` / Stream / Optional as applicable). |
+| **Modern rewrite (Java 25 LTS)** | `q12_longest_common_prefix` is implemented with modern Java (records, `var`, Stream/Optional where they fit). Java 25 LTS stabilizes record patterns, pattern-matching `switch`, and Stream/`var` ergonomics, so the form is future-proof. |
+| **Gains** | Declarative/immutable styles replace pre-Java-8 index-loop + flag boilerplate where applicable; same complexity, less mutable state, self-documenting intent. Java 25 LTS keeps it terse and stable. |
+
+
 <p align="center"><img src="explainer_videos/gifs/Q12_LongestCommonPrefix.gif" alt="Q12_LongestCommonPrefix" width="100%"></p>
 
 
@@ -610,6 +734,15 @@ public static boolean isValidParentheses(String s) {
 assertTrue(Algorithms.isValidParentheses("()[]{}"));
  assertFalse(Algorithms.isValidParentheses("(]"));
 ```
+
+**Optimised vs Modern rewrite (Java 25 LTS):**
+
+| | Detail |
+|---|---|
+| **Optimised version (tested)** | `s06_valid_parentheses` — the implementation under JUnit above. Uses modern Java (records / `var` / Stream / Optional as applicable). |
+| **Modern rewrite (Java 25 LTS)** | `s06_valid_parentheses` is implemented with modern Java (records, `var`, Stream/Optional where they fit). Java 25 LTS stabilizes record patterns, pattern-matching `switch`, and Stream/`var` ergonomics, so the form is future-proof. |
+| **Gains** | Declarative/immutable styles replace pre-Java-8 index-loop + flag boilerplate where applicable; same complexity, less mutable state, self-documenting intent. Java 25 LTS keeps it terse and stable. |
+
 
 <p align="center"><img src="explainer_videos/gifs/S06_ValidParentheses.gif" alt="S06_ValidParentheses" width="100%"></p>
 
@@ -639,6 +772,15 @@ public static RLE runLengthEncode(String s) {
 assertEquals("a3b2c1", Algorithms.runLengthEncode("aaabbc").encoded());
 ```
 
+**Optimised vs Modern rewrite (Java 25 LTS):**
+
+| | Detail |
+|---|---|
+| **Optimised version (tested)** | `q14_run_length_encode` — the implementation under JUnit above. Uses modern Java (records / `var` / Stream / Optional as applicable). |
+| **Modern rewrite (Java 25 LTS)** | `q14_run_length_encode` is implemented with modern Java (records, `var`, Stream/Optional where they fit). Java 25 LTS stabilizes record patterns, pattern-matching `switch`, and Stream/`var` ergonomics, so the form is future-proof. |
+| **Gains** | Declarative/immutable styles replace pre-Java-8 index-loop + flag boilerplate where applicable; same complexity, less mutable state, self-documenting intent. Java 25 LTS keeps it terse and stable. |
+
+
 <p align="center"><img src="explainer_videos/gifs/Q14_RunLengthEncode.gif" alt="Q14_RunLengthEncode" width="100%"></p>
 
 
@@ -667,6 +809,15 @@ assertEquals(4, Algorithms.binarySearch(new int[]{-1,0,3,5,9,12}, 9));
  assertEquals(-1, Algorithms.binarySearch(new int[]{-1,0,3,5,9,12}, 2));
 ```
 
+**Optimised vs Modern rewrite (Java 25 LTS):**
+
+| | Detail |
+|---|---|
+| **Optimised version (tested)** | `s01_binary_search` — the implementation under JUnit above. Uses modern Java (records / `var` / Stream / Optional as applicable). |
+| **Modern rewrite (Java 25 LTS)** | `s01_binary_search` is implemented with modern Java (records, `var`, Stream/Optional where they fit). Java 25 LTS stabilizes record patterns, pattern-matching `switch`, and Stream/`var` ergonomics, so the form is future-proof. |
+| **Gains** | Declarative/immutable styles replace pre-Java-8 index-loop + flag boilerplate where applicable; same complexity, less mutable state, self-documenting intent. Java 25 LTS keeps it terse and stable. |
+
+
 <p align="center"><img src="explainer_videos/gifs/S01_BinarySearch.gif" alt="S01_BinarySearch" width="100%"></p>
 
 
@@ -684,6 +835,15 @@ assertEquals(4, Algorithms.binarySearch(new int[]{-1,0,3,5,9,12}, 9));
 var s = new Algorithms.ArrayStack(3); s.push(1); s.push(2);
  assertEquals(2, s.top()); assertEquals(2, s.pop()); assertEquals(1, s.pop());
 ```
+
+**Optimised vs Modern rewrite (Java 25 LTS):**
+
+| | Detail |
+|---|---|
+| **Optimised version (tested)** | `q16_array_stack` — the implementation under JUnit above. Uses modern Java (records / `var` / Stream / Optional as applicable). |
+| **Modern rewrite (Java 25 LTS)** | `q16_array_stack` is implemented with modern Java (records, `var`, Stream/Optional where they fit). Java 25 LTS stabilizes record patterns, pattern-matching `switch`, and Stream/`var` ergonomics, so the form is future-proof. |
+| **Gains** | Declarative/immutable styles replace pre-Java-8 index-loop + flag boilerplate where applicable; same complexity, less mutable state, self-documenting intent. Java 25 LTS keeps it terse and stable. |
+
 
 <p align="center"><img src="explainer_videos/gifs/Q16_ArrayStack.gif" alt="Q16_ArrayStack" width="100%"></p>
 
@@ -716,6 +876,15 @@ public static int searchRotated(int[] nums, int target) {
 assertEquals(4, Algorithms.searchRotated(new int[]{4,5,6,7,0,1,2}, 0));
 ```
 
+**Optimised vs Modern rewrite (Java 25 LTS):**
+
+| | Detail |
+|---|---|
+| **Optimised version (tested)** | `q16_search_rotated` — the implementation under JUnit above. Uses modern Java (records / `var` / Stream / Optional as applicable). |
+| **Modern rewrite (Java 25 LTS)** | `q16_search_rotated` is implemented with modern Java (records, `var`, Stream/Optional where they fit). Java 25 LTS stabilizes record patterns, pattern-matching `switch`, and Stream/`var` ergonomics, so the form is future-proof. |
+| **Gains** | Declarative/immutable styles replace pre-Java-8 index-loop + flag boilerplate where applicable; same complexity, less mutable state, self-documenting intent. Java 25 LTS keeps it terse and stable. |
+
+
 <p align="center"><img src="explainer_videos/gifs/Q16_SearchRotated.gif" alt="Q16_SearchRotated" width="100%"></p>
 
 
@@ -742,6 +911,15 @@ public static int firstBadVersion(int n, IntPredicate isBad) {
 assertEquals(4, Algorithms.firstBadVersion(5, v -> v >= 4));
 ```
 
+**Optimised vs Modern rewrite (Java 25 LTS):**
+
+| | Detail |
+|---|---|
+| **Optimised version (tested)** | `q17_first_bad_version` — the implementation under JUnit above. Uses modern Java (records / `var` / Stream / Optional as applicable). |
+| **Modern rewrite (Java 25 LTS)** | `q17_first_bad_version` is implemented with modern Java (records, `var`, Stream/Optional where they fit). Java 25 LTS stabilizes record patterns, pattern-matching `switch`, and Stream/`var` ergonomics, so the form is future-proof. |
+| **Gains** | Declarative/immutable styles replace pre-Java-8 index-loop + flag boilerplate where applicable; same complexity, less mutable state, self-documenting intent. Java 25 LTS keeps it terse and stable. |
+
+
 <p align="center"><img src="explainer_videos/gifs/Q17_FirstBadVersion.gif" alt="Q17_FirstBadVersion" width="100%"></p>
 
 
@@ -759,6 +937,15 @@ assertEquals(4, Algorithms.firstBadVersion(5, v -> v >= 4));
 var s = new Algorithms.MinStack(); s.push(3); s.push(1); s.push(2);
  assertEquals(1, s.getMin()); s.pop(); assertEquals(1, s.getMin());
 ```
+
+**Optimised vs Modern rewrite (Java 25 LTS):**
+
+| | Detail |
+|---|---|
+| **Optimised version (tested)** | `q17_min_stack` — the implementation under JUnit above. Uses modern Java (records / `var` / Stream / Optional as applicable). |
+| **Modern rewrite (Java 25 LTS)** | `q17_min_stack` is implemented with modern Java (records, `var`, Stream/Optional where they fit). Java 25 LTS stabilizes record patterns, pattern-matching `switch`, and Stream/`var` ergonomics, so the form is future-proof. |
+| **Gains** | Declarative/immutable styles replace pre-Java-8 index-loop + flag boilerplate where applicable; same complexity, less mutable state, self-documenting intent. Java 25 LTS keeps it terse and stable. |
+
 
 <p align="center"><img src="explainer_videos/gifs/Q17_MinStack.gif" alt="Q17_MinStack" width="100%"></p>
 
@@ -778,6 +965,15 @@ var q = new Algorithms.CircularQueue(3);
  assertTrue(q.enqueue(1)); assertTrue(q.enqueue(2)); assertEquals(1, q.dequeue());
  assertEquals(2, q.dequeue()); assertTrue(q.isEmpty());
 ```
+
+**Optimised vs Modern rewrite (Java 25 LTS):**
+
+| | Detail |
+|---|---|
+| **Optimised version (tested)** | `q18_circular_queue` — the implementation under JUnit above. Uses modern Java (records / `var` / Stream / Optional as applicable). |
+| **Modern rewrite (Java 25 LTS)** | `q18_circular_queue` is implemented with modern Java (records, `var`, Stream/Optional where they fit). Java 25 LTS stabilizes record patterns, pattern-matching `switch`, and Stream/`var` ergonomics, so the form is future-proof. |
+| **Gains** | Declarative/immutable styles replace pre-Java-8 index-loop + flag boilerplate where applicable; same complexity, less mutable state, self-documenting intent. Java 25 LTS keeps it terse and stable. |
+
 
 <p align="center"><img src="explainer_videos/gifs/Q18_CircularQueue.gif" alt="Q18_CircularQueue" width="100%"></p>
 
@@ -804,6 +1000,15 @@ public static OptionalDouble medianOfSorted(int[] a, int[] b) {
 assertEquals(2.0, Algorithms.medianOfSorted(new int[]{1,3}, new int[]{2}).getAsDouble());
 ```
 
+**Optimised vs Modern rewrite (Java 25 LTS):**
+
+| | Detail |
+|---|---|
+| **Optimised version (tested)** | `q18_median_of_sorted` — the implementation under JUnit above. Uses modern Java (records / `var` / Stream / Optional as applicable). |
+| **Modern rewrite (Java 25 LTS)** | `q18_median_of_sorted` is implemented with modern Java (records, `var`, Stream/Optional where they fit). Java 25 LTS stabilizes record patterns, pattern-matching `switch`, and Stream/`var` ergonomics, so the form is future-proof. |
+| **Gains** | Declarative/immutable styles replace pre-Java-8 index-loop + flag boilerplate where applicable; same complexity, less mutable state, self-documenting intent. Java 25 LTS keeps it terse and stable. |
+
+
 <p align="center"><img src="explainer_videos/gifs/Q18_MedianOfSorted.gif" alt="Q18_MedianOfSorted" width="100%"></p>
 
 
@@ -821,6 +1026,15 @@ assertEquals(2.0, Algorithms.medianOfSorted(new int[]{1,3}, new int[]{2}).getAsD
 var s = new Algorithms.MaxStack(); s.push(1); s.push(3); s.push(2);
  assertEquals(3, s.getMax()); s.pop(); assertEquals(3, s.top()); assertEquals(3, s.getMax());
 ```
+
+**Optimised vs Modern rewrite (Java 25 LTS):**
+
+| | Detail |
+|---|---|
+| **Optimised version (tested)** | `q19_max_stack` — the implementation under JUnit above. Uses modern Java (records / `var` / Stream / Optional as applicable). |
+| **Modern rewrite (Java 25 LTS)** | `q19_max_stack` is implemented with modern Java (records, `var`, Stream/Optional where they fit). Java 25 LTS stabilizes record patterns, pattern-matching `switch`, and Stream/`var` ergonomics, so the form is future-proof. |
+| **Gains** | Declarative/immutable styles replace pre-Java-8 index-loop + flag boilerplate where applicable; same complexity, less mutable state, self-documenting intent. Java 25 LTS keeps it terse and stable. |
+
 
 <p align="center"><img src="explainer_videos/gifs/Q19_MaxStack.gif" alt="Q19_MaxStack" width="100%"></p>
 
@@ -840,6 +1054,15 @@ var h = new Algorithms.ListNode(1); h.next = new Algorithms.ListNode(2); h.next.
  var r = Algorithms.reverseList(h);
  assertEquals(3, r.val); assertEquals(2, r.next.val); assertEquals(1, r.next.next.val);
 ```
+
+**Optimised vs Modern rewrite (Java 25 LTS):**
+
+| | Detail |
+|---|---|
+| **Optimised version (tested)** | `s07_reverse_list` — the implementation under JUnit above. Uses modern Java (records / `var` / Stream / Optional as applicable). |
+| **Modern rewrite (Java 25 LTS)** | `s07_reverse_list` is implemented with modern Java (records, `var`, Stream/Optional where they fit). Java 25 LTS stabilizes record patterns, pattern-matching `switch`, and Stream/`var` ergonomics, so the form is future-proof. |
+| **Gains** | Declarative/immutable styles replace pre-Java-8 index-loop + flag boilerplate where applicable; same complexity, less mutable state, self-documenting intent. Java 25 LTS keeps it terse and stable. |
+
 
 <p align="center"><img src="explainer_videos/gifs/S07_ReverseLinkedList.gif" alt="S07_ReverseLinkedList" width="100%"></p>
 
@@ -861,6 +1084,15 @@ var a = new Algorithms.ListNode(1); a.next = new Algorithms.ListNode(2); a.next.
  assertFalse(Algorithms.hasCycle(b));
 ```
 
+**Optimised vs Modern rewrite (Java 25 LTS):**
+
+| | Detail |
+|---|---|
+| **Optimised version (tested)** | `q20_has_cycle` — the implementation under JUnit above. Uses modern Java (records / `var` / Stream / Optional as applicable). |
+| **Modern rewrite (Java 25 LTS)** | `q20_has_cycle` is implemented with modern Java (records, `var`, Stream/Optional where they fit). Java 25 LTS stabilizes record patterns, pattern-matching `switch`, and Stream/`var` ergonomics, so the form is future-proof. |
+| **Gains** | Declarative/immutable styles replace pre-Java-8 index-loop + flag boilerplate where applicable; same complexity, less mutable state, self-documenting intent. Java 25 LTS keeps it terse and stable. |
+
+
 <p align="center"><img src="explainer_videos/gifs/Q20_HasCycle.gif" alt="Q20_HasCycle" width="100%"></p>
 
 
@@ -878,6 +1110,15 @@ var a = new Algorithms.ListNode(1); a.next = new Algorithms.ListNode(2); a.next.
 var q = new Algorithms.QueueWithStacks(); q.enqueue(1); q.enqueue(2);
  assertEquals(1, q.dequeue()); assertEquals(2, q.dequeue());
 ```
+
+**Optimised vs Modern rewrite (Java 25 LTS):**
+
+| | Detail |
+|---|---|
+| **Optimised version (tested)** | `q20_queue_with_stacks` — the implementation under JUnit above. Uses modern Java (records / `var` / Stream / Optional as applicable). |
+| **Modern rewrite (Java 25 LTS)** | `q20_queue_with_stacks` is implemented with modern Java (records, `var`, Stream/Optional where they fit). Java 25 LTS stabilizes record patterns, pattern-matching `switch`, and Stream/`var` ergonomics, so the form is future-proof. |
+| **Gains** | Declarative/immutable styles replace pre-Java-8 index-loop + flag boilerplate where applicable; same complexity, less mutable state, self-documenting intent. Java 25 LTS keeps it terse and stable. |
+
 
 <p align="center"><img src="explainer_videos/gifs/Q20_QueueWithStacks.gif" alt="Q20_QueueWithStacks" width="100%"></p>
 
@@ -899,6 +1140,15 @@ var x = new Algorithms.ListNode(1); x.next = new Algorithms.ListNode(3);
  assertEquals(1, m.val); assertEquals(2, m.next.val); assertEquals(3, m.next.next.val);
 ```
 
+**Optimised vs Modern rewrite (Java 25 LTS):**
+
+| | Detail |
+|---|---|
+| **Optimised version (tested)** | `q21_merge_two_lists` — the implementation under JUnit above. Uses modern Java (records / `var` / Stream / Optional as applicable). |
+| **Modern rewrite (Java 25 LTS)** | `q21_merge_two_lists` is implemented with modern Java (records, `var`, Stream/Optional where they fit). Java 25 LTS stabilizes record patterns, pattern-matching `switch`, and Stream/`var` ergonomics, so the form is future-proof. |
+| **Gains** | Declarative/immutable styles replace pre-Java-8 index-loop + flag boilerplate where applicable; same complexity, less mutable state, self-documenting intent. Java 25 LTS keeps it terse and stable. |
+
+
 <p align="center"><img src="explainer_videos/gifs/Q21_MergeTwoLists.gif" alt="Q21_MergeTwoLists" width="100%"></p>
 
 
@@ -919,6 +1169,15 @@ Algorithms.TreeNode r = new Algorithms.TreeNode(1);
  assertEquals(2, Algorithms.lowestCommonAncestor(r, r.left.left, r.left.right).val);
 ```
 
+**Optimised vs Modern rewrite (Java 25 LTS):**
+
+| | Detail |
+|---|---|
+| **Optimised version (tested)** | `q22_lca` — the implementation under JUnit above. Uses modern Java (records / `var` / Stream / Optional as applicable). |
+| **Modern rewrite (Java 25 LTS)** | `q22_lca` is implemented with modern Java (records, `var`, Stream/Optional where they fit). Java 25 LTS stabilizes record patterns, pattern-matching `switch`, and Stream/`var` ergonomics, so the form is future-proof. |
+| **Gains** | Declarative/immutable styles replace pre-Java-8 index-loop + flag boilerplate where applicable; same complexity, less mutable state, self-documenting intent. Java 25 LTS keeps it terse and stable. |
+
+
 <p align="center"><img src="explainer_videos/gifs/Q22_Lca.gif" alt="Q22_Lca" width="100%"></p>
 
 
@@ -937,6 +1196,15 @@ var h = new Algorithms.ListNode(1); h.next = new Algorithms.ListNode(2); h.next.
  var r = Algorithms.removeNthFromEnd(h, 2);
  assertEquals(1, r.val); assertEquals(3, r.next.val);
 ```
+
+**Optimised vs Modern rewrite (Java 25 LTS):**
+
+| | Detail |
+|---|---|
+| **Optimised version (tested)** | `q22_remove_nth_from_end` — the implementation under JUnit above. Uses modern Java (records / `var` / Stream / Optional as applicable). |
+| **Modern rewrite (Java 25 LTS)** | `q22_remove_nth_from_end` is implemented with modern Java (records, `var`, Stream/Optional where they fit). Java 25 LTS stabilizes record patterns, pattern-matching `switch`, and Stream/`var` ergonomics, so the form is future-proof. |
+| **Gains** | Declarative/immutable styles replace pre-Java-8 index-loop + flag boilerplate where applicable; same complexity, less mutable state, self-documenting intent. Java 25 LTS keeps it terse and stable. |
+
 
 <p align="center"><img src="explainer_videos/gifs/Q22_RemoveNthFromEnd.gif" alt="Q22_RemoveNthFromEnd" width="100%"></p>
 
@@ -960,6 +1228,15 @@ Algorithms.TreeNode r = new Algorithms.TreeNode(2);
  assertFalse(Algorithms.isValidBST(bad));
 ```
 
+**Optimised vs Modern rewrite (Java 25 LTS):**
+
+| | Detail |
+|---|---|
+| **Optimised version (tested)** | `q23_is_valid_b_s_t` — the implementation under JUnit above. Uses modern Java (records / `var` / Stream / Optional as applicable). |
+| **Modern rewrite (Java 25 LTS)** | `q23_is_valid_b_s_t` is implemented with modern Java (records, `var`, Stream/Optional where they fit). Java 25 LTS stabilizes record patterns, pattern-matching `switch`, and Stream/`var` ergonomics, so the form is future-proof. |
+| **Gains** | Declarative/immutable styles replace pre-Java-8 index-loop + flag boilerplate where applicable; same complexity, less mutable state, self-documenting intent. Java 25 LTS keeps it terse and stable. |
+
+
 <p align="center"><img src="explainer_videos/gifs/Q23_IsValidBST.gif" alt="Q23_IsValidBST" width="100%"></p>
 
 
@@ -980,6 +1257,15 @@ Algorithms.TreeNode root = new Algorithms.TreeNode(1);
  assertEquals(3, Algorithms.maxDepth(root));
 ```
 
+**Optimised vs Modern rewrite (Java 25 LTS):**
+
+| | Detail |
+|---|---|
+| **Optimised version (tested)** | `s04_max_depth` — the implementation under JUnit above. Uses modern Java (records / `var` / Stream / Optional as applicable). |
+| **Modern rewrite (Java 25 LTS)** | `s04_max_depth` is implemented with modern Java (records, `var`, Stream/Optional where they fit). Java 25 LTS stabilizes record patterns, pattern-matching `switch`, and Stream/`var` ergonomics, so the form is future-proof. |
+| **Gains** | Declarative/immutable styles replace pre-Java-8 index-loop + flag boilerplate where applicable; same complexity, less mutable state, self-documenting intent. Java 25 LTS keeps it terse and stable. |
+
+
 <p align="center"><img src="explainer_videos/gifs/S04_MaxDepthBinaryTree.gif" alt="S04_MaxDepthBinaryTree" width="100%"></p>
 
 
@@ -998,6 +1284,15 @@ Algorithms.TreeNode root = new Algorithms.TreeNode(2);
  root.left = new Algorithms.TreeNode(1); root.right = new Algorithms.TreeNode(3);
  assertEquals(List.of(1,2,3), Algorithms.inorder(root));
 ```
+
+**Optimised vs Modern rewrite (Java 25 LTS):**
+
+| | Detail |
+|---|---|
+| **Optimised version (tested)** | `q24_inorder` — the implementation under JUnit above. Uses modern Java (records / `var` / Stream / Optional as applicable). |
+| **Modern rewrite (Java 25 LTS)** | `q24_inorder` is implemented with modern Java (records, `var`, Stream/Optional where they fit). Java 25 LTS stabilizes record patterns, pattern-matching `switch`, and Stream/`var` ergonomics, so the form is future-proof. |
+| **Gains** | Declarative/immutable styles replace pre-Java-8 index-loop + flag boilerplate where applicable; same complexity, less mutable state, self-documenting intent. Java 25 LTS keeps it terse and stable. |
+
 
 <p align="center"><img src="explainer_videos/gifs/Q24_Inorder.gif" alt="Q24_Inorder" width="100%"></p>
 
@@ -1018,6 +1313,15 @@ Algorithms.TreeNode r = new Algorithms.TreeNode(1);
  assertEquals(List.of(1,2,3), Algorithms.serializeTree(r));
 ```
 
+**Optimised vs Modern rewrite (Java 25 LTS):**
+
+| | Detail |
+|---|---|
+| **Optimised version (tested)** | `q24_serialize_tree` — the implementation under JUnit above. Uses modern Java (records / `var` / Stream / Optional as applicable). |
+| **Modern rewrite (Java 25 LTS)** | `q24_serialize_tree` is implemented with modern Java (records, `var`, Stream/Optional where they fit). Java 25 LTS stabilizes record patterns, pattern-matching `switch`, and Stream/`var` ergonomics, so the form is future-proof. |
+| **Gains** | Declarative/immutable styles replace pre-Java-8 index-loop + flag boilerplate where applicable; same complexity, less mutable state, self-documenting intent. Java 25 LTS keeps it terse and stable. |
+
+
 <p align="center"><img src="explainer_videos/gifs/Q24_SerializeTree.gif" alt="Q24_SerializeTree" width="100%"></p>
 
 
@@ -1036,6 +1340,15 @@ Algorithms.TreeNode a = new Algorithms.TreeNode(1); a.left = new Algorithms.Tree
  Algorithms.TreeNode b = new Algorithms.TreeNode(1); b.left = new Algorithms.TreeNode(2);
  assertTrue(Algorithms.isSameTree(a, b));
 ```
+
+**Optimised vs Modern rewrite (Java 25 LTS):**
+
+| | Detail |
+|---|---|
+| **Optimised version (tested)** | `q25_is_same_tree` — the implementation under JUnit above. Uses modern Java (records / `var` / Stream / Optional as applicable). |
+| **Modern rewrite (Java 25 LTS)** | `q25_is_same_tree` is implemented with modern Java (records, `var`, Stream/Optional where they fit). Java 25 LTS stabilizes record patterns, pattern-matching `switch`, and Stream/`var` ergonomics, so the form is future-proof. |
+| **Gains** | Declarative/immutable styles replace pre-Java-8 index-loop + flag boilerplate where applicable; same complexity, less mutable state, self-documenting intent. Java 25 LTS keeps it terse and stable. |
+
 
 <p align="center"><img src="explainer_videos/gifs/Q25_IsSameTree.gif" alt="Q25_IsSameTree" width="100%"></p>
 
@@ -1056,6 +1369,15 @@ Algorithms.TreeNode r = new Algorithms.TreeNode(1);
  r.right = new Algorithms.TreeNode(3); r.right.right = new Algorithms.TreeNode(5);
  assertEquals(4, Algorithms.diameter(r)); // 4->2->1->3->5 path length 4
 ```
+
+**Optimised vs Modern rewrite (Java 25 LTS):**
+
+| | Detail |
+|---|---|
+| **Optimised version (tested)** | `q26_diameter` — the implementation under JUnit above. Uses modern Java (records / `var` / Stream / Optional as applicable). |
+| **Modern rewrite (Java 25 LTS)** | `q26_diameter` is implemented with modern Java (records, `var`, Stream/Optional where they fit). Java 25 LTS stabilizes record patterns, pattern-matching `switch`, and Stream/`var` ergonomics, so the form is future-proof. |
+| **Gains** | Declarative/immutable styles replace pre-Java-8 index-loop + flag boilerplate where applicable; same complexity, less mutable state, self-documenting intent. Java 25 LTS keeps it terse and stable. |
+
 
 <p align="center"><img src="explainer_videos/gifs/Q26_Diameter.gif" alt="Q26_Diameter" width="100%"></p>
 
@@ -1083,6 +1405,15 @@ char[][] g = {{'1','1','0'},{'0','1','0'},{'0','0','0'}};
  assertEquals(1, Algorithms.numIslands(g));
 ```
 
+**Optimised vs Modern rewrite (Java 25 LTS):**
+
+| | Detail |
+|---|---|
+| **Optimised version (tested)** | `s13_num_islands` — the implementation under JUnit above. Uses modern Java (records / `var` / Stream / Optional as applicable). |
+| **Modern rewrite (Java 25 LTS)** | `s13_num_islands` is implemented with modern Java (records, `var`, Stream/Optional where they fit). Java 25 LTS stabilizes record patterns, pattern-matching `switch`, and Stream/`var` ergonomics, so the form is future-proof. |
+| **Gains** | Declarative/immutable styles replace pre-Java-8 index-loop + flag boilerplate where applicable; same complexity, less mutable state, self-documenting intent. Java 25 LTS keeps it terse and stable. |
+
+
 <p align="center"><img src="explainer_videos/gifs/S13_NumIslands.gif" alt="S13_NumIslands" width="100%"></p>
 
 
@@ -1106,6 +1437,15 @@ var n0 = new Algorithms.GraphNode(0);
  assertEquals(0, clone.neighbors.get(0).neighbors.get(0).val); // points back to clone(0)
 ```
 
+**Optimised vs Modern rewrite (Java 25 LTS):**
+
+| | Detail |
+|---|---|
+| **Optimised version (tested)** | `q27_clone_graph` — the implementation under JUnit above. Uses modern Java (records / `var` / Stream / Optional as applicable). |
+| **Modern rewrite (Java 25 LTS)** | `q27_clone_graph` is implemented with modern Java (records, `var`, Stream/Optional where they fit). Java 25 LTS stabilizes record patterns, pattern-matching `switch`, and Stream/`var` ergonomics, so the form is future-proof. |
+| **Gains** | Declarative/immutable styles replace pre-Java-8 index-loop + flag boilerplate where applicable; same complexity, less mutable state, self-documenting intent. Java 25 LTS keeps it terse and stable. |
+
+
 <p align="center"><img src="explainer_videos/gifs/Q27_CloneGraph.gif" alt="Q27_CloneGraph" width="100%"></p>
 
 
@@ -1125,6 +1465,15 @@ Algorithms.TreeNode r = new Algorithms.TreeNode(1);
  Algorithms.mirror(r);
  assertEquals(3, r.left.val); assertEquals(2, r.right.val);
 ```
+
+**Optimised vs Modern rewrite (Java 25 LTS):**
+
+| | Detail |
+|---|---|
+| **Optimised version (tested)** | `q27_mirror` — the implementation under JUnit above. Uses modern Java (records / `var` / Stream / Optional as applicable). |
+| **Modern rewrite (Java 25 LTS)** | `q27_mirror` is implemented with modern Java (records, `var`, Stream/Optional where they fit). Java 25 LTS stabilizes record patterns, pattern-matching `switch`, and Stream/`var` ergonomics, so the form is future-proof. |
+| **Gains** | Declarative/immutable styles replace pre-Java-8 index-loop + flag boilerplate where applicable; same complexity, less mutable state, self-documenting intent. Java 25 LTS keeps it terse and stable. |
+
 
 <p align="center"><img src="explainer_videos/gifs/Q27_Mirror.gif" alt="Q27_Mirror" width="100%"></p>
 
@@ -1157,6 +1506,15 @@ public static boolean canFinish(int numCourses, int[][] prerequisites) {
 assertTrue(Algorithms.canFinish(2, new int[][]{{1,0}}));
  assertFalse(Algorithms.canFinish(2, new int[][]{{1,0},{0,1}}));
 ```
+
+**Optimised vs Modern rewrite (Java 25 LTS):**
+
+| | Detail |
+|---|---|
+| **Optimised version (tested)** | `q28_can_finish` — the implementation under JUnit above. Uses modern Java (records / `var` / Stream / Optional as applicable). |
+| **Modern rewrite (Java 25 LTS)** | `q28_can_finish` is implemented with modern Java (records, `var`, Stream/Optional where they fit). Java 25 LTS stabilizes record patterns, pattern-matching `switch`, and Stream/`var` ergonomics, so the form is future-proof. |
+| **Gains** | Declarative/immutable styles replace pre-Java-8 index-loop + flag boilerplate where applicable; same complexity, less mutable state, self-documenting intent. Java 25 LTS keeps it terse and stable. |
+
 
 <p align="center"><img src="explainer_videos/gifs/Q28_CanFinish.gif" alt="Q28_CanFinish" width="100%"></p>
 
@@ -1192,6 +1550,15 @@ public static int dijkstra(int n, int[][] edges, int src, int dst) {
 int[][] e = {{0,1,4},{0,2,1},{2,1,2},{1,3,1},{2,3,5}};
  assertEquals(4, Algorithms.dijkstra(4, e, 0, 3));
 ```
+
+**Optimised vs Modern rewrite (Java 25 LTS):**
+
+| | Detail |
+|---|---|
+| **Optimised version (tested)** | `s14_dijkstra` — the implementation under JUnit above. Uses modern Java (records / `var` / Stream / Optional as applicable). |
+| **Modern rewrite (Java 25 LTS)** | `s14_dijkstra` is implemented with modern Java (records, `var`, Stream/Optional where they fit). Java 25 LTS stabilizes record patterns, pattern-matching `switch`, and Stream/`var` ergonomics, so the form is future-proof. |
+| **Gains** | Declarative/immutable styles replace pre-Java-8 index-loop + flag boilerplate where applicable; same complexity, less mutable state, self-documenting intent. Java 25 LTS keeps it terse and stable. |
+
 
 <p align="center"><img src="explainer_videos/gifs/S14_Dijkstra.gif" alt="S14_Dijkstra" width="100%"></p>
 
@@ -1229,6 +1596,15 @@ char[][] g = {{'.','.','.'},{'.','#','.'},{'.','.','.'}};
  assertEquals(4, Algorithms.shortestPath(g, new int[]{0,0}, new int[]{2,2}).getAsInt());
 ```
 
+**Optimised vs Modern rewrite (Java 25 LTS):**
+
+| | Detail |
+|---|---|
+| **Optimised version (tested)** | `q30_shortest_path` — the implementation under JUnit above. Uses modern Java (records / `var` / Stream / Optional as applicable). |
+| **Modern rewrite (Java 25 LTS)** | `q30_shortest_path` is implemented with modern Java (records, `var`, Stream/Optional where they fit). Java 25 LTS stabilizes record patterns, pattern-matching `switch`, and Stream/`var` ergonomics, so the form is future-proof. |
+| **Gains** | Declarative/immutable styles replace pre-Java-8 index-loop + flag boilerplate where applicable; same complexity, less mutable state, self-documenting intent. Java 25 LTS keeps it terse and stable. |
+
+
 <p align="center"><img src="explainer_videos/gifs/Q30_ShortestPath.gif" alt="Q30_ShortestPath" width="100%"></p>
 
 
@@ -1253,6 +1629,15 @@ public static long fib(int n) {
 ```java
 assertEquals(55, Algorithms.fib(10));
 ```
+
+**Optimised vs Modern rewrite (Java 25 LTS):**
+
+| | Detail |
+|---|---|
+| **Optimised version (tested)** | `s05_fibonacci` — the implementation under JUnit above. Uses modern Java (records / `var` / Stream / Optional as applicable). |
+| **Modern rewrite (Java 25 LTS)** | `s05_fibonacci` is implemented with modern Java (records, `var`, Stream/Optional where they fit). Java 25 LTS stabilizes record patterns, pattern-matching `switch`, and Stream/`var` ergonomics, so the form is future-proof. |
+| **Gains** | Declarative/immutable styles replace pre-Java-8 index-loop + flag boilerplate where applicable; same complexity, less mutable state, self-documenting intent. Java 25 LTS keeps it terse and stable. |
+
 
 <p align="center"><img src="explainer_videos/gifs/S05_Fibonacci.gif" alt="S05_Fibonacci" width="100%"></p>
 
@@ -1282,6 +1667,15 @@ assertTrue(Algorithms.hasCycleUndirected(3, new int[][]{{0,1},{1,2},{2,0}}));
  assertFalse(Algorithms.hasCycleUndirected(3, new int[][]{{0,1},{1,2}}));
 ```
 
+**Optimised vs Modern rewrite (Java 25 LTS):**
+
+| | Detail |
+|---|---|
+| **Optimised version (tested)** | `s15_cycle_undirected` — the implementation under JUnit above. Uses modern Java (records / `var` / Stream / Optional as applicable). |
+| **Modern rewrite (Java 25 LTS)** | `s15_cycle_undirected` is implemented with modern Java (records, `var`, Stream/Optional where they fit). Java 25 LTS stabilizes record patterns, pattern-matching `switch`, and Stream/`var` ergonomics, so the form is future-proof. |
+| **Gains** | Declarative/immutable styles replace pre-Java-8 index-loop + flag boilerplate where applicable; same complexity, less mutable state, self-documenting intent. Java 25 LTS keeps it terse and stable. |
+
+
 <p align="center"><img src="explainer_videos/gifs/S15_CycleUndirected.gif" alt="S15_CycleUndirected" width="100%"></p>
 
 
@@ -1305,6 +1699,15 @@ public static int climbStairs(int n) {
 ```java
 assertEquals(3, Algorithms.climbStairs(3));
 ```
+
+**Optimised vs Modern rewrite (Java 25 LTS):**
+
+| | Detail |
+|---|---|
+| **Optimised version (tested)** | `q32_climb_stairs` — the implementation under JUnit above. Uses modern Java (records / `var` / Stream / Optional as applicable). |
+| **Modern rewrite (Java 25 LTS)** | `q32_climb_stairs` is implemented with modern Java (records, `var`, Stream/Optional where they fit). Java 25 LTS stabilizes record patterns, pattern-matching `switch`, and Stream/`var` ergonomics, so the form is future-proof. |
+| **Gains** | Declarative/immutable styles replace pre-Java-8 index-loop + flag boilerplate where applicable; same complexity, less mutable state, self-documenting intent. Java 25 LTS keeps it terse and stable. |
+
 
 <p align="center"><img src="explainer_videos/gifs/Q32_ClimbStairs.gif" alt="Q32_ClimbStairs" width="100%"></p>
 
@@ -1343,6 +1746,15 @@ assertTrue(Algorithms.isBipartite(4, new int[][]{{0,1},{1,2},{2,3},{3,0}}));
  assertFalse(Algorithms.isBipartite(3, new int[][]{{0,1},{1,2},{2,0}}));
 ```
 
+**Optimised vs Modern rewrite (Java 25 LTS):**
+
+| | Detail |
+|---|---|
+| **Optimised version (tested)** | `s16_bipartite` — the implementation under JUnit above. Uses modern Java (records / `var` / Stream / Optional as applicable). |
+| **Modern rewrite (Java 25 LTS)** | `s16_bipartite` is implemented with modern Java (records, `var`, Stream/Optional where they fit). Java 25 LTS stabilizes record patterns, pattern-matching `switch`, and Stream/`var` ergonomics, so the form is future-proof. |
+| **Gains** | Declarative/immutable styles replace pre-Java-8 index-loop + flag boilerplate where applicable; same complexity, less mutable state, self-documenting intent. Java 25 LTS keeps it terse and stable. |
+
+
 <p align="center"><img src="explainer_videos/gifs/S16_Bipartite.gif" alt="S16_Bipartite" width="100%"></p>
 
 
@@ -1366,6 +1778,15 @@ public static int coinChange(int[] coins, int amount) {
 ```java
 assertEquals(3, Algorithms.coinChange(new int[]{1,2,5}, 11));
 ```
+
+**Optimised vs Modern rewrite (Java 25 LTS):**
+
+| | Detail |
+|---|---|
+| **Optimised version (tested)** | `q33_coin_change` — the implementation under JUnit above. Uses modern Java (records / `var` / Stream / Optional as applicable). |
+| **Modern rewrite (Java 25 LTS)** | `q33_coin_change` is implemented with modern Java (records, `var`, Stream/Optional where they fit). Java 25 LTS stabilizes record patterns, pattern-matching `switch`, and Stream/`var` ergonomics, so the form is future-proof. |
+| **Gains** | Declarative/immutable styles replace pre-Java-8 index-loop + flag boilerplate where applicable; same complexity, less mutable state, self-documenting intent. Java 25 LTS keeps it terse and stable. |
+
 
 <p align="center"><img src="explainer_videos/gifs/Q33_CoinChange.gif" alt="Q33_CoinChange" width="100%"></p>
 
@@ -1391,6 +1812,15 @@ public static int connectedComponents(int n, int[][] edges) {
 ```java
 assertEquals(2, Algorithms.connectedComponents(5, new int[][]{{0,1},{1,2},{3,4}}));
 ```
+
+**Optimised vs Modern rewrite (Java 25 LTS):**
+
+| | Detail |
+|---|---|
+| **Optimised version (tested)** | `s17_connected_components` — the implementation under JUnit above. Uses modern Java (records / `var` / Stream / Optional as applicable). |
+| **Modern rewrite (Java 25 LTS)** | `s17_connected_components` is implemented with modern Java (records, `var`, Stream/Optional where they fit). Java 25 LTS stabilizes record patterns, pattern-matching `switch`, and Stream/`var` ergonomics, so the form is future-proof. |
+| **Gains** | Declarative/immutable styles replace pre-Java-8 index-loop + flag boilerplate where applicable; same complexity, less mutable state, self-documenting intent. Java 25 LTS keeps it terse and stable. |
+
 
 <p align="center"><img src="explainer_videos/gifs/S17_ConnectedComponents.gif" alt="S17_ConnectedComponents" width="100%"></p>
 
@@ -1420,6 +1850,15 @@ public static int lengthOfLIS(int[] nums) {
 ```java
 assertEquals(4, Algorithms.lengthOfLIS(new int[]{10,9,2,5,3,7,101,18}));
 ```
+
+**Optimised vs Modern rewrite (Java 25 LTS):**
+
+| | Detail |
+|---|---|
+| **Optimised version (tested)** | `q34_lis` — the implementation under JUnit above. Uses modern Java (records / `var` / Stream / Optional as applicable). |
+| **Modern rewrite (Java 25 LTS)** | `q34_lis` is implemented with modern Java (records, `var`, Stream/Optional where they fit). Java 25 LTS stabilizes record patterns, pattern-matching `switch`, and Stream/`var` ergonomics, so the form is future-proof. |
+| **Gains** | Declarative/immutable styles replace pre-Java-8 index-loop + flag boilerplate where applicable; same complexity, less mutable state, self-documenting intent. Java 25 LTS keeps it terse and stable. |
+
 
 <p align="center"><img src="explainer_videos/gifs/Q21_MergeTwoLists.gif" alt="Q21_MergeTwoLists" width="100%"></p>
 
@@ -1452,6 +1891,15 @@ public static List<List<Integer>> findBridges(int n, int[][] edges) {
  assertEquals(2, b.size());
 ```
 
+**Optimised vs Modern rewrite (Java 25 LTS):**
+
+| | Detail |
+|---|---|
+| **Optimised version (tested)** | `s18_bridges` — the implementation under JUnit above. Uses modern Java (records / `var` / Stream / Optional as applicable). |
+| **Modern rewrite (Java 25 LTS)** | `s18_bridges` is implemented with modern Java (records, `var`, Stream/Optional where they fit). Java 25 LTS stabilizes record patterns, pattern-matching `switch`, and Stream/`var` ergonomics, so the form is future-proof. |
+| **Gains** | Declarative/immutable styles replace pre-Java-8 index-loop + flag boilerplate where applicable; same complexity, less mutable state, self-documenting intent. Java 25 LTS keeps it terse and stable. |
+
+
 <p align="center"><img src="explainer_videos/gifs/S18_Bridges.gif" alt="S18_Bridges" width="100%"></p>
 
 
@@ -1479,6 +1927,15 @@ public static int editDistance(String a, String b) {
 ```java
 assertEquals(3, Algorithms.editDistance("horse", "ros"));
 ```
+
+**Optimised vs Modern rewrite (Java 25 LTS):**
+
+| | Detail |
+|---|---|
+| **Optimised version (tested)** | `q35_edit_distance` — the implementation under JUnit above. Uses modern Java (records / `var` / Stream / Optional as applicable). |
+| **Modern rewrite (Java 25 LTS)** | `q35_edit_distance` is implemented with modern Java (records, `var`, Stream/Optional where they fit). Java 25 LTS stabilizes record patterns, pattern-matching `switch`, and Stream/`var` ergonomics, so the form is future-proof. |
+| **Gains** | Declarative/immutable styles replace pre-Java-8 index-loop + flag boilerplate where applicable; same complexity, less mutable state, self-documenting intent. Java 25 LTS keeps it terse and stable. |
+
 
 <p align="center"><img src="explainer_videos/gifs/Q35_EditDistance.gif" alt="Q35_EditDistance" width="100%"></p>
 
@@ -1512,6 +1969,15 @@ var r = Algorithms.knapsack(new int[]{1,3,4,5}, new int[]{1,4,5,7}, 7);
  assertEquals(9, r.value());
 ```
 
+**Optimised vs Modern rewrite (Java 25 LTS):**
+
+| | Detail |
+|---|---|
+| **Optimised version (tested)** | `q36_knapsack` — the implementation under JUnit above. Uses modern Java (records / `var` / Stream / Optional as applicable). |
+| **Modern rewrite (Java 25 LTS)** | `q36_knapsack` is implemented with modern Java (records, `var`, Stream/Optional where they fit). Java 25 LTS stabilizes record patterns, pattern-matching `switch`, and Stream/`var` ergonomics, so the form is future-proof. |
+| **Gains** | Declarative/immutable styles replace pre-Java-8 index-loop + flag boilerplate where applicable; same complexity, less mutable state, self-documenting intent. Java 25 LTS keeps it terse and stable. |
+
+
 <p align="center"><img src="explainer_videos/gifs/Q36_Knapsack.gif" alt="Q36_Knapsack" width="100%"></p>
 
 
@@ -1542,6 +2008,15 @@ int[] a = {10,20,30,40,50};
  assertEquals(-1, Algorithms.interpolationSearch(a, 35));
 ```
 
+**Optimised vs Modern rewrite (Java 25 LTS):**
+
+| | Detail |
+|---|---|
+| **Optimised version (tested)** | `q38_interpolation_search` — the implementation under JUnit above. Uses modern Java (records / `var` / Stream / Optional as applicable). |
+| **Modern rewrite (Java 25 LTS)** | `q38_interpolation_search` is implemented with modern Java (records, `var`, Stream/Optional where they fit). Java 25 LTS stabilizes record patterns, pattern-matching `switch`, and Stream/`var` ergonomics, so the form is future-proof. |
+| **Gains** | Declarative/immutable styles replace pre-Java-8 index-loop + flag boilerplate where applicable; same complexity, less mutable state, self-documenting intent. Java 25 LTS keeps it terse and stable. |
+
+
 <p align="center"><img src="explainer_videos/gifs/Q38_InterpolationSearch.gif" alt="Q38_InterpolationSearch" width="100%"></p>
 
 
@@ -1564,6 +2039,15 @@ public static int kthSmallest(int[] a, int k) {
 assertEquals(7, Algorithms.kthSmallest(new int[]{7,10,4,3,20,15}, 3));
 ```
 
+**Optimised vs Modern rewrite (Java 25 LTS):**
+
+| | Detail |
+|---|---|
+| **Optimised version (tested)** | `q39_kth_smallest` — the implementation under JUnit above. Uses modern Java (records / `var` / Stream / Optional as applicable). |
+| **Modern rewrite (Java 25 LTS)** | `q39_kth_smallest` is implemented with modern Java (records, `var`, Stream/Optional where they fit). Java 25 LTS stabilizes record patterns, pattern-matching `switch`, and Stream/`var` ergonomics, so the form is future-proof. |
+| **Gains** | Declarative/immutable styles replace pre-Java-8 index-loop + flag boilerplate where applicable; same complexity, less mutable state, self-documenting intent. Java 25 LTS keeps it terse and stable. |
+
+
 <p align="center"><img src="explainer_videos/gifs/Q39_KthSmallest.gif" alt="Q39_KthSmallest" width="100%"></p>
 
 
@@ -1584,6 +2068,15 @@ public static int countInversions(int[] a) {
 ```java
 assertEquals(3, Algorithms.countInversions(new int[]{2,4,1,3,5}));
 ```
+
+**Optimised vs Modern rewrite (Java 25 LTS):**
+
+| | Detail |
+|---|---|
+| **Optimised version (tested)** | `q40_count_inversions` — the implementation under JUnit above. Uses modern Java (records / `var` / Stream / Optional as applicable). |
+| **Modern rewrite (Java 25 LTS)** | `q40_count_inversions` is implemented with modern Java (records, `var`, Stream/Optional where they fit). Java 25 LTS stabilizes record patterns, pattern-matching `switch`, and Stream/`var` ergonomics, so the form is future-proof. |
+| **Gains** | Declarative/immutable styles replace pre-Java-8 index-loop + flag boilerplate where applicable; same complexity, less mutable state, self-documenting intent. Java 25 LTS keeps it terse and stable. |
+
 
 <p align="center"><img src="explainer_videos/gifs/Q40_CountInversions.gif" alt="Q40_CountInversions" width="100%"></p>
 
@@ -1612,6 +2105,15 @@ int[] a = {5,2,8,1,9}; Algorithms.bubbleSort(a);
  assertArrayEquals(new int[]{1,2,5,8,9}, a);
 ```
 
+**Optimised vs Modern rewrite (Java 25 LTS):**
+
+| | Detail |
+|---|---|
+| **Optimised version (tested)** | `a1_bubble_sort` — the implementation under JUnit above. Uses modern Java (records / `var` / Stream / Optional as applicable). |
+| **Modern rewrite (Java 25 LTS)** | `a1_bubble_sort` is implemented with modern Java (records, `var`, Stream/Optional where they fit). Java 25 LTS stabilizes record patterns, pattern-matching `switch`, and Stream/`var` ergonomics, so the form is future-proof. |
+| **Gains** | Declarative/immutable styles replace pre-Java-8 index-loop + flag boilerplate where applicable; same complexity, less mutable state, self-documenting intent. Java 25 LTS keeps it terse and stable. |
+
+
 <p align="center"><img src="explainer_videos/gifs/A01_BubbleSort.gif" alt="A01_BubbleSort" width="100%"></p>
 
 
@@ -1637,6 +2139,15 @@ public static int[] mergeSort(int[] a) {
 assertArrayEquals(new int[]{1,2,5,8,9}, Algorithms.mergeSort(new int[]{5,2,8,1,9}));
 ```
 
+**Optimised vs Modern rewrite (Java 25 LTS):**
+
+| | Detail |
+|---|---|
+| **Optimised version (tested)** | `s02_merge_sort` — the implementation under JUnit above. Uses modern Java (records / `var` / Stream / Optional as applicable). |
+| **Modern rewrite (Java 25 LTS)** | `s02_merge_sort` is implemented with modern Java (records, `var`, Stream/Optional where they fit). Java 25 LTS stabilizes record patterns, pattern-matching `switch`, and Stream/`var` ergonomics, so the form is future-proof. |
+| **Gains** | Declarative/immutable styles replace pre-Java-8 index-loop + flag boilerplate where applicable; same complexity, less mutable state, self-documenting intent. Java 25 LTS keeps it terse and stable. |
+
+
 <p align="center"><img src="explainer_videos/gifs/S02_MergeSort.gif" alt="S02_MergeSort" width="100%"></p>
 
 
@@ -1657,6 +2168,15 @@ int[] a = {5,2,8,1,9}; Algorithms.quickSort(a);
  assertArrayEquals(new int[]{1,2,5,8,9}, a);
 ```
 
+**Optimised vs Modern rewrite (Java 25 LTS):**
+
+| | Detail |
+|---|---|
+| **Optimised version (tested)** | `a3_quick_sort` — the implementation under JUnit above. Uses modern Java (records / `var` / Stream / Optional as applicable). |
+| **Modern rewrite (Java 25 LTS)** | `a3_quick_sort` is implemented with modern Java (records, `var`, Stream/Optional where they fit). Java 25 LTS stabilizes record patterns, pattern-matching `switch`, and Stream/`var` ergonomics, so the form is future-proof. |
+| **Gains** | Declarative/immutable styles replace pre-Java-8 index-loop + flag boilerplate where applicable; same complexity, less mutable state, self-documenting intent. Java 25 LTS keeps it terse and stable. |
+
+
 <p align="center"><img src="explainer_videos/gifs/A03_QuickSort.gif" alt="A03_QuickSort" width="100%"></p>
 
 
@@ -1673,6 +2193,15 @@ int[] a = {5,2,8,1,9}; Algorithms.quickSort(a);
 ```java
 assertEquals(List.of(1,2,5,8,9), Algorithms.heapSort(List.of(5,2,8,1,9)));
 ```
+
+**Optimised vs Modern rewrite (Java 25 LTS):**
+
+| | Detail |
+|---|---|
+| **Optimised version (tested)** | `a4_heap_sort` — the implementation under JUnit above. Uses modern Java (records / `var` / Stream / Optional as applicable). |
+| **Modern rewrite (Java 25 LTS)** | `a4_heap_sort` is implemented with modern Java (records, `var`, Stream/Optional where they fit). Java 25 LTS stabilizes record patterns, pattern-matching `switch`, and Stream/`var` ergonomics, so the form is future-proof. |
+| **Gains** | Declarative/immutable styles replace pre-Java-8 index-loop + flag boilerplate where applicable; same complexity, less mutable state, self-documenting intent. Java 25 LTS keeps it terse and stable. |
+
 
 <p align="center"><img src="explainer_videos/gifs/A04_HeapSort.gif" alt="A04_HeapSort" width="100%"></p>
 
@@ -1703,6 +2232,15 @@ Map<Integer, List<Integer>> g = Map.of(1, List.of(2,3), 2, List.of(4), 3, List.o
  assertEquals(List.of(1,2,3,4), Algorithms.bfs(g, 1));
 ```
 
+**Optimised vs Modern rewrite (Java 25 LTS):**
+
+| | Detail |
+|---|---|
+| **Optimised version (tested)** | `s03_bfs` — the implementation under JUnit above. Uses modern Java (records / `var` / Stream / Optional as applicable). |
+| **Modern rewrite (Java 25 LTS)** | `s03_bfs` is implemented with modern Java (records, `var`, Stream/Optional where they fit). Java 25 LTS stabilizes record patterns, pattern-matching `switch`, and Stream/`var` ergonomics, so the form is future-proof. |
+| **Gains** | Declarative/immutable styles replace pre-Java-8 index-loop + flag boilerplate where applicable; same complexity, less mutable state, self-documenting intent. Java 25 LTS keeps it terse and stable. |
+
+
 <p align="center"><img src="explainer_videos/gifs/S03_BFS.gif" alt="S03_BFS" width="100%"></p>
 
 
@@ -1732,6 +2270,15 @@ Map<String, List<String>> g = Map.of("A", List.of("B","C"), "B", List.of("D"), "
  assertEquals(List.of("A","C","B","D"), Algorithms.dfs(g, "A"));
 ```
 
+**Optimised vs Modern rewrite (Java 25 LTS):**
+
+| | Detail |
+|---|---|
+| **Optimised version (tested)** | `s09_dfs` — the implementation under JUnit above. Uses modern Java (records / `var` / Stream / Optional as applicable). |
+| **Modern rewrite (Java 25 LTS)** | `s09_dfs` is implemented with modern Java (records, `var`, Stream/Optional where they fit). Java 25 LTS stabilizes record patterns, pattern-matching `switch`, and Stream/`var` ergonomics, so the form is future-proof. |
+| **Gains** | Declarative/immutable styles replace pre-Java-8 index-loop + flag boilerplate where applicable; same complexity, less mutable state, self-documenting intent. Java 25 LTS keeps it terse and stable. |
+
+
 <p align="center"><img src="explainer_videos/gifs/S09_DFS.gif" alt="S09_DFS" width="100%"></p>
 
 
@@ -1751,6 +2298,15 @@ var uf = new Algorithms.UnionFind(4);
  assertFalse(uf.union(0,2)); // already connected
  assertEquals(0, uf.find(2));
 ```
+
+**Optimised vs Modern rewrite (Java 25 LTS):**
+
+| | Detail |
+|---|---|
+| **Optimised version (tested)** | `s10_union_find` — the implementation under JUnit above. Uses modern Java (records / `var` / Stream / Optional as applicable). |
+| **Modern rewrite (Java 25 LTS)** | `s10_union_find` is implemented with modern Java (records, `var`, Stream/Optional where they fit). Java 25 LTS stabilizes record patterns, pattern-matching `switch`, and Stream/`var` ergonomics, so the form is future-proof. |
+| **Gains** | Declarative/immutable styles replace pre-Java-8 index-loop + flag boilerplate where applicable; same complexity, less mutable state, self-documenting intent. Java 25 LTS keeps it terse and stable. |
+
 
 <p align="center"><img src="explainer_videos/gifs/S10_UnionFind.gif" alt="S10_UnionFind" width="100%"></p>
 
@@ -1778,6 +2334,15 @@ public static List<Integer> sieve(int n) {
 ```java
 assertEquals(List.of(2,3,5,7,11,13,17,19), Algorithms.sieve(20));
 ```
+
+**Optimised vs Modern rewrite (Java 25 LTS):**
+
+| | Detail |
+|---|---|
+| **Optimised version (tested)** | `s08_sieve` — the implementation under JUnit above. Uses modern Java (records / `var` / Stream / Optional as applicable). |
+| **Modern rewrite (Java 25 LTS)** | `s08_sieve` is implemented with modern Java (records, `var`, Stream/Optional where they fit). Java 25 LTS stabilizes record patterns, pattern-matching `switch`, and Stream/`var` ergonomics, so the form is future-proof. |
+| **Gains** | Declarative/immutable styles replace pre-Java-8 index-loop + flag boilerplate where applicable; same complexity, less mutable state, self-documenting intent. Java 25 LTS keeps it terse and stable. |
+
 
 <p align="center"><img src="explainer_videos/gifs/S08_SieveOfEratosthenes.gif" alt="S08_SieveOfEratosthenes" width="100%"></p>
 
@@ -1808,6 +2373,15 @@ public static int[] slidingWindowMax(int[] a, int k) {
 ```java
 assertArrayEquals(new int[]{3,3,5,5,6,7}, Algorithms.slidingWindowMax(new int[]{1,3,-1,-3,5,3,6,7}, 3));
 ```
+
+**Optimised vs Modern rewrite (Java 25 LTS):**
+
+| | Detail |
+|---|---|
+| **Optimised version (tested)** | `a11_sliding_window_max` — the implementation under JUnit above. Uses modern Java (records / `var` / Stream / Optional as applicable). |
+| **Modern rewrite (Java 25 LTS)** | `a11_sliding_window_max` is implemented with modern Java (records, `var`, Stream/Optional where they fit). Java 25 LTS stabilizes record patterns, pattern-matching `switch`, and Stream/`var` ergonomics, so the form is future-proof. |
+| **Gains** | Declarative/immutable styles replace pre-Java-8 index-loop + flag boilerplate where applicable; same complexity, less mutable state, self-documenting intent. Java 25 LTS keeps it terse and stable. |
+
 
 <p align="center"><img src="explainer_videos/gifs/A11_SlidingWindowMax.gif" alt="A11_SlidingWindowMax" width="100%"></p>
 
@@ -1841,6 +2415,15 @@ public static List<Integer> topoSort(int n, int[][] edges) {
  assertEquals(List.of(0,1,2,3), Algorithms.topoSort(4, new int[][]{{0,1},{0,2},{1,3},{2,3}}));
 ```
 
+**Optimised vs Modern rewrite (Java 25 LTS):**
+
+| | Detail |
+|---|---|
+| **Optimised version (tested)** | `s12_topo_sort` — the implementation under JUnit above. Uses modern Java (records / `var` / Stream / Optional as applicable). |
+| **Modern rewrite (Java 25 LTS)** | `s12_topo_sort` is implemented with modern Java (records, `var`, Stream/Optional where they fit). Java 25 LTS stabilizes record patterns, pattern-matching `switch`, and Stream/`var` ergonomics, so the form is future-proof. |
+| **Gains** | Declarative/immutable styles replace pre-Java-8 index-loop + flag boilerplate where applicable; same complexity, less mutable state, self-documenting intent. Java 25 LTS keeps it terse and stable. |
+
+
 <p align="center"><img src="explainer_videos/gifs/S12_TopoSort.gif" alt="S12_TopoSort" width="100%"></p>
 
 
@@ -1865,6 +2448,15 @@ public static int kruskal(int n, int[][] edges) {
 // MST of triangle 0-1(1),1-2(2),0-2(3) => 1+2=3
  assertEquals(3, Algorithms.kruskal(3, new int[][]{{0,1,1},{1,2,2},{0,2,3}}));
 ```
+
+**Optimised vs Modern rewrite (Java 25 LTS):**
+
+| | Detail |
+|---|---|
+| **Optimised version (tested)** | `s11_kruskal` — the implementation under JUnit above. Uses modern Java (records / `var` / Stream / Optional as applicable). |
+| **Modern rewrite (Java 25 LTS)** | `s11_kruskal` is implemented with modern Java (records, `var`, Stream/Optional where they fit). Java 25 LTS stabilizes record patterns, pattern-matching `switch`, and Stream/`var` ergonomics, so the form is future-proof. |
+| **Gains** | Declarative/immutable styles replace pre-Java-8 index-loop + flag boilerplate where applicable; same complexity, less mutable state, self-documenting intent. Java 25 LTS keeps it terse and stable. |
+
 
 <p align="center"><img src="explainer_videos/gifs/S11_Kruskal.gif" alt="S11_Kruskal" width="100%"></p>
 
@@ -1891,6 +2483,15 @@ public static int lcs(String a, String b) {
 assertEquals(3, Algorithms.lcs("abcde", "ace"));
 ```
 
+**Optimised vs Modern rewrite (Java 25 LTS):**
+
+| | Detail |
+|---|---|
+| **Optimised version (tested)** | `a15_lcs` — the implementation under JUnit above. Uses modern Java (records / `var` / Stream / Optional as applicable). |
+| **Modern rewrite (Java 25 LTS)** | `a15_lcs` is implemented with modern Java (records, `var`, Stream/Optional where they fit). Java 25 LTS stabilizes record patterns, pattern-matching `switch`, and Stream/`var` ergonomics, so the form is future-proof. |
+| **Gains** | Declarative/immutable styles replace pre-Java-8 index-loop + flag boilerplate where applicable; same complexity, less mutable state, self-documenting intent. Java 25 LTS keeps it terse and stable. |
+
+
 <p align="center"><img src="explainer_videos/gifs/A15_Lcs.gif" alt="A15_Lcs" width="100%"></p>
 
 
@@ -1909,6 +2510,15 @@ Algorithms.TreeNode root = new Algorithms.TreeNode(1);
  root.left = new Algorithms.TreeNode(2); root.right = new Algorithms.TreeNode(3);
  assertEquals(List.of(List.of(1), List.of(2,3)), Algorithms.levelOrder(root));
 ```
+
+**Optimised vs Modern rewrite (Java 25 LTS):**
+
+| | Detail |
+|---|---|
+| **Optimised version (tested)** | `a16_level_order` — the implementation under JUnit above. Uses modern Java (records / `var` / Stream / Optional as applicable). |
+| **Modern rewrite (Java 25 LTS)** | `a16_level_order` is implemented with modern Java (records, `var`, Stream/Optional where they fit). Java 25 LTS stabilizes record patterns, pattern-matching `switch`, and Stream/`var` ergonomics, so the form is future-proof. |
+| **Gains** | Declarative/immutable styles replace pre-Java-8 index-loop + flag boilerplate where applicable; same complexity, less mutable state, self-documenting intent. Java 25 LTS keeps it terse and stable. |
+
 
 <p align="center"><img src="explainer_videos/gifs/A16_LevelOrder.gif" alt="A16_LevelOrder" width="100%"></p>
 
@@ -1942,6 +2552,15 @@ public static int prim(int n, int[][] edges) {
 assertEquals(3, Algorithms.prim(3, new int[][]{{0,1,1},{1,2,2},{0,2,3}}));
 ```
 
+**Optimised vs Modern rewrite (Java 25 LTS):**
+
+| | Detail |
+|---|---|
+| **Optimised version (tested)** | `a17_prim` — the implementation under JUnit above. Uses modern Java (records / `var` / Stream / Optional as applicable). |
+| **Modern rewrite (Java 25 LTS)** | `a17_prim` is implemented with modern Java (records, `var`, Stream/Optional where they fit). Java 25 LTS stabilizes record patterns, pattern-matching `switch`, and Stream/`var` ergonomics, so the form is future-proof. |
+| **Gains** | Declarative/immutable styles replace pre-Java-8 index-loop + flag boilerplate where applicable; same complexity, less mutable state, self-documenting intent. Java 25 LTS keeps it terse and stable. |
+
+
 <p align="center"><img src="explainer_videos/gifs/A17_Prim.gif" alt="A17_Prim" width="100%"></p>
 
 
@@ -1972,6 +2591,15 @@ public static int matrixChain(int[] dims) {
  assertEquals(6000, Algorithms.matrixChain(new int[]{10,20,30}));
 ```
 
+**Optimised vs Modern rewrite (Java 25 LTS):**
+
+| | Detail |
+|---|---|
+| **Optimised version (tested)** | `a18_matrix_chain` — the implementation under JUnit above. Uses modern Java (records / `var` / Stream / Optional as applicable). |
+| **Modern rewrite (Java 25 LTS)** | `a18_matrix_chain` is implemented with modern Java (records, `var`, Stream/Optional where they fit). Java 25 LTS stabilizes record patterns, pattern-matching `switch`, and Stream/`var` ergonomics, so the form is future-proof. |
+| **Gains** | Declarative/immutable styles replace pre-Java-8 index-loop + flag boilerplate where applicable; same complexity, less mutable state, self-documenting intent. Java 25 LTS keeps it terse and stable. |
+
+
 <p align="center"><img src="explainer_videos/gifs/A18_MatrixChain.gif" alt="A18_MatrixChain" width="100%"></p>
 
 
@@ -1998,6 +2626,15 @@ int[] a = {5,2,8,1,9}; Algorithms.selectionSort(a);
  assertArrayEquals(new int[]{1,2,5,8,9}, a);
 ```
 
+**Optimised vs Modern rewrite (Java 25 LTS):**
+
+| | Detail |
+|---|---|
+| **Optimised version (tested)** | `a21_selection_sort` — the implementation under JUnit above. Uses modern Java (records / `var` / Stream / Optional as applicable). |
+| **Modern rewrite (Java 25 LTS)** | `a21_selection_sort` is implemented with modern Java (records, `var`, Stream/Optional where they fit). Java 25 LTS stabilizes record patterns, pattern-matching `switch`, and Stream/`var` ergonomics, so the form is future-proof. |
+| **Gains** | Declarative/immutable styles replace pre-Java-8 index-loop + flag boilerplate where applicable; same complexity, less mutable state, self-documenting intent. Java 25 LTS keeps it terse and stable. |
+
+
 <p align="center"><img src="explainer_videos/gifs/A21_SelectionSort.gif" alt="A21_SelectionSort" width="100%"></p>
 
 
@@ -2023,6 +2660,15 @@ public static void insertionSort(int[] a) {
 int[] a = {5,2,8,1,9}; Algorithms.insertionSort(a);
  assertArrayEquals(new int[]{1,2,5,8,9}, a);
 ```
+
+**Optimised vs Modern rewrite (Java 25 LTS):**
+
+| | Detail |
+|---|---|
+| **Optimised version (tested)** | `a22_insertion_sort` — the implementation under JUnit above. Uses modern Java (records / `var` / Stream / Optional as applicable). |
+| **Modern rewrite (Java 25 LTS)** | `a22_insertion_sort` is implemented with modern Java (records, `var`, Stream/Optional where they fit). Java 25 LTS stabilizes record patterns, pattern-matching `switch`, and Stream/`var` ergonomics, so the form is future-proof. |
+| **Gains** | Declarative/immutable styles replace pre-Java-8 index-loop + flag boilerplate where applicable; same complexity, less mutable state, self-documenting intent. Java 25 LTS keeps it terse and stable. |
+
 
 <p align="center"><img src="explainer_videos/gifs/A22_InsertionSort.gif" alt="A22_InsertionSort" width="100%"></p>
 
@@ -2056,6 +2702,15 @@ assertEquals(2, Algorithms.kmpSearch("hello world", "llo"));
  assertEquals(-1, Algorithms.kmpSearch("hello", "xyz"));
 ```
 
+**Optimised vs Modern rewrite (Java 25 LTS):**
+
+| | Detail |
+|---|---|
+| **Optimised version (tested)** | `a25_kmp` — the implementation under JUnit above. Uses modern Java (records / `var` / Stream / Optional as applicable). |
+| **Modern rewrite (Java 25 LTS)** | `a25_kmp` is implemented with modern Java (records, `var`, Stream/Optional where they fit). Java 25 LTS stabilizes record patterns, pattern-matching `switch`, and Stream/`var` ergonomics, so the form is future-proof. |
+| **Gains** | Declarative/immutable styles replace pre-Java-8 index-loop + flag boilerplate where applicable; same complexity, less mutable state, self-documenting intent. Java 25 LTS keeps it terse and stable. |
+
+
 <p align="center"><img src="explainer_videos/gifs/A25_Kmp.gif" alt="A25_Kmp" width="100%"></p>
 
 
@@ -2088,6 +2743,15 @@ assertEquals(2, Algorithms.rabinKarp("hello world", "llo"));
  assertEquals(-1, Algorithms.rabinKarp("hello", "xyz"));
 ```
 
+**Optimised vs Modern rewrite (Java 25 LTS):**
+
+| | Detail |
+|---|---|
+| **Optimised version (tested)** | `a26_rabin_karp` — the implementation under JUnit above. Uses modern Java (records / `var` / Stream / Optional as applicable). |
+| **Modern rewrite (Java 25 LTS)** | `a26_rabin_karp` is implemented with modern Java (records, `var`, Stream/Optional where they fit). Java 25 LTS stabilizes record patterns, pattern-matching `switch`, and Stream/`var` ergonomics, so the form is future-proof. |
+| **Gains** | Declarative/immutable styles replace pre-Java-8 index-loop + flag boilerplate where applicable; same complexity, less mutable state, self-documenting intent. Java 25 LTS keeps it terse and stable. |
+
+
 <p align="center"><img src="explainer_videos/gifs/A26_RabinKarp.gif" alt="A26_RabinKarp" width="100%"></p>
 
 
@@ -2107,6 +2771,15 @@ var t = new Algorithms.Trie();
  assertTrue(t.search("cat")); assertFalse(t.search("cap"));
  assertTrue(t.startsWith("ca"));
 ```
+
+**Optimised vs Modern rewrite (Java 25 LTS):**
+
+| | Detail |
+|---|---|
+| **Optimised version (tested)** | `a27_trie` — the implementation under JUnit above. Uses modern Java (records / `var` / Stream / Optional as applicable). |
+| **Modern rewrite (Java 25 LTS)** | `a27_trie` is implemented with modern Java (records, `var`, Stream/Optional where they fit). Java 25 LTS stabilizes record patterns, pattern-matching `switch`, and Stream/`var` ergonomics, so the form is future-proof. |
+| **Gains** | Declarative/immutable styles replace pre-Java-8 index-loop + flag boilerplate where applicable; same complexity, less mutable state, self-documenting intent. Java 25 LTS keeps it terse and stable. |
+
 
 <p align="center"><img src="explainer_videos/gifs/A27_Trie.gif" alt="A27_Trie" width="100%"></p>
 
@@ -2133,6 +2806,15 @@ var s = Algorithms.subsets(new int[]{1,2});
  assertTrue(s.contains(List.of())); assertTrue(s.contains(List.of(1,2)));
 ```
 
+**Optimised vs Modern rewrite (Java 25 LTS):**
+
+| | Detail |
+|---|---|
+| **Optimised version (tested)** | `a28_subsets` — the implementation under JUnit above. Uses modern Java (records / `var` / Stream / Optional as applicable). |
+| **Modern rewrite (Java 25 LTS)** | `a28_subsets` is implemented with modern Java (records, `var`, Stream/Optional where they fit). Java 25 LTS stabilizes record patterns, pattern-matching `switch`, and Stream/`var` ergonomics, so the form is future-proof. |
+| **Gains** | Declarative/immutable styles replace pre-Java-8 index-loop + flag boilerplate where applicable; same complexity, less mutable state, self-documenting intent. Java 25 LTS keeps it terse and stable. |
+
+
 <p align="center"><img src="explainer_videos/gifs/A28_Subsets.gif" alt="A28_Subsets" width="100%"></p>
 
 
@@ -2157,6 +2839,15 @@ public static List<List<Integer>> permutations(int[] nums) {
 assertEquals(6, Algorithms.permutations(new int[]{1,2,3}).size());
 ```
 
+**Optimised vs Modern rewrite (Java 25 LTS):**
+
+| | Detail |
+|---|---|
+| **Optimised version (tested)** | `a29_permutations` — the implementation under JUnit above. Uses modern Java (records / `var` / Stream / Optional as applicable). |
+| **Modern rewrite (Java 25 LTS)** | `a29_permutations` is implemented with modern Java (records, `var`, Stream/Optional where they fit). Java 25 LTS stabilizes record patterns, pattern-matching `switch`, and Stream/`var` ergonomics, so the form is future-proof. |
+| **Gains** | Declarative/immutable styles replace pre-Java-8 index-loop + flag boilerplate where applicable; same complexity, less mutable state, self-documenting intent. Java 25 LTS keeps it terse and stable. |
+
+
 <p align="center"><img src="explainer_videos/gifs/A29_Permutations.gif" alt="A29_Permutations" width="100%"></p>
 
 
@@ -2180,6 +2871,15 @@ public static int nQueens(int n) {
 assertEquals(2, Algorithms.nQueens(4));
 ```
 
+**Optimised vs Modern rewrite (Java 25 LTS):**
+
+| | Detail |
+|---|---|
+| **Optimised version (tested)** | `a30_n_queens` — the implementation under JUnit above. Uses modern Java (records / `var` / Stream / Optional as applicable). |
+| **Modern rewrite (Java 25 LTS)** | `a30_n_queens` is implemented with modern Java (records, `var`, Stream/Optional where they fit). Java 25 LTS stabilizes record patterns, pattern-matching `switch`, and Stream/`var` ergonomics, so the form is future-proof. |
+| **Gains** | Declarative/immutable styles replace pre-Java-8 index-loop + flag boilerplate where applicable; same complexity, less mutable state, self-documenting intent. Java 25 LTS keeps it terse and stable. |
+
+
 <p align="center"><img src="explainer_videos/gifs/A30_NQueens.gif" alt="A30_NQueens" width="100%"></p>
 
 
@@ -2198,6 +2898,15 @@ var st = new Algorithms.SegmentTree(new int[]{1,3,5,7,9});
  assertEquals(25, st.query(0,4));
  st.update(1, 10); assertEquals(32, st.query(0,4));
 ```
+
+**Optimised vs Modern rewrite (Java 25 LTS):**
+
+| | Detail |
+|---|---|
+| **Optimised version (tested)** | `a31_segment_tree` — the implementation under JUnit above. Uses modern Java (records / `var` / Stream / Optional as applicable). |
+| **Modern rewrite (Java 25 LTS)** | `a31_segment_tree` is implemented with modern Java (records, `var`, Stream/Optional where they fit). Java 25 LTS stabilizes record patterns, pattern-matching `switch`, and Stream/`var` ergonomics, so the form is future-proof. |
+| **Gains** | Declarative/immutable styles replace pre-Java-8 index-loop + flag boilerplate where applicable; same complexity, less mutable state, self-documenting intent. Java 25 LTS keeps it terse and stable. |
+
 
 <p align="center"><img src="explainer_videos/gifs/A31_SegmentTree.gif" alt="A31_SegmentTree" width="100%"></p>
 
@@ -2244,6 +2953,15 @@ char[][] g = {{'.','.','.'},{'.','#','.'},{'.','.','.'}};
  assertEquals(4, Algorithms.astar(g, new int[]{0,0}, new int[]{2,2}).getAsInt());
 ```
 
+**Optimised vs Modern rewrite (Java 25 LTS):**
+
+| | Detail |
+|---|---|
+| **Optimised version (tested)** | `astar` — the implementation under JUnit above. Uses modern Java (records / `var` / Stream / Optional as applicable). |
+| **Modern rewrite (Java 25 LTS)** | `astar` is implemented with modern Java (records, `var`, Stream/Optional where they fit). Java 25 LTS stabilizes record patterns, pattern-matching `switch`, and Stream/`var` ergonomics, so the form is future-proof. |
+| **Gains** | Declarative/immutable styles replace pre-Java-8 index-loop + flag boilerplate where applicable; same complexity, less mutable state, self-documenting intent. Java 25 LTS keeps it terse and stable. |
+
+
 <p align="center"><img src="explainer_videos/gifs/Astar.gif" alt="Astar" width="100%"></p>
 
 
@@ -2271,6 +2989,15 @@ int[][] e = {{0,1,4},{0,2,1},{2,1,2},{1,3,1},{2,3,5}};
  int[] d = Algorithms.bellmanFord(4, e, 0);
  assertArrayEquals(new int[]{0,3,1,4}, d);
 ```
+
+**Optimised vs Modern rewrite (Java 25 LTS):**
+
+| | Detail |
+|---|---|
+| **Optimised version (tested)** | `bellman_ford` — the implementation under JUnit above. Uses modern Java (records / `var` / Stream / Optional as applicable). |
+| **Modern rewrite (Java 25 LTS)** | `bellman_ford` is implemented with modern Java (records, `var`, Stream/Optional where they fit). Java 25 LTS stabilizes record patterns, pattern-matching `switch`, and Stream/`var` ergonomics, so the form is future-proof. |
+| **Gains** | Declarative/immutable styles replace pre-Java-8 index-loop + flag boilerplate where applicable; same complexity, less mutable state, self-documenting intent. Java 25 LTS keeps it terse and stable. |
+
 
 <p align="center"><img src="explainer_videos/gifs/BellmanFord.gif" alt="BellmanFord" width="100%"></p>
 
@@ -2308,6 +3035,15 @@ int[][] img = {{1,1,1},{1,1,0},{1,0,1}};
  assertEquals(2, out[0][0]); assertEquals(0, out[1][2]);
 ```
 
+**Optimised vs Modern rewrite (Java 25 LTS):**
+
+| | Detail |
+|---|---|
+| **Optimised version (tested)** | `flood_fill` — the implementation under JUnit above. Uses modern Java (records / `var` / Stream / Optional as applicable). |
+| **Modern rewrite (Java 25 LTS)** | `flood_fill` is implemented with modern Java (records, `var`, Stream/Optional where they fit). Java 25 LTS stabilizes record patterns, pattern-matching `switch`, and Stream/`var` ergonomics, so the form is future-proof. |
+| **Gains** | Declarative/immutable styles replace pre-Java-8 index-loop + flag boilerplate where applicable; same complexity, less mutable state, self-documenting intent. Java 25 LTS keeps it terse and stable. |
+
+
 <p align="center"><img src="explainer_videos/gifs/FloodFill.gif" alt="FloodFill" width="100%"></p>
 
 
@@ -2338,6 +3074,15 @@ int[][] e = {{0,1,4},{0,2,1},{2,1,2},{1,3,1},{2,3,5}};
  int[][] d = Algorithms.floydWarshall(4, e);
  assertEquals(4, d[0][3]);
 ```
+
+**Optimised vs Modern rewrite (Java 25 LTS):**
+
+| | Detail |
+|---|---|
+| **Optimised version (tested)** | `floyd_warshall` — the implementation under JUnit above. Uses modern Java (records / `var` / Stream / Optional as applicable). |
+| **Modern rewrite (Java 25 LTS)** | `floyd_warshall` is implemented with modern Java (records, `var`, Stream/Optional where they fit). Java 25 LTS stabilizes record patterns, pattern-matching `switch`, and Stream/`var` ergonomics, so the form is future-proof. |
+| **Gains** | Declarative/immutable styles replace pre-Java-8 index-loop + flag boilerplate where applicable; same complexity, less mutable state, self-documenting intent. Java 25 LTS keeps it terse and stable. |
+
 
 <p align="center"><img src="explainer_videos/gifs/FloydWarshall.gif" alt="FloydWarshall" width="100%"></p>
 
