@@ -12,3 +12,7 @@ explainer_videos/*.log
 explainer_videos/*.sh
 explainer_videos/final_videos/
 explainer_videos/organized/
+# EXCEPTION: the 480p GIF collection IS committed (markdown-embeddable deliverable)
+!explainer_videos/scenes/media/collected_gifs_480p/
+explainer_videos/scenes/media/collected_gifs_480p/**
+!explainer_videos/scenes/media/collected_gifs_480p/*.gif
