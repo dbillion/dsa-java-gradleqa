@@ -1,0 +1,11 @@
+flowchart TD
+  A["dist[src] = 0, rest = INF"] --> B["repeat V-1 times"]
+  B --> C["for every edge (u,v,w)"]
+  C --> D{"dist[u] + w < dist[v]?"}
+  D -- yes --> E["dist[v] = dist[u] + w"]
+  D -- no --> C
+  E --> C
+  B --> F["one extra pass"]
+  F --> G{"any edge still relaxes?"}
+  G -- yes --> H["negative cycle"]
+  G -- no --> I["shortest distances"]

@@ -1,0 +1,8 @@
+flowchart TD
+  A["start (r,c), oldColor"] --> B{"in bounds?"}
+  B -- no --> C["return"]
+  B -- yes --> D{"grid[r][c] == oldColor?"}
+  D -- no --> C
+  D -- yes --> E["paint newColor"]
+  E --> F["recurse up / down / left / right"]
+  F --> B

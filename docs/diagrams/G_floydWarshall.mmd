@@ -1,0 +1,9 @@
+flowchart TD
+  A["dist = adjacency matrix"] --> B["for k in 0..V-1"]
+  B --> C["for i in 0..V-1"]
+  C --> D["for j in 0..V-1"]
+  D --> E{"dist[i][k] + dist[k][j] < dist[i][j]?"}
+  E -- yes --> F["dist[i][j] = dist[i][k] + dist[k][j]"]
+  E -- no --> D
+  F --> D
+  B --> G["all-pairs shortest paths"]

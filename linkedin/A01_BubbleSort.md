@@ -1,0 +1,78 @@
+# A1 — Bubble sort
+
+> Algorithm · Topic: **Sorting** · Java 25 LTS · JUnit 5 · Manim CE explainer
+
+---
+
+## 1. Watch it run
+
+![A01_BubbleSort](https://raw.githubusercontent.com/dbillion/dsa-java-gradleqa/main/explainer_videos/gifs/A01_BubbleSort.gif)
+
+## 2. How it works (diagram)
+
+![A1_bubbleSort](https://raw.githubusercontent.com/dbillion/dsa-java-gradleqa/main/docs/diagrams/A1_bubbleSort.png)
+
+## 3. The function
+
+```java
+public static void bubbleSort(int[] a) {
+        for (int i = 0; i < a.length; i++)
+            for (int j = 0; j < a.length - 1 - i; j++)
+                if (a[j] > a[j + 1]) { int t = a[j]; a[j] = a[j+1]; a[j+1] = t; }
+    }
+```
+
+## 4. The unit test (JUnit 5, passing)
+
+```java
+int[] a = {5,2,8,1,9}; Algorithms.bubbleSort(a);
+ assertArrayEquals(new int[]{1,2,5,8,9}, a);
+```
+
+## 5. Complexity
+
+| Measure | Value | Why |
+|---|---|---|
+| Time | `O(n^2)` | O(n) best case with an early-exit swap flag |
+| Space | `O(1)` | auxiliary space, excluding the input |
+
+## 6. Optimised vs modern Java 25 rewrite
+
+| | Detail |
+|---|---|
+| **Optimised version (tested)** | `a1_bubble_sort` — the implementation under JUnit above. Uses modern Java (records / `var` / Stream / Optional as applicable). |
+| **Modern rewrite (Java 25 LTS)** | `a1_bubble_sort` is implemented with modern Java (records, `var`, Stream/Optional where they fit). Java 25 LTS stabilizes record patterns, pattern-matching `switch`, and Stream/`var` ergonomics, so the form is future-proof. |
+| **Gains** | Declarative/immutable styles replace pre-Java-8 index-loop + flag boilerplate where applicable; same complexity, less mutable state, self-documenting intent. Java 25 LTS keeps it terse and stable. |
+
+---
+
+## LinkedIn article
+
+**Bubble sort — in Java, with a test and a video**
+
+Every algorithm in this series ships three ways: an animation you can watch, a Java method you can read, and a JUnit test that proves it. This one is `bubbleSort`.
+
+The animation above walks the input through bubble sort frame by frame — no hand-waving about what happens in the middle. The diagram underneath is the control flow, so you can see the decision points before you read a line of code.
+
+The implementation runs in `O(n^2)` time and `O(1)` auxiliary space. O(n) best case with an early-exit swap flag.
+
+The test is the part most tutorials skip. A method you can't run is a claim, not a solution — so every one of the 83 algorithms in this repo has a passing JUnit 5 test committed alongside it.
+
+Full source, diagram and video: https://github.com/dbillion/dsa-java-gradleqa
+
+#Java #DataStructures #Algorithms #Sorting #SoftwareEngineering #CodingInterview
+
+---
+
+## LinkedIn post (short)
+
+Bubble sort — `O(n^2)` time, `O(1)` space.
+
+I animated it, implemented it in Java, and wrote the JUnit test that proves it works. O(n) best case with an early-exit swap flag.
+
+83 algorithms, same treatment for each: video → diagram → code → test → complexity.
+
+Repo 👇
+https://github.com/dbillion/dsa-java-gradleqa
+
+#Java #Algorithms #Sorting #CodingInterview

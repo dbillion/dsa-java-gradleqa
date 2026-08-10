@@ -1,0 +1,12 @@
+flowchart TD
+  A["Start node"] --> B["push start, f = g + h"]
+  B --> C{"open set empty?"}
+  C -- yes --> D["no path"]
+  C -- no --> E["pop lowest f"]
+  E --> F{"is goal?"}
+  F -- yes --> G["reconstruct path"]
+  F -- no --> H["relax neighbours\ng_new = g + w"]
+  H --> I{"g_new < g[nb]?"}
+  I -- yes --> J["update g, f = g + h(nb)\npush nb"]
+  I -- no --> C
+  J --> C
